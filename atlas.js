@@ -140,7 +140,11 @@ function drawMarkers(host=$('#markers'),mapView=map){
  const key=candidates.map(a=>a.key).join('|');
  if(key!==markerKey){
  markerKey=key;host.replaceChildren();
- for(const a of candidates){host.append(document.createElement('button'),document.createElement('button'))}
+ for(const a of candidates){
+ // подпись — не кнопка: не в порядке табуляции и не дублирует имя для скринридера
+ const label=document.createElement('span');label.setAttribute('aria-hidden','true');
+ host.append(document.createElement('button'),label)
+ }
  }
  const collides=(x,y,ww,hh)=>x<3||y<3||x+ww>w-3||y+hh>h-3||occupied.some(([l,t,r,b])=>x<r+3&&x+ww>l-3&&y<b+3&&y+hh>t-3);
  const els=host.children;
