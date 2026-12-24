@@ -1,0 +1,681 @@
+<?xml version='1.0' encoding='utf-8'?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Атлас виски</name>
+    <description>27 вискикурен · 31 релиз. Цены из подборки 25.12.2026. Наличие уточняйте у продавца.</description>
+    <Style id="r0">
+      <IconStyle>
+        <color>ff2043c4</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="r1">
+      <IconStyle>
+        <color>ff536712</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="r2">
+      <IconStyle>
+        <color>ff0062ad</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="r3">
+      <IconStyle>
+        <color>ffa74b37</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="r4">
+      <IconStyle>
+        <color>ff6a2292</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="r5">
+      <IconStyle>
+        <color>ff215398</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="r6">
+      <IconStyle>
+        <color>ff536712</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="r7">
+      <IconStyle>
+        <color>ff1d5190</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="r8">
+      <IconStyle>
+        <color>ff3941b8</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="r9">
+      <IconStyle>
+        <color>ff976045</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="r10">
+      <IconStyle>
+        <color>ff916332</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Placemark>
+      <name>Ardbeg</name>
+      <description>Айла
+Южный берег Айлы, к востоку от Порт-Эллена
+
+Цены на 25.12.2026
+Ardbeg 10 · 0,7 л · Москва · 7500 ₽
+https://decanter.ru/product/ardbeg-10-yo-id5287
+Ardbeg Uigeadail · 0,7 л · Москва · 11240 ₽
+https://decanter.ru/product/ardbeg-uigeadail-id5286
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.64085%2C-6.10811</description>
+      <styleUrl>#r0</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Айла</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-6.10811,55.64085,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Lagavulin</name>
+      <description>Айла
+Бухта Лагавулин, между Ardbeg и Laphroaig
+
+Цены на 25.12.2026
+Lagavulin 16 · 0,7 л · Москва · 12680 ₽
+https://decanter.ru/product/lagavulin-16-years-old-id245221
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.63565%2C-6.12614</description>
+      <styleUrl>#r0</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Айла</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-6.12614,55.63565,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Laphroaig</name>
+      <description>Айла
+Юг Айлы, у Порт-Эллена
+
+Цены на 25.12.2026
+Laphroaig 10 · 0,7 л · Москва · 6660 ₽
+https://decanter.ru/product/laphroaig-10-years-old-id266553
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.62974%2C-6.15129</description>
+      <styleUrl>#r0</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Айла</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-6.15129,55.62974,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Bowmore</name>
+      <description>Айла
+Боумор, берег залива Лох-Индаал
+
+Цены на 25.12.2026
+Bowmore 12 · 0,7 л · Москва · 6360 ₽
+https://decanter.ru/product/bowmore-12-years-id3350
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.75681%2C-6.29021</description>
+      <styleUrl>#r0</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Айла</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-6.29021,55.75681,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Talisker</name>
+      <description>Хайленд
+Остров Скай, деревня Карбост на берегу Лох-Харпорт
+
+Цены на 25.12.2026
+Talisker 10 · 0,7 л · Москва · 6600 ₽
+https://decanter.ru/product/talisker-10-years-old-id244854
+Talisker Skye · 0,7 л · Москва · 5300 ₽
+https://decanter.ru/product/talisker-skye-id106275
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.301%2C-6.3525</description>
+      <styleUrl>#r1</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Хайленд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-6.3525,57.301,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Highland Park</name>
+      <description>Хайленд
+Оркнейские острова, южная окраина Керкуолла
+
+Цены на 25.12.2026
+Highland Park 12 · 0,7 л · Москва · 10430 ₽
+https://decanter.ru/product/highland-park-aged-12-years-id2229
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=58.96901%2C-2.95606</description>
+      <styleUrl>#r1</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Хайленд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-2.95606,58.96901,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Glenmorangie</name>
+      <description>Хайленд
+Тейн, берег залива Дорнох-Ферт
+
+Цены на 25.12.2026
+Glenmorangie Original 12 · 0,7 л · Москва · 5140 ₽
+https://decanter.ru/product/glenmorangie-the-original-12-years-old-id261148
+Glenmorangie Lasanta 12 · 0,7 л · Москва · 6850 ₽
+https://decanter.ru/product/glenmorangie-the-lasanta-12-years-id125471
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.82589%2C-4.078</description>
+      <styleUrl>#r1</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Хайленд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-4.078,57.82589,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Dalmore</name>
+      <description>Хайленд
+Алнесс, берег Кромарти-Ферт
+
+Цены на 25.12.2026
+Dalmore 12 · 0,7 л · Москва · 9890 ₽
+https://decanter.ru/product/dalmore-12-years-old-id4044
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.68809%2C-4.24312</description>
+      <styleUrl>#r1</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Хайленд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-4.24312,57.68809,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Oban</name>
+      <description>Хайленд
+Обан, западное побережье материковой Шотландии
+
+Цены на 25.12.2026
+Oban 14 · 0,7 л · Москва · 10560 ₽
+https://decanter.ru/product/oban-14-years-old-id247636
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=56.41482%2C-5.47229</description>
+      <styleUrl>#r1</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Хайленд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-5.47229,56.41482,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Glenfiddich</name>
+      <description>Спейсайд
+Даффтаун, долина реки Фиддик
+
+Цены на 25.12.2026
+Glenfiddich 12 · 0,7 л · Москва · 5510 ₽
+https://decanter.ru/product/glenfiddich-malt-scotch-whisky-12-yo-id12899
+Glenfiddich 15 · 0,7 л · Москва · 9090 ₽
+https://decanter.ru/product/glenfiddich-malt-scotch-whisky-15-yo-id132959
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.45361%2C-3.12861</description>
+      <styleUrl>#r2</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Спейсайд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-3.12861,57.45361,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>The Glenlivet</name>
+      <description>Спейсайд
+Долина реки Ливет, у Баллиндаллоха
+
+Цены на 25.12.2026
+Glenlivet 12 · 0,7 л · Москва · 7540 ₽
+https://decanter.ru/product/glenlivet-12-yo-id2030
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.3433%2C-3.3387</description>
+      <styleUrl>#r2</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Спейсайд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-3.3387,57.3433,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>The Macallan</name>
+      <description>Спейсайд
+Крейгеллаки, западный берег реки Спей
+
+Цены на 25.12.2026
+Macallan Double Cask 12 · 0,7 л · Москва · 13540 ₽
+https://decanter.ru/product/macallan-double-cask-12-years-old-id15253
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.48482%2C-3.21099</description>
+      <styleUrl>#r2</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Спейсайд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-3.21099,57.48482,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Aberlour</name>
+      <description>Спейсайд
+Аберлауэр, у впадения ручья Лауэр в Спей
+
+Цены на 25.12.2026
+Aberlour 12 · 0,7 л · Москва · 5980 ₽
+https://decanter.ru/product/aberlour-12-years-old-id4950
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.46677%2C-3.22653</description>
+      <styleUrl>#r2</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Спейсайд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-3.22653,57.46677,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>The Balvenie</name>
+      <description>Спейсайд
+Даффтаун, к северу от Glenfiddich
+
+Цены на 25.12.2026
+Balvenie Doublewood 12 · 0,7 л · Москва · 8824 ₽
+https://decanter.ru/product/balvenie-doublewood-12-yo-malt-scotch-whisky-id3999
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.45822%2C-3.12909</description>
+      <styleUrl>#r2</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Спейсайд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-3.12909,57.45822,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Auchentoshan</name>
+      <description>Лоуленд
+Клайдбанк, к западу от Глазго
+
+Цены на 25.12.2026
+Auchentoshan American Oak · 0,7 л · Москва · 3990 ₽
+https://decanter.ru/product/auchentoshan-american-oak-id6832
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.92263%2C-4.43791</description>
+      <styleUrl>#r3</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Лоуленд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-4.43791,55.92263,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Glenkinchie</name>
+      <description>Лоуленд
+Восточный Лотиан, к юго-востоку от Эдинбурга
+
+Цены на 25.12.2026
+Glenkinchie 12 · 0,75 л · Москва · 8590 ₽
+https://decanter.ru/product/glenkinchie-12-years-old-id2161
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.89104%2C-2.89011</description>
+      <styleUrl>#r3</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Лоуленд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-2.89011,55.89104,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Springbank</name>
+      <description>Кэмпбелтаун
+Кэмпбелтаун, юг полуострова Кинтайр
+
+Цены на 25.12.2026
+Springbank 10 · 0,7 л · Москва · 8990 ₽
+https://vinotheque.ru/catalog/krepkiy_alkogol/viski/viski_springbank_10_let_0_7_l_p_u/
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.4254%2C-5.6084</description>
+      <styleUrl>#r4</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Кэмпбелтаун</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-5.6084,55.4254,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Glen Scotia</name>
+      <description>Кэмпбелтаун
+Кэмпбелтаун, северная сторона бухты
+
+Цены на 25.12.2026
+Glen Scotia Double Cask · 0,7 л · Москва · 6110 ₽
+https://decanter.ru/product/glen-scotia-double-cask-id80716
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.4293%2C-5.6047</description>
+      <styleUrl>#r4</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Кэмпбелтаун</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-5.6047,55.4293,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Lochranza</name>
+      <description>Хайленд
+Север острова Арран, деревня Лохранза
+
+Цены на 25.12.2026
+Arran 10 · 0,7 л · Москва · 6830 ₽
+https://decanter.ru/product/arran-10-years-id3360
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.69944%2C-5.28028</description>
+      <styleUrl>#r1</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Хайленд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-5.28028,55.69944,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Pulteney</name>
+      <description>Хайленд
+Уик, северо-восточное побережье
+
+Цены на 25.12.2026
+Old Pulteney 12 · 0,7 л · Москва · 6550 ₽
+https://decanter.ru/product/old-pulteney-12-years-old-id105267
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=58.43556%2C-3.08463</description>
+      <styleUrl>#r1</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Хайленд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-3.08463,58.43556,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Old Bushmills</name>
+      <description>Антрим
+Бушмилс, графство Антрим, Северная Ирландия
+
+Цены на 25.12.2026
+Bushmills 10 · 0,7 л · Москва · 5920 ₽
+https://decanter.ru/product/bushmills-10-yo-id2055
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.20179%2C-6.52073</description>
+      <styleUrl>#r5</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Антрим</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-6.52073,55.20179,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Midleton</name>
+      <description>Корк
+Мидлтон, графство Корк
+
+Цены на 25.12.2026
+Redbreast 12 · 0,7 л · Москва · 8700 ₽
+https://decanter.ru/product/redbreast-12-yo-id5332
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=51.91749%2C-8.16278</description>
+      <styleUrl>#r6</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Корк</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-8.16278,51.91749,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Wild Turkey</name>
+      <description>Кентукки
+Лоренсберг, долина реки Кентукки
+
+Цены на 25.12.2026
+Wild Turkey 101 · 0,7 л · Москва · 6800 ₽
+https://decanter.ru/product/wild-turkey-101-id12675
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=38.04056%2C-84.85384</description>
+      <styleUrl>#r7</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Кентукки</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-84.85384,38.04056,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Maker’s Mark</name>
+      <description>Кентукки
+Лоретто, округ Марион
+
+Цены на 25.12.2026
+Maker’s Mark · 0,7 л · Москва · 3580 ₽
+https://decanter.ru/product/makers-mark-id2067
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=37.64778%2C-85.34889</description>
+      <styleUrl>#r7</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Кентукки</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-85.34889,37.64778,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Yamazaki</name>
+      <description>Осака
+Симамото, префектура Осака
+
+Цены на 25.12.2026
+Yamazaki 12 · 0,7 л · Москва · 30000 ₽
+https://decanter.ru/product/suntory-yamazaki-12-years-id3306
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=34.893194%2C135.674556</description>
+      <styleUrl>#r8</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Осака</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>135.674556,34.893194,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Hakushu</name>
+      <description>Яманаси
+Хокуто, у подножия Японских Альп
+
+Цены на 25.12.2026
+Suntory Hakushu 12 · 0,7 л · Москва · 31000 ₽
+https://decanter.ru/product/suntory-hakushu-12-years-id3366
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=35.82667%2C138.30167</description>
+      <styleUrl>#r9</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Яманаси</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>138.30167,35.82667,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Cooley</name>
+      <description>Лаут
+Полуостров Кули, графство Лаут
+
+Цены на 25.12.2026
+Connemara Peated Single Malt · 0,7 л · Москва · 4660 ₽
+https://decanter.ru/product/connemara-peated-single-malt-id263066
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=53.996639%2C-6.221556</description>
+      <styleUrl>#r10</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Лаут</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-6.221556,53.996639,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>
