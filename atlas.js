@@ -196,15 +196,20 @@ function shade(t,k,level,row){
   const cv=document.createElement('canvas');cv.width=cv.height=256;const ct=cv.getContext('2d',{willReadFrequently:true});
   ct.drawImage(t.img,0,0);const pixels=ct.getImageData(0,0,256,256),d=pixels.data,h=new Float32Array(65536);
   for(let j=0;j<h.length;j++)h[j]=d[j*4]*256+d[j*4+1]+d[j*4+2]/256-32768;
-  const metres=40075017/(256*2**level*Math.cosh(pi*(1-2*(row+.5)/2**level)));
-  for(let j=0;j<h.length;j++){
-   const i=4*j,slope=(h[j+1]-h[j-1]+h[j+256]-h[j-256])/(2*metres);
-   if(h[j]<=0||j%256===0||j%256===255||!Number.isFinite(slope)){d[i+3]=0;continue}
-   const rgb=slope>.12?[255,248,216]:slope<-.08?[46,55,54]:h[j]>620?[173,127,70]:[78,136,85];
-   d[i]=rgb[0];d[i+1]=rgb[1];d[i+2]=rgb[2];d[i+3]=Math.min(128,24+Math.abs(slope)*185)
-  }
+  shadeTile(d,h,40075017/(256*2**level*Math.cosh(pi*(1-2*(row+.5)/2**level))));
   ct.putImageData(pixels,0,0);t.shade=cv;repaint()
  }catch{}
+}
+// Градиент по высотам: внутри — центральная разность, на краях тайла — односторонняя, края не обнуляются
+function shadeTile(d,h,metres){
+ for(let j=0;j<h.length;j++){
+  const i=4*j,x=j%256,y=j>>8;
+  const l=x?h[j-1]:h[j],r=x<255?h[j+1]:h[j],u=y?h[j-256]:h[j],v=y<255?h[j+256]:h[j];
+  const slope=(r-l)/((x&&x<255?2:1)*metres)+(v-u)/((y&&y<255?2:1)*metres);
+  if(h[j]<=0){d[i+3]=0;continue}
+  const rgb=slope>.12?[255,248,216]:slope<-.08?[46,55,54]:h[j]>620?[173,127,70]:[78,136,85];
+  d[i]=rgb[0];d[i+1]=rgb[1];d[i+2]=rgb[2];d[i+3]=Math.min(128,24+Math.abs(slope)*185)
+ }
 }
 function repaint(){
  if(animation)return;animation=requestAnimationFrame(()=>{animation=0;paint()})
