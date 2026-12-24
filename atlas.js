@@ -175,7 +175,7 @@ const outlines=land.map(p=>p.map(world)),country=scotland.map(p=>p.map(world)),d
 const names=[[-6.42,55.92],[-4.67,57.99],[-3.35,57.6],[-3.58,55.4],[-5.5,55.27]];
 const towns=[['Дублин',-6.26,53.35],['Белфаст',-5.93,54.6],['Корк',-8.47,51.9],['Голуэй',-9.05,53.27],['Луисвилл',-85.76,38.25],['Лексингтон',-84.5,38.04],['Франкфорт',-84.87,38.2],['Осака',135.5,34.69],['Нагоя',136.91,35.18],['Киото',135.77,35.01],['Токио',139.69,35.68],['Эдинбург',-3.19,55.953],['Глазго',-4.25,55.864],['Инвернесс',-4.224,57.478],['Абердин',-2.1,57.15],['Данди',-2.97,56.46],['Перт',-3.43,56.4],['Стерлинг',-3.94,56.116],['Форт-Уильям',-5.11,56.82],['Портри',-6.195,57.414],['Сторновей',-6.39,58.21],['Керкуолл',-2.96,58.98],['Даффтаун',-3.127,57.445],['Порт-Эллен',-6.19,55.63],['Кэмпбелтаун',-5.605,55.425],['Алнесс',-4.258,57.696],['Тейн',-4.05,57.812],['Уик',-3.093,58.44],['Обан',-5.47,56.415],['Ротс',-3.206,57.527],['Элгин',-3.316,57.65],['Боумор',-6.285,55.757],['Данун',-4.928,55.95]];
 let W,H,z=6,center=world([-4.7,57.18]),scale=256*2**z,animation=0,selectedSpot=null,layout=[];
-const tiles=new Map(),relief=new Image();
+const tiles=new Map(),relief=new Image();let pinned=new Set();
 function project(ll){const p=world(ll);return {x:W/2+(p[0]-center[0])*scale,y:H/2+(p[1]-center[1])*scale}}
 function screenWorld(x,y){return [center[0]+(x-W/2)/scale,center[1]+(y-H/2)/scale]}
 function size(){
@@ -194,13 +194,19 @@ function shape(paths){
 }
 function tile(level,x,y){
  const k=[level,x,y].join('/');
- if(tiles.has(k))return tiles.get(k);
+ let t=tiles.get(k);
+ if(t){tiles.delete(k);tiles.set(k,t);return t}
  const img=new Image();img.crossOrigin='anonymous';
- const t={img,status:0};tiles.set(k,t);
+ t={img,status:0};tiles.set(k,t);
  img.onload=()=>{if(!t.status){t.status=1;shade(t,k,level,y);repaint()}};
  img.onerror=()=>{if(!t.status)t.status=-1};
  img.src=terrainUrl.replace('{z}',level).replace('{x}',x).replace('{y}',y);
- if(tiles.size>100)tiles.delete(tiles.keys().next().value);
+ while(tiles.size>100){
+  let old;
+  for(const key of tiles.keys())if(key!==k&&!pinned.has(key)){old=key;break}
+  if(!old)break;
+  tiles.delete(old)
+ }
  return t
 }
 function shade(t,k,level,row){
@@ -250,6 +256,8 @@ function paint(){
   // Высоты берём на два зума ниже: один тайл высот покрывает 16 экранных тайлов, запросов в разы меньше
   const el=level-2,n=2**el,step=scale/n;
   const u0=Math.floor((center[0]-W/2/scale)*n),u1=Math.floor((center[0]+W/2/scale)*n),v0=Math.floor((center[1]-H/2/scale)*n),v1=Math.floor((center[1]+H/2/scale)*n);
+  pinned=new Set();
+  for(let u=u0;u<=u1;u++)for(let v=v0;v<=v1;v++)pinned.add([el,u,v].join('/'));
   for(let u=u0;u<=u1;u++)for(let v=v0;v<=v1;v++){
    const t=tile(el,u,v);total++;if(t.status!==1||!t.shade)continue;
    const x=W/2+(u/n-center[0])*scale,y=H/2+(v/n-center[1])*scale;
