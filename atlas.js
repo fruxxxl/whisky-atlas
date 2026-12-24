@@ -178,6 +178,11 @@ const names=[[-6.42,55.92],[-4.67,57.99],[-3.35,57.6],[-3.58,55.4],[-5.5,55.27]]
 const towns=[['Дублин',-6.26,53.35],['Белфаст',-5.93,54.6],['Корк',-8.47,51.9],['Голуэй',-9.05,53.27],['Луисвилл',-85.76,38.25],['Лексингтон',-84.5,38.04],['Франкфорт',-84.87,38.2],['Осака',135.5,34.69],['Нагоя',136.91,35.18],['Киото',135.77,35.01],['Токио',139.69,35.68],['Эдинбург',-3.19,55.953],['Глазго',-4.25,55.864],['Инвернесс',-4.224,57.478],['Абердин',-2.1,57.15],['Данди',-2.97,56.46],['Перт',-3.43,56.4],['Стерлинг',-3.94,56.116],['Форт-Уильям',-5.11,56.82],['Портри',-6.195,57.414],['Сторновей',-6.39,58.21],['Керкуолл',-2.96,58.98],['Даффтаун',-3.127,57.445],['Порт-Эллен',-6.19,55.63],['Кэмпбелтаун',-5.605,55.425],['Алнесс',-4.258,57.696],['Тейн',-4.05,57.812],['Уик',-3.093,58.44],['Обан',-5.47,56.415],['Ротс',-3.206,57.527],['Элгин',-3.316,57.65],['Боумор',-6.285,55.757],['Данун',-4.928,55.95]];
 let W,H,z=6,center=world([-4.7,57.18]),scale=256*2**z,animation=0,selectedSpot=null,layout=[];
 const tiles=new Map(),relief=new Image();let pinned=new Set();
+let retryTimer=0;
+// Один отложенный repaint на конец кулдауна неудачных тайлов, только в онлайне
+function scheduleRetry(delay){
+ if(!retryTimer&&delay>0&&navigator.onLine)retryTimer=setTimeout(()=>{retryTimer=0;repaint()},delay)
+}
 function project(ll){const p=world(ll);return {x:W/2+(p[0]-center[0])*scale,y:H/2+(p[1]-center[1])*scale}}
 function screenWorld(x,y){return [center[0]+(x-W/2)/scale,center[1]+(y-H/2)/scale]}
 function size(){
@@ -202,12 +207,12 @@ function tile(level,x,y){
  const img=new Image();img.crossOrigin='anonymous';
  t={img,status:0};tiles.set(k,t);
  let timer=0;
- // Неудачный тайл (ошибка или таймаут 10 с) помечается и повторяется не раньше чем через 5 с
+ // Неудачный тайл (ошибка или таймаут 20 с) помечается и повторяется не раньше чем через 5 с
  const fail=()=>{if(!t.status){t.status=-1;t.failed=Date.now();clearTimeout(timer);repaint()}};
  img.onload=()=>{clearTimeout(timer);if(!t.status){t.status=1;shade(t,k,level,y);repaint()}};
  img.onerror=fail;
  img.src=terrainUrl.replace('{z}',level).replace('{x}',x).replace('{y}',y);
- timer=setTimeout(fail,10000);
+ timer=setTimeout(fail,20000);
  while(tiles.size>100){
   let old;
   for(const key of tiles.keys())if(key!==k&&!pinned.has(key)){old=key;break}
@@ -258,7 +263,7 @@ function paint(){
  if(!ready)return;
  layout=[];base();
  const level=Math.floor(z);
- let drawn=0,total=0,failed=0,loading=0;
+ let drawn=0,total=0,failed=0,loading=0,cooldown=0;
  if(mode!=='zones'&&level>=(areaIndex?6:8)){
   // Высоты берём на один зум ниже: один тайл высот покрывает 4 экранных тайла, запросов вдвое меньше
   const el=level-1,n=2**el,step=scale/n;
@@ -267,12 +272,17 @@ function paint(){
   for(let u=u0;u<=u1;u++)for(let v=v0;v<=v1;v++)pinned.add([el,u,v].join('/'));
   for(let u=u0;u<=u1;u++)for(let v=v0;v<=v1;v++){
    const t=tile(el,u,v);total++;
-   if(t.status===-1||(t.shading&&!t.shade)){failed++;continue}
+   if(t.status===-1||(t.shading&&!t.shade)){
+    failed++;
+    if(t.failed){const rest=5000-(Date.now()-t.failed);if(rest>0)cooldown=cooldown?Math.min(cooldown,rest):rest}
+    continue
+   }
    if(t.status!==1){loading++;continue}
    const x=W/2+(u/n-center[0])*scale,y=H/2+(v/n-center[1])*scale;
    drawn++;g.globalAlpha=mode==='terrain'?.92:.48;g.drawImage(t.shade,x,y,step+.4,step+.4);g.globalAlpha=1
   }
  }
+ if(failed)scheduleRetry(cooldown);
  if(areaIndex===0&&mode!=='terrain'&&z<11){
   g.save();shape(country);g.clip();
   for(const i of [1,3,2,4,0]){
