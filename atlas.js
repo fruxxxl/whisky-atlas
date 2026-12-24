@@ -5,6 +5,7 @@ D.forEach((d,i)=>d.i=i);
 const $=s=>document.querySelector(s), reg=$('#region'), budget=$('#budget'), query=$('#q');
 const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]/g,'');
 const rub=n=>n.toLocaleString('ru-RU')+' ₽';
+const plural=(n,one,few,many)=>n%10===1&&n%100!==11?one:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?few:many;
 const english=['islay айлей','highland хайленд','speyside спейсайд','lowland лоуленд','campbeltown кэмпбелтаун','antrim','cork','kentucky','osaka','yamanashi','louth'];
 const itemMatch=(d,i)=>[d.n,aliases[d.i],P[i].n].some(t=>norm(t).includes(norm(query.value)));
 let byName=false;
@@ -329,5 +330,6 @@ function googleLinks(d){
  const locations=[['Google Карты',prefix+'search/?api=1&query='+coords],['Спутник',prefix+'@?api=1&map_action=map&center='+coords+'&zoom=18&basemap=satellite'],['Street View',prefix+'@?api=1&map_action=pano&viewpoint='+coords]];
  return '<nav class="googleLinks" aria-label="Место в Google Картах">'+locations.map(([n,href])=>'<a target="_blank" rel="noopener noreferrer" href="'+href.replace(/&/g,'&amp;')+'">'+n+'</a>').join('')+'</nav>'
 }
+$('.scope').textContent=D.length+' '+plural(D.length,'вискикурня','вискикурни','вискикурен')+' · '+P.length+' '+plural(P.length,'релиз','релиза','релизов');
 size();ready=true;changeArea(0);filter();clearTimeout(fitTimer);homeMap();
 relief.onload=repaint;relief.src=RELIEF_IMAGE;
