@@ -260,8 +260,8 @@ function paint(){
  const level=Math.floor(z);
  let drawn=0,total=0,failed=0,loading=0;
  if(mode!=='zones'&&level>=(areaIndex?6:8)){
-  // Высоты берём на два зума ниже: один тайл высот покрывает 16 экранных тайлов, запросов в разы меньше
-  const el=level-2,n=2**el,step=scale/n;
+  // Высоты берём на один зум ниже: один тайл высот покрывает 4 экранных тайла, запросов вдвое меньше
+  const el=level-1,n=2**el,step=scale/n;
   const u0=Math.floor((center[0]-W/2/scale)*n),u1=Math.floor((center[0]+W/2/scale)*n),v0=Math.floor((center[1]-H/2/scale)*n),v1=Math.floor((center[1]+H/2/scale)*n);
   pinned=new Set();
   for(let u=u0;u<=u1;u++)for(let v=v0;v<=v1;v++)pinned.add([el,u,v].join('/'));
