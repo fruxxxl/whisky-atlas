@@ -43,7 +43,7 @@ function detail(){
  const p=areaIndex===0?closestPeak(d):null;
  out.innerHTML='<small>'+R[d.r]+' · '+places[areaIndex]+'</small><h2>'+d.n+'</h2><p>'+d.loc+'</p>'+
  '<div class="profile">'+types[d.i]+'<br><span id="height">Определяю высоту…</span>'+(p?'<br>▲ '+p[0]+' · '+p[3]+' м · около '+Math.round(distance(p,d))+' км по прямой':'')+'</div>'+
- googleLinks(d)+'<div class="actions"><button id="building">Приблизить на карте</button></div><p class="muted"><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat='+d.a+'&mlon='+d.b+'#map=17/'+d.a+'/'+d.b+'">Открыть в OpenStreetMap · '+d.a+'° N, '+Math.abs(d.b)+'° '+(d.b<0?'W':'E')+'</a></p>'+
+ googleLinks(d)+'<div class="actions"><button id="building">Приблизить на карте</button></div>'+
  items(d).map(j=>{
  const p=P[j];
  return '<article><a target="_blank" rel="noopener" href="'+p.src+'"><img alt="'+p.n+'" src="' +photos[j]+'"></a><div><b>'+p.n+'</b><span class="muted">'+(p.ml/1000).toLocaleString('ru-RU')+' л · Москва</span><strong>'+rub(p.price)+'</strong><a target="_blank" rel="noopener" class="shop" href="'+p.url+'">'+(j===16?'Vinotheque':'Декантер')+'</a>'+
