@@ -8,7 +8,7 @@
 
 - [catalog.js](catalog.js) содержит координаты, названия, объёмы, цены и ссылки на источники фотографий и карточки продавцов. Цена указана за бутылку в Москве по данным на 25 декабря 2026 года. Наличие товара не гарантировано.
 - [whisky-atlas.kml](whisky-atlas.kml) содержит метки для импорта в Google My Maps. После изменения данных обновляйте также этот файл.
-- В [assets.js](assets.js) хранятся изображения, контуры и карта рельефа. Уличная карта и высоты отдельных точек загружаются по сети.
+- В [assets.js](assets.js) хранятся изображения, контуры и карта рельефа. Заливка рельефа при приближении и высоты отдельных точек загружаются по сети.
 
 ## Локальный запуск
 
@@ -20,7 +20,7 @@
 
 ## Источники
 
-[OpenStreetMap](https://www.openstreetmap.org/copyright) и [CARTO](https://carto.com/attributions) предоставляют уличную карту. Контуры подготовлены по данным [Highcharts Map Collection](https://code.highcharts.com/mapdata/) и [Natural Earth](https://www.naturalearthdata.com/). Границы регионов виски в Шотландии приблизительны.
+Контуры подготовлены по данным [Highcharts Map Collection](https://code.highcharts.com/mapdata/) и [Natural Earth](https://www.naturalearthdata.com/). Границы регионов виски в Шотландии приблизительны.
 
 [Карта рельефа Шотландии](https://commons.wikimedia.org/wiki/File:Scotland_relief_location_map.jpg) создана Uwe Dedering на основе работы Eric Gaba и NordNordWest. Проекция адаптирована для отображения с метками и границами. Для этого картографического материала действует [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Высоты точек предоставляют [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/).
 

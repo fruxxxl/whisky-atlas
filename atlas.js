@@ -17,7 +17,7 @@ const area=$('#area');
 function changeArea(k,reset=true){
  areaIndex=k;area.value=String(k);reg.replaceChildren(new Option('Все регионы','-1'));reg.value='-1';$('#chips').replaceChildren();
  if(reset){query.value='';budget.value='99999'}
- retryView=null;offline=false;tiles.clear();$('#retry').hidden=true;$('#note').textContent='';
+ $('#note').textContent='';
  active=k===0?3:D.find(d=>areaOf[d.r]===k).i;
 
 R.forEach((n,i)=>{if(areaOf[i]!==areaIndex)return;
@@ -47,7 +47,7 @@ function detail(){
  '</div></article>';
  }).join('');
  $('#building').disabled=false;
- $('#building').onclick=()=>{if(ready){clearTimeout(fitTimer);map.flyTo({center:[d.b,d.a],zoom:17,duration:950});if(innerWidth<=850)$('#mapPane').scrollIntoView({block:'center'})}};
+ $('#building').onclick=()=>{if(ready){clearTimeout(fitTimer);map.flyTo({center:[d.b,d.a],zoom:14,duration:950});if(innerWidth<=850)$('#mapPane').scrollIntoView({block:'center'})}};
  const target=$('#height');if([5,8].includes(d.i))target.innerHTML='<a target="_blank" rel="noopener" href="https://mapcarta.com/'+(d.i===5?'27600356':'32113408')+'">≈ '+(d.i===5?63:11)+' м над морем</a>';else heightAt(d.a,d.b,target);
 }
 async function heightAt(lat,lon,target){
@@ -160,7 +160,7 @@ const otherOutlines=extraLand.map(ps=>ps.map(p=>p.map(world)));
 const outlines=land.map(p=>p.map(world)),country=scotland.map(p=>p.map(world)),districts=zones.map(p=>p.map(world));
 const names=[[-6.42,55.92],[-4.67,57.99],[-3.35,57.6],[-3.58,55.4],[-5.5,55.27]];
 const towns=[['Дублин',-6.26,53.35],['Белфаст',-5.93,54.6],['Корк',-8.47,51.9],['Голуэй',-9.05,53.27],['Луисвилл',-85.76,38.25],['Лексингтон',-84.5,38.04],['Франкфорт',-84.87,38.2],['Осака',135.5,34.69],['Нагоя',136.91,35.18],['Киото',135.77,35.01],['Токио',139.69,35.68],['Эдинбург',-3.19,55.953],['Глазго',-4.25,55.864],['Инвернесс',-4.224,57.478],['Абердин',-2.1,57.15],['Данди',-2.97,56.46],['Перт',-3.43,56.4],['Стерлинг',-3.94,56.116],['Форт-Уильям',-5.11,56.82],['Портри',-6.195,57.414],['Сторновей',-6.39,58.21],['Керкуолл',-2.96,58.98],['Даффтаун',-3.127,57.445],['Порт-Эллен',-6.19,55.63],['Кэмпбелтаун',-5.605,55.425],['Алнесс',-4.258,57.696],['Тейн',-4.05,57.812],['Уик',-3.093,58.44],['Обан',-5.47,56.415],['Ротс',-3.206,57.527],['Элгин',-3.316,57.65],['Боумор',-6.285,55.757],['Данун',-4.928,55.95]];
-let W,H,z=6,center=world([-4.7,57.18]),scale=256*2**z,requestID=0,animation=0,selectedSpot=null,layout=[],offline=false,retryView=null;
+let W,H,z=6,center=world([-4.7,57.18]),scale=256*2**z,animation=0,selectedSpot=null,layout=[];
 const tiles=new Map(),relief=new Image();
 function project(ll){const p=world(ll);return {x:W/2+(p[0]-center[0])*scale,y:H/2+(p[1]-center[1])*scale}}
 function screenWorld(x,y){return [center[0]+(x-W/2)/scale,center[1]+(y-H/2)/scale]}
@@ -178,43 +178,33 @@ function shape(paths){
   g.closePath()
  }
 }
-function tileURL(level,x,y){return 'https://a.basemaps.cartocdn.com/rastertiles/voyager/'+level+'/'+x+'/'+y+((window.devicePixelRatio||1)>1?'@2x':'')+'.png'}
 function tile(level,x,y){
  const k=[level,x,y].join('/');
  if(tiles.has(k))return tiles.get(k);
- const img=new Image(),t={img,status:0};tiles.set(k,t);
- let done;
- t.loaded=new Promise(resolve=>{done=resolve});
- const finish=good=>{if(t.status)return;clearTimeout(timeout);t.status=good?1:-1;done(good);if(good){repaint();if(mode!=='zones')shade(t,k,level,y)}};
- const timeout=setTimeout(()=>finish(false),7500);
- img.onload=()=>finish(true);img.onerror=()=>{
-  if(!t.retried&&!t.status){t.retried=true;img.src=tileURL(level,x,y).replace('a.basemaps','b.basemaps').replace('@2x','');return}
-  finish(false)
- };
- img.src=tileURL(level,x,y);
+ const img=new Image();img.crossOrigin='anonymous';
+ const t={img,status:0};tiles.set(k,t);
+ img.onload=()=>{if(!t.status){t.status=1;shade(t,k,level,y);repaint()}};
+ img.onerror=()=>{if(!t.status)t.status=-1};
+ img.src=terrainUrl.replace('{z}',level).replace('{x}',x).replace('{y}',y);
  if(tiles.size>100)tiles.delete(tiles.keys().next().value);
  return t
 }
 function shade(t,k,level,row){
- if(t.shading||level>14||level<6)return;
+ if(t.shading)return;
  t.shading=true;
- const img=new Image();img.crossOrigin='anonymous';
- img.onload=()=>{
-  try{
-   const cv=document.createElement('canvas');cv.width=cv.height=256;const ct=cv.getContext('2d',{willReadFrequently:true});
-   ct.drawImage(img,0,0);const pixels=ct.getImageData(0,0,256,256),d=pixels.data,h=new Float32Array(65536);
-   for(let j=0;j<h.length;j++)h[j]=d[j*4]*256+d[j*4+1]+d[j*4+2]/256-32768;
-   const metres=40075017/(256*2**level*Math.cosh(pi*(1-2*(row+.5)/2**level)));
-   for(let j=0;j<h.length;j++){
-    const i=4*j,slope=(h[j+1]-h[j-1]+h[j+256]-h[j-256])/(2*metres);
-    if(h[j]<=0||j%256===0||j%256===255||!Number.isFinite(slope)){d[i+3]=0;continue}
-    const rgb=slope>.12?[255,248,216]:slope<-.08?[46,55,54]:h[j]>620?[173,127,70]:[78,136,85];
-    d[i]=rgb[0];d[i+1]=rgb[1];d[i+2]=rgb[2];d[i+3]=Math.min(128,24+Math.abs(slope)*185)
-   }
-   ct.putImageData(pixels,0,0);t.shade=cv;repaint()
-  }catch{}
- };
- img.src='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/'+k+'.png'
+ try{
+  const cv=document.createElement('canvas');cv.width=cv.height=256;const ct=cv.getContext('2d',{willReadFrequently:true});
+  ct.drawImage(t.img,0,0);const pixels=ct.getImageData(0,0,256,256),d=pixels.data,h=new Float32Array(65536);
+  for(let j=0;j<h.length;j++)h[j]=d[j*4]*256+d[j*4+1]+d[j*4+2]/256-32768;
+  const metres=40075017/(256*2**level*Math.cosh(pi*(1-2*(row+.5)/2**level)));
+  for(let j=0;j<h.length;j++){
+   const i=4*j,slope=(h[j+1]-h[j-1]+h[j+256]-h[j-256])/(2*metres);
+   if(h[j]<=0||j%256===0||j%256===255||!Number.isFinite(slope)){d[i+3]=0;continue}
+   const rgb=slope>.12?[255,248,216]:slope<-.08?[46,55,54]:h[j]>620?[173,127,70]:[78,136,85];
+   d[i]=rgb[0];d[i+1]=rgb[1];d[i+2]=rgb[2];d[i+3]=Math.min(128,24+Math.abs(slope)*185)
+  }
+  ct.putImageData(pixels,0,0);t.shade=cv;repaint()
+ }catch{}
 }
 function repaint(){
  if(animation)return;animation=requestAnimationFrame(()=>{animation=0;paint()})
@@ -237,13 +227,12 @@ function paint(){
  layout=[];base();
  const level=Math.floor(z),n=2**level,step=scale/n;
  let drawn=0,total=0;
- if(level>=(areaIndex?6:8)&&!offline){
+ if(mode!=='zones'&&level>=(areaIndex?6:8)){
   const u0=Math.floor((center[0]-W/2/scale)*n),u1=Math.floor((center[0]+W/2/scale)*n),v0=Math.floor((center[1]-H/2/scale)*n),v1=Math.floor((center[1]+H/2/scale)*n);
   for(let u=u0;u<=u1;u++)for(let v=v0;v<=v1;v++){
-   const t=tile(level,u,v);total++;if(t.status!==1)continue;
+   const t=tile(level,u,v);total++;if(t.status!==1||!t.shade)continue;
    const x=W/2+(u/n-center[0])*scale,y=H/2+(v/n-center[1])*scale;
-   g.drawImage(t.img,x,y,step+.4,step+.4);drawn++;
-   if(mode!=='zones'){shade(t,[level,u,v].join('/'),level,v);if(t.shade){g.globalAlpha=mode==='terrain'?.92:.48;g.drawImage(t.shade,x,y,step+.4,step+.4);g.globalAlpha=1}}
+   drawn++;g.globalAlpha=mode==='terrain'?.92:.48;g.drawImage(t.shade,x,y,step+.4,step+.4);g.globalAlpha=1
   }
  }
  if(areaIndex===0&&mode!=='terrain'&&z<11){
@@ -258,7 +247,7 @@ function paint(){
  if(selectedSpot&&mode==='terrain'){let {x,y}=project(selectedSpot);g.beginPath();g.arc(x,y,6,0,2*pi);g.fillStyle='#a33215';g.fill();g.strokeStyle='#fff';g.lineWidth=2;g.stroke()}
  let mpp=40075017/scale*Math.cos(geo(center)[1]*pi/180),dist=[5,10,20,50,100,200,500,1000,2000,5000,10000,20000,50000,100000,200000,500000].filter(k=>k/mpp<=82).pop()||5;
  $('#scale').style.width=dist/mpp+'px';$('#scale').textContent=dist>=1000?dist/1000+' км':dist+' м';
- $('#status').textContent=offline?'Встроенная карта · улицы недоступны':drawn===total&&total?'CARTO · OpenStreetMap':total?'Загружаются улицы…':'Встроенная карта';
+ $('#status').textContent=drawn===total&&total?'Terrain Tiles':total?'Загружается рельеф…':'Встроенная карта';
  drawMarkers()
 }
 function caption(name,x,y,color,region){
@@ -274,27 +263,14 @@ function applyView(p,level){
  center=[clamp(p[0],world([left-1,0])[0],world([right+1,0])[0]),clamp(p[1],world([0,top+1])[1],world([0,bottom-1])[1])];
  z=level;scale=256*2**z;paint()
 }
-function streetFail(p,level){
- offline=true;retryView=[p,level];$('#retry').hidden=false;applyView(p,Math.min(9,level))
-}
-function move(p,level){
- const id=++requestID;level=clamp(level,4,18);
- if(level<(areaIndex?6:8)){retryView=null;applyView(p,level);return}
- if(offline){streetFail(p,level);return}
- if(level<=9)applyView(p,level);else if(z<8||Math.hypot(p[0]-center[0],p[1]-center[1])*scale>W/2)applyView(p,7.55);
- const l=Math.floor(level),n=2**l;
- function choose(ok){if(id!==requestID)return;if(ok)applyView(p,level);else streetFail(p,level)}
- const t=tile(l,Math.floor(p[0]*n),Math.floor(p[1]*n));
- if(t.status)choose(t.status===1);
- else{$('#status').textContent='Загружаются улицы…';t.loaded.then(choose)}
-}
+function move(p,level){applyView(p,clamp(level,4,14))}
 function fitBounds([[west,south],[east,north]],opt){
  const a=world([west,north]),b=world([east,south]),pad=typeof opt.padding==='number'?opt.padding:58;
  const factor=Math.min(Math.max(90,W-2*pad)/Math.max(1e-9,b[0]-a[0]),Math.max(90,H-2*pad)/Math.max(1e-9,b[1]-a[1]));
  move([(a[0]+b[0])/2,(a[1]+b[1])/2],Math.min(opt.maxZoom,Math.log2(factor/256)))
 }
 function zoom(delta,x=W/2,y=H/2){
- clearTimeout(fitTimer);const q=screenWorld(x,y),to=clamp(z+delta,4,18),s=256*2**to;
+ clearTimeout(fitTimer);const q=screenWorld(x,y),to=clamp(z+delta,4,14),s=256*2**to;
  move([q[0]-(x-W/2)/s,q[1]-(y-H/2)/s],to)
 }
 function layers(){selectedSpot=null;paint()}
@@ -309,8 +285,8 @@ canvas.onpointermove=e=>{
  if(!points.has(e.pointerId)||!motion)return;
  points.set(e.pointerId,[e.offsetX,e.offsetY]);const [a,b]=[...points.values()],x=b?(a[0]+b[0])/2:a[0],y=b?(a[1]+b[1])/2:a[1];
  if(!motion.moved&&Math.hypot(x-motion.x,y-motion.y)<4)return;
- motion.moved=true;const level=b?clamp(motion.z+Math.log2(Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1]))/motion.dist),4,offline?9:Math.max(9,motion.z+1)):motion.z;
- const s=256*2**level;requestID++;center=[motion.p[0]-(x-W/2)/s,motion.p[1]-(y-H/2)/s];z=level;scale=s;repaint()
+ motion.moved=true;const level=b?clamp(motion.z+Math.log2(Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1]))/motion.dist),4,Math.max(9,Math.min(14,motion.z+1))):motion.z;
+ const s=256*2**level;center=[motion.p[0]-(x-W/2)/s,motion.p[1]-(y-H/2)/s];z=level;scale=s;repaint()
 };
 canvas.onpointerup=canvas.onpointercancel=e=>{
  if(!motion)return;const wasMoved=motion.moved;points.delete(e.pointerId);anchor();
@@ -324,9 +300,7 @@ canvas.onpointerup=canvas.onpointercancel=e=>{
 canvas.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?.6:-.6,e.offsetX,e.offsetY)};
 canvas.ondblclick=e=>zoom(1,e.offsetX,e.offsetY);
 $('#plus').onclick=()=>zoom(1);$('#minus').onclick=()=>zoom(-1);
-$('#retry').onclick=()=>{tiles.clear();offline=false;$('#retry').hidden=true;if(retryView)move(...retryView);else paint();detail()};
 window.addEventListener('resize',()=>{size();paint()});
-window.addEventListener('online',()=>{if(offline)$('#retry').onclick()});
 map={project,getZoom:()=>z,fitBounds,flyTo:({center,zoom})=>move(world(center),zoom),easeTo:({center,zoom})=>move(world(center),zoom)};
 
 function googleLinks(d){
