@@ -124,9 +124,9 @@ const zones=[
  [[-5.92,55.58],[-5.68,55.56],[-5.4,55.55],[-5.4,55.23],[-5.86,55.23]]
 ];
 function schedule(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;drawMarkers()})}
-let markerKey='';
+const markers=new Map(); // ключ маркера → {point,label}
 function drawMarkers(host=$('#markers'),mapView=map){
- if(!ready||!map){host.replaceChildren();markerKey='';return}
+ if(!ready||!map){host.replaceChildren();markers.clear();return}
  const w=host.clientWidth,h=host.clientHeight, occupied=[[0,0,255,58],[0,h-58,w,h]];
  const candidates=[];
  for(const d of view){
@@ -138,20 +138,22 @@ function drawMarkers(host=$('#markers'),mapView=map){
  candidates.push({key:'▲ '+p[0],x:xy.x,y:xy.y,n:'▲ '+p[0]+' · '+p[3]+' м',c:'#805738',peak:true,click:()=>{ $('#note').textContent=p[0]+' · '+p[3]+' м' }});
  }
  candidates.sort((a,b)=>Number(!!b.selected)-Number(!!a.selected)||Number(!!a.peak)-Number(!!b.peak));
- // Узлы создаются только при смене набора маркеров, иначе обновляются позиции и классы — фокус сохраняется
- const key=candidates.map(a=>a.key).join('|');
- if(key!==markerKey){
- markerKey=key;host.replaceChildren();
+ const collides=(x,y,ww,hh)=>x<3||y<3||x+ww>w-3||y+hh>h-3||occupied.some(([l,t,r,b])=>x<r+3&&x+ww>l-3&&y<b+3&&y+hh>t-3);
+ // Узлы переиспользуются по ключу маркера: создаются только новые, удаляются исчезнувшие, порядок — перемещением тех же узлов, фокус сохраняется
+ const seen=new Set(candidates.map(a=>a.key));
+ for(const [key,m] of markers)if(!seen.has(key)){m.point.remove();m.label.remove();markers.delete(key)}
+ let prev=null;
  for(const a of candidates){
+ let m=markers.get(a.key);
+ if(!m){
  // подпись — не кнопка: не в порядке табуляции и не дублирует имя для скринридера
  const label=document.createElement('span');label.setAttribute('aria-hidden','true');
- host.append(document.createElement('button'),label)
+ m={point:document.createElement('button'),label};
+ markers.set(a.key,m);host.append(m.point,m.label)
  }
- }
- const collides=(x,y,ww,hh)=>x<3||y<3||x+ww>w-3||y+hh>h-3||occupied.some(([l,t,r,b])=>x<r+3&&x+ww>l-3&&y<b+3&&y+hh>t-3);
- const els=host.children;
- for(let k=0;k<candidates.length;k++){
- const a=candidates[k],pt=els[k*2],label=els[k*2+1];
+ if(prev?prev.label.nextSibling!==m.point:host.firstChild!==m.point){host.insertBefore(m.point,prev?prev.label.nextSibling:host.firstChild);host.insertBefore(m.label,m.point.nextSibling)}
+ prev=m;
+ const pt=m.point,label=m.label;
  pt.className='point'+(a.peak?' peak':'')+(a.selected?' selected':'');pt.style.setProperty('--c',a.c);pt.style.left=a.x+'px';pt.style.top=a.y+'px';if(pt.title!==a.n)pt.title=a.n;pt.setAttribute('aria-label',a.n);pt.onclick=a.click;
  label.className='label'+(a.peak?' peak':'')+(a.selected?' selected':'');label.style.setProperty('--c',a.c);if(label.textContent!==a.n)label.textContent=a.n;label.onclick=a.click;label.style.visibility='hidden';
  const ww=label.offsetWidth,hh=label.offsetHeight;
