@@ -195,12 +195,17 @@ function shape(paths){
 function tile(level,x,y){
  const k=[level,x,y].join('/');
  let t=tiles.get(k);
- if(t){tiles.delete(k);tiles.set(k,t);return t}
+ if(t&&(t.status!==-1||Date.now()-t.failed<5000)){tiles.delete(k);tiles.set(k,t);return t}
+ if(t)tiles.delete(k);
  const img=new Image();img.crossOrigin='anonymous';
  t={img,status:0};tiles.set(k,t);
- img.onload=()=>{if(!t.status){t.status=1;shade(t,k,level,y);repaint()}};
- img.onerror=()=>{if(!t.status)t.status=-1};
+ let timer=0;
+ // Неудачный тайл (ошибка или таймаут 10 с) помечается и повторяется не раньше чем через 5 с
+ const fail=()=>{if(!t.status){t.status=-1;t.failed=Date.now();clearTimeout(timer);repaint()}};
+ img.onload=()=>{clearTimeout(timer);if(!t.status){t.status=1;shade(t,k,level,y);repaint()}};
+ img.onerror=fail;
  img.src=terrainUrl.replace('{z}',level).replace('{x}',x).replace('{y}',y);
+ timer=setTimeout(fail,10000);
  while(tiles.size>100){
   let old;
   for(const key of tiles.keys())if(key!==k&&!pinned.has(key)){old=key;break}
@@ -251,7 +256,7 @@ function paint(){
  if(!ready)return;
  layout=[];base();
  const level=Math.floor(z);
- let drawn=0,total=0;
+ let drawn=0,total=0,failed=0,loading=0;
  if(mode!=='zones'&&level>=(areaIndex?6:8)){
   // Высоты берём на два зума ниже: один тайл высот покрывает 16 экранных тайлов, запросов в разы меньше
   const el=level-2,n=2**el,step=scale/n;
@@ -259,7 +264,9 @@ function paint(){
   pinned=new Set();
   for(let u=u0;u<=u1;u++)for(let v=v0;v<=v1;v++)pinned.add([el,u,v].join('/'));
   for(let u=u0;u<=u1;u++)for(let v=v0;v<=v1;v++){
-   const t=tile(el,u,v);total++;if(t.status!==1||!t.shade)continue;
+   const t=tile(el,u,v);total++;
+   if(t.status===-1||(t.shading&&!t.shade)){failed++;continue}
+   if(t.status!==1){loading++;continue}
    const x=W/2+(u/n-center[0])*scale,y=H/2+(v/n-center[1])*scale;
    drawn++;g.globalAlpha=mode==='terrain'?.92:.48;g.drawImage(t.shade,x,y,step+.4,step+.4);g.globalAlpha=1
   }
@@ -276,7 +283,7 @@ function paint(){
  if(selectedSpot&&mode==='terrain'){let {x,y}=project(selectedSpot);g.beginPath();g.arc(x,y,6,0,2*pi);g.fillStyle='#a33215';g.fill();g.strokeStyle='#fff';g.lineWidth=2;g.stroke()}
  let mpp=40075017/scale*Math.cos(geo(center)[1]*pi/180),dist=[5,10,20,50,100,200,500,1000,2000,5000,10000,20000,50000,100000,200000,500000].filter(k=>k/mpp<=82).pop()||5;
  $('#scale').style.width=dist/mpp+'px';$('#scale').textContent=dist>=1000?dist/1000+' км':dist+' м';
- $('#status').textContent=drawn===total&&total?'Terrain Tiles':total?'Загружается рельеф…':'Встроенная карта';
+ $('#status').textContent=drawn===total&&total?'Terrain Tiles':loading?'Загружается рельеф…':failed?'Рельеф недоступен':'Встроенная карта';
  drawMarkers()
 }
 function caption(name,x,y,color,region){
@@ -330,6 +337,7 @@ canvas.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?.6:-.6,e.offsetX,e.offsetY
 canvas.ondblclick=e=>zoom(1,e.offsetX,e.offsetY);
 $('#plus').onclick=()=>zoom(1);$('#minus').onclick=()=>zoom(-1);
 window.addEventListener('resize',()=>{size();paint()});
+window.addEventListener('online',repaint);
 map={project,getZoom:()=>z,fitBounds,flyTo:({center,zoom})=>move(world(center),zoom),easeTo:({center,zoom})=>move(world(center),zoom)};
 
 function googleLinks(d){
