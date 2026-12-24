@@ -272,7 +272,7 @@ function paint(){
   }g.restore()
  }
  if(areaIndex===0&&mode!=='terrain'&&z<10)names.forEach((pt,i)=>{const {x,y}=project(pt);caption(R[i].toUpperCase(),x,y,colors[i],true)});
- if(!drawn)for(const [name,b,a] of towns){const {x,y}=project([b,a]);caption(name,x,y,'#374e52',false)}
+ for(const [name,b,a] of towns){const {x,y}=project([b,a]);caption(name,x,y,'#374e52',false)}
  if(selectedSpot&&mode==='terrain'){let {x,y}=project(selectedSpot);g.beginPath();g.arc(x,y,6,0,2*pi);g.fillStyle='#a33215';g.fill();g.strokeStyle='#fff';g.lineWidth=2;g.stroke()}
  let mpp=40075017/scale*Math.cos(geo(center)[1]*pi/180),dist=[5,10,20,50,100,200,500,1000,2000,5000,10000,20000,50000,100000,200000,500000].filter(k=>k/mpp<=82).pop()||5;
  $('#scale').style.width=dist/mpp+'px';$('#scale').textContent=dist>=1000?dist/1000+' км':dist+' м';
