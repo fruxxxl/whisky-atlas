@@ -1,5 +1,7 @@
 
 const peaks=[["Бен-Невис",56.79685,-5.003508,1345],["Бен-Макдуи",57.070651,-3.66685,1309],["Сгурр-Аласдайр",57.2070528,-6.2234861,992],["Бен-Ломонд",56.19063,-4.63317,974],["Бен-Уивис",57.67912,-4.57922,1046],["Лохнагар",56.9547321,-3.2402559,1155],["Бейн-Вегир",55.7325,-6.09694,491],["Бен-Мор",56.424732,-6.013333,966],["Готфелл",55.625972,-5.19056,875],["Меррик",55.1393,-4.4684,843]];
+// Индекс вискикурни — позиция в каталоге, в данных его нет
+D.forEach((d,i)=>d.i=i);
 const $=s=>document.querySelector(s), reg=$('#region'), budget=$('#budget'), query=$('#q');
 const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]/g,'');
 const rub=n=>n.toLocaleString('ru-RU')+' ₽';
@@ -48,7 +50,7 @@ function detail(){
  }).join('');
  $('#building').disabled=false;
  $('#building').onclick=()=>{if(ready){clearTimeout(fitTimer);map.flyTo({center:[d.b,d.a],zoom:14,duration:950});if(innerWidth<=850)$('#mapPane').scrollIntoView({block:'center'})}};
- const target=$('#height');if([5,8].includes(d.i))target.innerHTML='<a target="_blank" rel="noopener" href="https://mapcarta.com/'+(d.i===5?'27600356':'32113408')+'">≈ '+(d.i===5?63:11)+' м над морем</a>';else heightAt(d.a,d.b,target);
+ const target=$('#height');if(d.h!=null)target.innerHTML='<a target="_blank" rel="noopener" href="'+d.hsrc+'">≈ '+d.h+' м над морем</a>';else heightAt(d.a,d.b,target);
 }
 async function heightAt(lat,lon,target){
  const req=target.id==='height'?++heightRequest:0;
