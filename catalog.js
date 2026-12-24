@@ -459,7 +459,7 @@ const P=[
     "n": "Balvenie Doublewood 12",
     "url": "https://decanter.ru/product/balvenie-doublewood-12-yo-malt-scotch-whisky-id3999",
     "price": 8824,
-    "src": "https://shop.us.thebalvenie.com/",
+    "src": "https://shop.us.thebalvenie.com/products/the-balvenie-doublewood-12",
     "ml": 700
   },
   {
