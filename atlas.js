@@ -122,24 +122,32 @@ const zones=[
  [[-5.92,55.58],[-5.68,55.56],[-5.4,55.55],[-5.4,55.23],[-5.86,55.23]]
 ];
 function schedule(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;drawMarkers()})}
+let markerKey='';
 function drawMarkers(host=$('#markers'),mapView=map){
- host.replaceChildren();
- if(!ready||!map)return;
+ if(!ready||!map){host.replaceChildren();markerKey='';return}
  const w=host.clientWidth,h=host.clientHeight, occupied=[[0,0,255,58],[0,h-58,w,h]];
  const candidates=[];
  for(const d of view){
  const p=mapView.project([d.b,d.a]);if(p.x<0||p.y<0||p.x>w||p.y>h)continue;
- candidates.push({x:p.x,y:p.y,n:d.n,c:colors[d.r],selected:d.i===active,click:()=>{select(d.i,true);if(innerWidth<=850)$('#detail').scrollIntoView({behavior:'smooth',block:'nearest'})}});
+ candidates.push({key:d.n,x:p.x,y:p.y,n:d.n,c:colors[d.r],selected:d.i===active,click:()=>{select(d.i,true);if(innerWidth<=850)$('#detail').scrollIntoView({behavior:'smooth',block:'nearest'})}});
  }
  if(areaIndex===0&&(mode==='terrain'||(mode==='both'&&mapView.getZoom()>6.6))&&mapView.getZoom()<12)for(const p of peaks){
  const xy=mapView.project([p[2],p[1]]);if(xy.x<0||xy.y<0||xy.x>w||xy.y>h)continue;
- candidates.push({x:xy.x,y:xy.y,n:'▲ '+p[0]+' · '+p[3]+' м',c:'#805738',peak:true,click:()=>{ $('#note').textContent=p[0]+' · '+p[3]+' м' }});
+ candidates.push({key:'▲ '+p[0],x:xy.x,y:xy.y,n:'▲ '+p[0]+' · '+p[3]+' м',c:'#805738',peak:true,click:()=>{ $('#note').textContent=p[0]+' · '+p[3]+' м' }});
  }
  candidates.sort((a,b)=>Number(!!b.selected)-Number(!!a.selected)||Number(!!a.peak)-Number(!!b.peak));
+ // Узлы создаются только при смене набора маркеров, иначе обновляются позиции и классы — фокус сохраняется
+ const key=candidates.map(a=>a.key).join('|');
+ if(key!==markerKey){
+ markerKey=key;host.replaceChildren();
+ for(const a of candidates){host.append(document.createElement('button'),document.createElement('button'))}
+ }
  const collides=(x,y,ww,hh)=>x<3||y<3||x+ww>w-3||y+hh>h-3||occupied.some(([l,t,r,b])=>x<r+3&&x+ww>l-3&&y<b+3&&y+hh>t-3);
- for(const a of candidates){
- const pt=document.createElement('button');pt.className='point'+(a.peak?' peak':'')+(a.selected?' selected':'');pt.style.setProperty('--c',a.c);pt.style.left=a.x+'px';pt.style.top=a.y+'px';pt.title=a.n;pt.setAttribute('aria-label',a.n);pt.onclick=a.click;host.append(pt);
- const label=document.createElement('button');label.className='label'+(a.peak?' peak':'')+(a.selected?' selected':'');label.style.setProperty('--c',a.c);label.textContent=a.n;label.onclick=a.click;label.style.visibility='hidden';host.append(label);
+ const els=host.children;
+ for(let k=0;k<candidates.length;k++){
+ const a=candidates[k],pt=els[k*2],label=els[k*2+1];
+ pt.className='point'+(a.peak?' peak':'')+(a.selected?' selected':'');pt.style.setProperty('--c',a.c);pt.style.left=a.x+'px';pt.style.top=a.y+'px';if(pt.title!==a.n)pt.title=a.n;pt.setAttribute('aria-label',a.n);pt.onclick=a.click;
+ label.className='label'+(a.peak?' peak':'')+(a.selected?' selected':'');label.style.setProperty('--c',a.c);if(label.textContent!==a.n)label.textContent=a.n;label.onclick=a.click;label.style.visibility='hidden';
  const ww=label.offsetWidth,hh=label.offsetHeight;
  const options=[[a.x+11,a.y-hh/2],[a.x-ww-11,a.y-hh/2],[a.x-ww/2,a.y-hh-11],[a.x-ww/2,a.y+11]];
  let spot=options.find(([x,y])=>!collides(x,y,ww,hh));
@@ -148,7 +156,7 @@ function drawMarkers(host=$('#markers'),mapView=map){
  const x=Math.max(3,Math.min(w-ww-3,a.x-ww/2));if(!collides(x,y,ww,hh)){spot=[x,y];break}
  }
  }
- if(spot){label.style.left=spot[0]+'px';label.style.top=spot[1]+'px';label.style.visibility='visible';occupied.push([spot[0],spot[1],spot[0]+ww,spot[1]+hh])}else label.remove();
+ if(spot){label.style.left=spot[0]+'px';label.style.top=spot[1]+'px';label.style.visibility='visible';occupied.push([spot[0],spot[1],spot[0]+ww,spot[1]+hh])}
  }
 }
 
