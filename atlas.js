@@ -33,6 +33,7 @@ R.forEach((n,i)=>{if(areaOf[i]!==areaIndex)return;
 document.querySelectorAll('[data-mode]').forEach(b=>{b.hidden=areaIndex!==0&&b.dataset.mode==='zones'});
  if(areaIndex!==0&&mode==='zones')mode='both';
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(mode===b.dataset.mode)));
+ $('#scotlandNote').hidden=k!==0;
  if(ready)reserve();
  if(!fade||reducedMotion.matches){then?.();return}
  const pane=$('#mapPane');pane.style.opacity=0;
@@ -101,7 +102,9 @@ function renderList(){
  b.innerHTML='<span>'+d.n+'</span><span>'+rub(Math.min(...items(d).map(j=>P[j].price)))+'</span>';
  b.onclick=()=>{select(d.i,true);if(innerWidth<=850)$('#detail').scrollIntoView({behavior:'smooth',block:'start'})};$('#list').append(b);
  }
- $('#count').textContent='Вискикурни · '+view.length+' / Релизы · '+view.reduce((n,d)=>n+items(d).length,0);
+ // Счётчик вверху и заголовок списка показывают текущий отбор
+ const n=view.length,r=view.reduce((n,d)=>n+items(d).length,0);
+ $('.scope').textContent=$('#count').textContent=n+' '+plural(n,'вискикурня','вискикурни','вискикурен')+' · '+r+' '+plural(r,'релиз','релиза','релизов');
 }
 function frameView(){
  
@@ -494,7 +497,6 @@ function googleLinks(d){
  const locations=[['Google Карты',prefix+'search/?api=1&query='+coords],['Спутник',prefix+'@?api=1&map_action=map&center='+coords+'&zoom=18&basemap=satellite'],['Street View',prefix+'@?api=1&map_action=pano&viewpoint='+coords]];
  return '<nav class="googleLinks" aria-label="Место в Google Картах">'+locations.map(([n,href])=>'<a target="_blank" rel="noopener noreferrer" href="'+href.replace(/&/g,'&amp;')+'">'+n+'</a>').join('')+'</nav>'
 }
-$('.scope').textContent=D.length+' '+plural(D.length,'вискикурня','вискикурни','вискикурен')+' · '+P.length+' '+plural(P.length,'релиз','релиза','релизов');
 size();ready=true;changeArea(0);filter();clearTimeout(fitTimer);homeMap(0);
 // Края встроенного растра растворяются: на карте нет прямоугольной границы
 relief.onload=()=>{
