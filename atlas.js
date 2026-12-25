@@ -51,8 +51,9 @@ function priceRank(price){
 }
 function detail(){
  const d=D[active], out=$('#detail');
- if(!d){out.innerHTML='<p>Ничего не найдено. Измените фильтры или нажмите «Сбросить фильтры».</p>';return}
+ if(!d){out.innerHTML='<p>Ничего не найдено. Измените фильтры или нажмите «Сбросить фильтры».</p>';$('#cardSummary').textContent='Ничего не найдено';return}
  const p=areaIndex===0?closestPeak(d):null,list=items(d);
+ $('#cardSummary').innerHTML='<b>'+d.n+'</b> · '+R[d.r]+(list.length?' · от '+rub(Math.min(...list.map(j=>P[j].price))):'');
  out.innerHTML='<small>'+R[d.r]+' · '+places[areaIndex]+'</small><h2>'+d.n+'</h2><p class="place">'+d.loc+'</p>'+
  '<p class="facts">'+types[d.i]+' · <span id="height">Определяю высоту…</span>'+(p?'<br><button class="peakLink" aria-pressed="'+!!link+'">Ближайшая из отмеченных вершин: <span>▲ '+p[0]+' · '+p[3]+' м · около '+Math.round(distance(p,d))+' км</span></button>':'')+'</p>'+
  googleLinks(d)+'<div class="actions"><button id="building">Приблизить на карте</button></div>'+
@@ -100,7 +101,7 @@ function renderList(){
  for(const d of view){
  const b=document.createElement('button');b.setAttribute('aria-current',String(d.i===active));
  b.innerHTML='<span>'+d.n+'</span><span>'+rub(Math.min(...items(d).map(j=>P[j].price)))+'</span>';
- b.onclick=()=>{select(d.i,true);if(innerWidth<=850)$('#detail').scrollIntoView({behavior:'smooth',block:'start'})};$('#list').append(b);
+ b.onclick=()=>{select(d.i,true);if(narrow.matches)setCard(true)};$('#list').append(b);
  }
  // Счётчик вверху и заголовок списка показывают текущий отбор
  const n=view.length,r=view.reduce((n,d)=>n+items(d).length,0);
@@ -119,6 +120,8 @@ function filter(){
  byName=D.some(d=>d.items.some(i=>itemMatch(d,i)))&&!R.some((r,i)=>norm(r)===norm(query.value)||english[i].split(" ").includes(norm(query.value)));
  view=D.filter(d=>areaOf[d.r]===areaIndex&&(+reg.value<0||d.r===+reg.value)&&items(d).length).sort((a,b)=>a.n.localeCompare(b.n));
  document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',String(+b.value===+reg.value)));
+ // На телефоне кнопка «Фильтры» показывает число активных фильтров
+ const set=$('#filterCount'),used=(+reg.value>=0)+(budget.value!=='99999')+(query.value!=='');set.textContent=used||'';$('#filterToggle').setAttribute('aria-label','Фильтры'+(used?', активных: '+used:''));
  if(!view.some(d=>d.i===active))active=view[0]?.i??-1;
  detail();renderList();schedule();if(ready)fitTimer=setTimeout(frameView,180);
 }
@@ -133,6 +136,13 @@ query.oninput=()=>{
 };
 query.onkeydown=e=>{if(e.key==='Enter'&&active>=0)select(active,true)};
 reg.onchange=budget.onchange=filter;
+$('#filterToggle').onclick=()=>{const open=$('#filters').classList.toggle('open');$('#filterToggle').setAttribute('aria-expanded',String(open))};
+// Карточка на телефоне: свёрнутая строка под картой раскрывается и занимает экран, повторное нажатие возвращает к карте
+function setCard(open){
+ document.body.classList.toggle('cardOpen',open);$('#cardBar').setAttribute('aria-expanded',String(open));
+ const scroll={behavior:reducedMotion.matches?'auto':'smooth'};open?$('#cardBar').scrollIntoView({...scroll,block:'start'}):scrollTo({...scroll,top:0})
+}
+$('#cardBar').onclick=()=>setCard(!document.body.classList.contains('cardOpen'));
 $('#home').onclick=()=>{query.value='';reg.value=-1;budget.value='99999';active=areaIndex===0?3:D.find(d=>areaOf[d.r]===areaIndex).i;filter();clearTimeout(fitTimer);homeMap()};
 function homeMap(duration=600){if(ready)map.fitBounds(extents[areaIndex],{padding:32,duration,maxZoom:10})}
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
@@ -161,7 +171,7 @@ function drawMarkers(host=$('#markers'),mapView=map){
  const candidates=[];
  for(const d of view){
  const p=mapView.project([d.b,d.a]);if(p.x<0||p.y<0||p.x>W||p.y>H)continue;
- candidates.push({key:d.n,x:p.x,y:p.y,n:d.n,c:colors[d.r],selected:d.i===active,click:()=>{select(d.i,true);if(innerWidth<=850)$('#detail').scrollIntoView({behavior:'smooth',block:'nearest'})}});
+ candidates.push({key:d.n,x:p.x,y:p.y,n:d.n,c:colors[d.r],selected:d.i===active,click:()=>select(d.i,true)});
  }
  const zoom=mapView.getZoom();
  if(areaIndex===0&&(mode==='terrain'||(mode==='both'&&zoom>6.6))&&zoom<12)for(const p of peaks){
@@ -236,8 +246,20 @@ function size(){
 // Кнопки над картой и строка статуса — не место для подписей
 function reserve(){
  const pane=canvas.getBoundingClientRect(),tools=$('.tools').getBoundingClientRect();
- ui=[[0,0,tools.right-pane.left,tools.bottom-pane.top],[0,H-58,W,H]]
+ ui=[[0,0,tools.right-pane.left,tools.bottom-pane.top],[0,H-58,W,H]];
+ if(narrow.matches){const r=$('#layers').getBoundingClientRect();ui.push([r.left-pane.left-4,r.top-pane.top-4,r.right-pane.left+4,r.bottom-pane.top+4])}
 }
+// На телефоне слои лежат на карте, а регионы, бюджет и сброс — в панели «Фильтры»
+const narrow=matchMedia('(max-width:850px)');
+function flowBar(){
+ const mobile=narrow.matches,bar=$('#bar');
+ (mobile?$('#mapPane'):bar).append($('#layers'));
+ (mobile?$('#panel'):bar).append($('#chips'));
+ (mobile?$('#panel'):$('.tools')).append($('#home'));
+ if(!mobile)bar.append($('.scope'));
+ reserve()
+}
+narrow.addEventListener('change',()=>{flowBar();size();paint()});
 function shape(paths){
  g.beginPath();
  for(const ring of paths){
@@ -472,15 +494,28 @@ canvas.onpointerdown=e=>{clearTimeout(fitTimer);stopFlight();canvas.setPointerCa
 canvas.onpointermove=e=>{
  if(!points.has(e.pointerId)||!motion)return;
  points.set(e.pointerId,[e.offsetX,e.offsetY]);const [a,b]=[...points.values()],x=b?(a[0]+b[0])/2:a[0],y=b?(a[1]+b[1])/2:a[1];
- if(!motion.moved&&Math.hypot(x-motion.x,y-motion.y)<4)return;
- motion.moved=true;const level=b?clamp(motion.z+Math.log2(Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1]))/motion.dist),4,Math.max(9,Math.min(14,motion.z+1))):motion.z;
+ if(!motion.moved){
+ const dx=x-motion.x,dy=y-motion.y,touch=e.pointerType==='touch'&&!b;
+ // координата относительно окна: холст уезжает вместе со страницей, и offsetY её не почувствует
+ if(touch&&motion.scroll){scrollPage(e.clientY,e.timeStamp);return}
+ if(Math.hypot(dx,dy)<(touch?12:4))return;
+ // Палец: вертикальный свайп листает страницу, иначе большой холст с touch-action:none не дал бы прокрутить её
+ if(touch&&Math.abs(dy)>Math.abs(dx)){motion.scroll=true;motion.y=e.clientY;motion.t=e.timeStamp;motion.v=0;return}
+ motion.moved=true;
+ }
+ const level=b?clamp(motion.z+Math.log2(Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1]))/motion.dist),4,Math.max(9,Math.min(14,motion.z+1))):motion.z;
  const s=256*2**level;center=[motion.p[0]-(x-W/2)/s,motion.p[1]-(y-H/2)/s];z=level;scale=s;repaint()
 };
+// Страница идёт за пальцем и по инерции после отпускания
+function scrollPage(y,t){
+ const dy=motion.y-y;scrollBy(0,dy);motion.v=.8*motion.v+.2*dy/Math.max(1,t-motion.t);motion.y=y;motion.t=t
+}
 canvas.onpointerup=canvas.onpointercancel=e=>{
- if(!motion)return;const wasMoved=motion.moved;points.delete(e.pointerId);anchor();
+ if(!motion)return;const moved=motion.moved,scroll=motion.scroll,v=motion.v;points.delete(e.pointerId);anchor();
  if(motion){motion.moved=true;return}
- if(wasMoved)move(center,z);
- else if(mode==='terrain'){
+ if(scroll){if(Math.abs(v)>.25&&!reducedMotion.matches)scrollBy({top:clamp(v*260,-900,900),behavior:'smooth'});return}
+ if(moved)move(center,z);
+ else if(mode==='terrain'&&e.type==='pointerup'){
   selectedSpot=geo(screenWorld(e.offsetX,e.offsetY));const [lng,lat]=selectedSpot,el=document.createElement('span');
   $('#note').replaceChildren(lat.toFixed(4)+'°, '+lng.toFixed(4)+'° · ',el);el.textContent='Определяю высоту…';heightAt(lat,lng,el);repaint()
  }
@@ -497,7 +532,7 @@ function googleLinks(d){
  const locations=[['Google Карты',prefix+'search/?api=1&query='+coords],['Спутник',prefix+'@?api=1&map_action=map&center='+coords+'&zoom=18&basemap=satellite'],['Street View',prefix+'@?api=1&map_action=pano&viewpoint='+coords]];
  return '<nav class="googleLinks" aria-label="Место в Google Картах">'+locations.map(([n,href])=>'<a target="_blank" rel="noopener noreferrer" href="'+href.replace(/&/g,'&amp;')+'">'+n+'</a>').join('')+'</nav>'
 }
-size();ready=true;changeArea(0);filter();clearTimeout(fitTimer);homeMap(0);
+size();flowBar();ready=true;changeArea(0);filter();clearTimeout(fitTimer);homeMap(0);
 // Края встроенного растра растворяются: на карте нет прямоугольной границы
 relief.onload=()=>{
  const c=document.createElement('canvas'),soft=64,bottom=56;c.width=relief.naturalWidth;c.height=relief.naturalHeight;
