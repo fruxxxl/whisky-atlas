@@ -62,7 +62,7 @@ function detail(){
  '</div></article>';
  }).join('');
  $('#building').onclick=()=>{if(ready){clearTimeout(fitTimer);map.flyTo({center:[d.b,d.a],zoom:12,duration:600});if(innerWidth<=850)$('#mapPane').scrollIntoView({block:'center'})}};
- $('.peakLink').onclick=showPeak;
+ const peakButton=$('.peakLink');if(peakButton)peakButton.onclick=showPeak;
  const target=$('#height');if(d.h!=null)target.innerHTML='<a target="_blank" rel="noopener" href="'+d.hsrc+'">≈ '+d.h+' м над морем</a>';else heightAt(d.a,d.b,target);
 }
 // Линия от вискикурни к ближайшей вершине: показывает обе точки, повторное нажатие убирает линию
