@@ -10,7 +10,7 @@ const english=['islay айлей','highland хайленд','speyside спейс
 const itemMatch=(d,i)=>[d.n,aliases[d.i],P[i].n].some(t=>norm(t).includes(norm(query.value)));
 let byName=false;
 const items=d=>d.items.filter(i=>P[i].price<=+budget.value && (itemMatch(d,i)||(!byName&&[R[d.r],english[d.r],d.loc].some(t=>norm(t).includes(norm(query.value))))));
-let fitTimer,active=3, view=[], mode='both', map=null, ready=false, frame=0, heightRequest=0, link=null;
+let fitTimer,active=3, view=[], mode='both', map=null, ready=false, frame=0, heightRequest=0, link=null, restoring=false, still=false;
 const terrainUrl='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
 const places=['Шотландия','Остров Ирландия','США','Япония'];
 const areaOf=[0,0,0,0,0,1,1,2,3,3,1];
@@ -35,11 +35,11 @@ document.querySelectorAll('[data-mode]').forEach(b=>{b.hidden=areaIndex!==0&&b.d
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(mode===b.dataset.mode)));
  $('#scotlandNote').hidden=k!==0;
  if(ready)reserve();
- if(!fade||reducedMotion.matches){then?.();return}
+ if(!fade||reducedMotion.matches||still){then?.();return}
  const pane=$('#mapPane');pane.style.opacity=0;
  setTimeout(()=>{homeMap(0);then?.();pane.style.opacity=1},170)
 }
-area.onchange=()=>changeArea(+area.value,true,filter);
+area.onchange=()=>{changeArea(+area.value,true,filter);writeHash(true)};
 function closestPeak(d){
  return [...peaks].sort((a,b)=>distance(a,d)-distance(b,d))[0];
 }
@@ -56,7 +56,7 @@ function detail(){
  $('#cardSummary').innerHTML='<b>'+d.n+'</b> · '+R[d.r]+(list.length?' · от '+rub(Math.min(...list.map(j=>P[j].price))):'');
  out.innerHTML='<small>'+R[d.r]+' · '+places[areaIndex]+'</small><h2>'+d.n+'</h2><p class="place">'+d.loc+'</p>'+
  '<p class="facts">'+types[d.i]+' · <span id="height">Определяю высоту…</span>'+(p?'<br><button class="peakLink" aria-pressed="'+!!link+'">Ближайшая из отмеченных вершин: <span>▲ '+p[0]+' · '+p[3]+' м · около '+Math.round(distance(p,d))+' км</span></button>':'')+'</p>'+
- googleLinks(d)+'<div class="actions"><button id="building">Приблизить на карте</button></div>'+
+ googleLinks(d)+'<div class="actions"><button id="building">Приблизить на карте</button><button id="share">Поделиться</button></div>'+
  (list.length?'<h3 class="releases">Релизы<span> · цены в Москве на 25.12.2026</span></h3>':'')+
  list.map(j=>{
  const p=P[j],rank=priceRank(p.price);
@@ -65,6 +65,7 @@ function detail(){
  }).join('');
  $('#building').onclick=()=>{if(ready){clearTimeout(fitTimer);map.flyTo({center:[d.b,d.a],zoom:12,duration:600});if(innerWidth<=850)$('#mapPane').scrollIntoView({block:'center'})}};
  const peakButton=$('.peakLink');if(peakButton)peakButton.onclick=showPeak;
+ $('#share').onclick=share;
  const target=$('#height');if(d.h!=null)target.innerHTML='<a target="_blank" rel="noopener" href="'+d.hsrc+'">≈ '+d.h+' м над морем</a>';else heightAt(d.a,d.b,target);
 }
 // Линия от вискикурни к ближайшей вершине: показывает обе точки, повторное нажатие убирает линию
@@ -95,6 +96,7 @@ function select(i,focus=false){
  clearTimeout(fitTimer);selectedSpot=null;link=null;active=i;detail();renderList();schedule();$('aside').scrollTop=0;$('#note').textContent='';
  const d=D[i];
  if(focus&&ready&&d)map.flyTo({center:[d.b,d.a],zoom:Math.max(map.getZoom(),10),duration:480});
+ writeHash(true);
 }
 function renderList(){
  $('#list').replaceChildren();
@@ -124,6 +126,7 @@ function filter(){
  const set=$('#filterCount'),used=(+reg.value>=0)+(budget.value!=='99999')+(query.value!=='');set.textContent=used||'';$('#filterToggle').setAttribute('aria-label','Фильтры'+(used?', активных: '+used:''));
  if(!view.some(d=>d.i===active))active=view[0]?.i??-1;
  detail();renderList();schedule();if(ready)fitTimer=setTimeout(frameView,180);
+ writeHash(false);
 }
 query.oninput=()=>{
  const txt=norm(query.value);
@@ -143,14 +146,54 @@ function setCard(open){
  const scroll={behavior:reducedMotion.matches?'auto':'smooth'};open?$('#cardBar').scrollIntoView({...scroll,block:'start'}):scrollTo({...scroll,top:0})
 }
 $('#cardBar').onclick=()=>setCard(!document.body.classList.contains('cardOpen'));
-$('#home').onclick=()=>{query.value='';reg.value=-1;budget.value='99999';active=areaIndex===0?3:D.find(d=>areaOf[d.r]===areaIndex).i;filter();clearTimeout(fitTimer);homeMap()};
+$('#home').onclick=()=>{query.value='';reg.value=-1;budget.value='99999';active=areaIndex===0?3:D.find(d=>areaOf[d.r]===areaIndex).i;filter();clearTimeout(fitTimer);homeMap();writeHash(true)};
 function homeMap(duration=600){if(ready)map.fitBounds(extents[areaIndex],{padding:32,duration,maxZoom:10})}
-document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
- mode=b.dataset.mode;
- document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
- $('#note').textContent=mode==='terrain'?'Нажмите на карту, чтобы узнать высоту.':'';
- layers();schedule();
-});
+// Масштаб, в который страна помещается целиком
+function homeLevel(){
+ const [[w,s],[e,n]]=extents[areaIndex],a=world([w,n]),b=world([e,s]);
+ return clamp(Math.min(10,Math.log2(Math.min(Math.max(90,W-64)/Math.max(1e-9,b[0]-a[0]),Math.max(90,H-64)/Math.max(1e-9,b[1]-a[1]))/256)),4,14)
+}
+function setMode(m){
+ mode=m;document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.mode===m)));
+ $('#note').textContent=m==='terrain'?'Нажмите на карту, чтобы узнать высоту.':'';
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{setMode(b.dataset.mode);layers();schedule();writeHash(true)});
+
+// Ссылки вида #talisker, #talisker/terrain/11 или #scotland/6.2: вискикурня или страна, затем слой и масштаб
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),areaSlug=['scotland','ireland','usa','japan'];
+// Выбор и смена слоя добавляют запись в историю, зум и фильтры обновляют текущую
+function writeHash(push){
+ if(restoring)return;
+ const parts=[active>=0?slug(D[active].n):areaSlug[areaIndex]];if(mode!=='both')parts.push(mode);parts.push(Math.round(z*10)/10);
+ const hash='#'+parts.join('/');
+ if(location.hash!==hash)history[push?'pushState':'replaceState'](null,'',hash)
+}
+function applyHash(instant){
+ const [name,...rest]=location.hash.replace(/^#/,'').split('/'),layer=['both','zones','terrain'].find(m=>rest.includes(m)),zoom=rest.map(Number).find(Number.isFinite);
+ const i=D.findIndex(d=>slug(d.n)===name),k=i>=0?areaOf[D[i].r]:areaSlug.indexOf(name);
+ restoring=true;still=instant;
+ if(k<0){if(instant){changeArea(0);filter();clearTimeout(fitTimer);homeMap(0)}restoring=still=false;return}
+ changeArea(k,true,()=>{
+  if(layer&&(k===0||layer!=='zones'))setMode(layer);
+  query.value='';reg.value=-1;budget.value='99999';filter();clearTimeout(fitTimer);
+  const d=D[i],[[west,south],[east,north]]=extents[k],mid=world([(west+east)/2,(south+north)/2]),level=clamp(zoom||(d?Math.max(z,10):homeLevel()),4,14);
+  if(d)select(i);
+  if(instant)applyView(d?world([d.b,d.a]):mid,level);
+  else if(d)map.flyTo({center:[d.b,d.a],zoom:level,duration:480});
+  else if(zoom){clearTimeout(fitTimer);applyView(mid,level)}
+  else homeMap();
+  restoring=false;still=false;
+ })
+}
+window.addEventListener('popstate',()=>applyHash(false));
+// «Поделиться» копирует ссылку на текущее состояние; если буфер недоступен — выделяет текст
+async function share(){
+ writeHash(false);const url=location.href;let ok=false;
+ try{await navigator.clipboard.writeText(url);ok=true}
+ catch{const t=document.createElement('textarea');t.value=url;document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch{}t.remove()}
+ $('#share').textContent=ok?'Ссылка скопирована':'Не удалось скопировать';
+ setTimeout(()=>{const b=$('#share');if(b)b.textContent='Поделиться'},2000)
+}
 const border=[[-5.48,55.02],[-5.08,55.32],[-4.87,55.55],[-4.9,55.77],[-4.76,55.95],[-4.65,55.96],[-4.36,56.043],[-3.92,56.139],[-3.8,56.15],[-3.42,56.226],[-3.4,56.35],[-3.31,56.34],[-3.05,56.4],[-2.8,56.44],[-2.4,56.44],[-1.5,56.44]];
 
 const zones=[
@@ -442,7 +485,8 @@ function cancelFlight(){if(flight){cancelAnimationFrame(flight);flight=0}glide=n
 function stopFlight(){cancelFlight();zooming=false}
 function tick(){
  flight=0;if(animation){cancelAnimationFrame(animation);animation=0}
- if(!glide)return;glide(performance.now());if(glide)flight=requestAnimationFrame(tick)
+ if(!glide)return;glide(performance.now());
+ if(glide)flight=requestAnimationFrame(tick);else writeHash(false)
 }
 // Тайлы конечного вида запрашиваются в начале полёта
 function prefetch(p,level){
@@ -454,7 +498,7 @@ function prefetch(p,level){
 // Длительность растёт с изменением масштаба, но не больше limit
 function fly(p,level,limit=600){
  stopFlight();level=clamp(level,4,14);
- if(reducedMotion.matches){applyView(p,level);return}
+ if(reducedMotion.matches||still){applyView(p,level);return}
  const start=performance.now(),from=center,z0=z,s0=scale,s1=256*2**level,up=level>=z0,dur=Math.min(limit,340+130*Math.abs(level-z0));
  prefetch(p,level);
  glide=now=>{
@@ -514,7 +558,7 @@ canvas.onpointerup=canvas.onpointercancel=e=>{
  if(!motion)return;const moved=motion.moved,scroll=motion.scroll,v=motion.v;points.delete(e.pointerId);anchor();
  if(motion){motion.moved=true;return}
  if(scroll){if(Math.abs(v)>.25&&!reducedMotion.matches)scrollBy({top:clamp(v*260,-900,900),behavior:'smooth'});return}
- if(moved)move(center,z);
+ if(moved){move(center,z);writeHash(false)}
  else if(mode==='terrain'&&e.type==='pointerup'){
   selectedSpot=geo(screenWorld(e.offsetX,e.offsetY));const [lng,lat]=selectedSpot,el=document.createElement('span');
   $('#note').replaceChildren(lat.toFixed(4)+'°, '+lng.toFixed(4)+'° · ',el);el.textContent='Определяю высоту…';heightAt(lat,lng,el);repaint()
@@ -532,7 +576,7 @@ function googleLinks(d){
  const locations=[['Google Карты',prefix+'search/?api=1&query='+coords],['Спутник',prefix+'@?api=1&map_action=map&center='+coords+'&zoom=18&basemap=satellite'],['Street View',prefix+'@?api=1&map_action=pano&viewpoint='+coords]];
  return '<nav class="googleLinks" aria-label="Место в Google Картах">'+locations.map(([n,href])=>'<a target="_blank" rel="noopener noreferrer" href="'+href.replace(/&/g,'&amp;')+'">'+n+'</a>').join('')+'</nav>'
 }
-size();flowBar();ready=true;changeArea(0);filter();clearTimeout(fitTimer);homeMap(0);
+size();flowBar();ready=true;applyHash(true);
 // Края встроенного растра растворяются: на карте нет прямоугольной границы
 relief.onload=()=>{
  const c=document.createElement('canvas'),soft=64,bottom=56;c.width=relief.naturalWidth;c.height=relief.naturalHeight;
