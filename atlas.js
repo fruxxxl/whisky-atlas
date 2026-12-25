@@ -10,7 +10,7 @@ const english=['islay айлей','highland хайленд','speyside спейс
 const itemMatch=(d,i)=>[d.n,aliases[d.i],P[i].n].some(t=>norm(t).includes(norm(query.value)));
 let byName=false;
 const items=d=>d.items.filter(i=>P[i].price<=+budget.value && (itemMatch(d,i)||(!byName&&[R[d.r],english[d.r],d.loc].some(t=>norm(t).includes(norm(query.value))))));
-let fitTimer,active=3, view=[], mode='both', map=null, ready=false, frame=0, heightRequest=0;
+let fitTimer,active=3, view=[], mode='both', map=null, ready=false, frame=0, heightRequest=0, link=null;
 const terrainUrl='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
 const places=['Шотландия','Остров Ирландия','США','Япония'];
 const areaOf=[0,0,0,0,0,1,1,2,3,3,1];
@@ -53,7 +53,7 @@ function detail(){
  if(!d){out.innerHTML='<p>Ничего не найдено. Измените фильтры или нажмите «Сбросить фильтры».</p>';return}
  const p=areaIndex===0?closestPeak(d):null,list=items(d);
  out.innerHTML='<small>'+R[d.r]+' · '+places[areaIndex]+'</small><h2>'+d.n+'</h2><p class="place">'+d.loc+'</p>'+
- '<p class="facts">'+types[d.i]+' · <span id="height">Определяю высоту…</span>'+(p?' · <span>▲ '+p[0]+' · '+p[3]+' м · около '+Math.round(distance(p,d))+' км по прямой</span>':'')+'</p>'+
+ '<p class="facts">'+types[d.i]+' · <span id="height">Определяю высоту…</span>'+(p?'<br><button class="peakLink" aria-pressed="'+!!link+'">Ближайшая из отмеченных вершин: <span>▲ '+p[0]+' · '+p[3]+' м · около '+Math.round(distance(p,d))+' км</span></button>':'')+'</p>'+
  googleLinks(d)+'<div class="actions"><button id="building">Приблизить на карте</button></div>'+
  (list.length?'<h3 class="releases">Релизы<span> · цены в Москве на 25.12.2026</span></h3>':'')+
  list.map(j=>{
@@ -62,7 +62,18 @@ function detail(){
  '</div></article>';
  }).join('');
  $('#building').onclick=()=>{if(ready){clearTimeout(fitTimer);map.flyTo({center:[d.b,d.a],zoom:12,duration:600});if(innerWidth<=850)$('#mapPane').scrollIntoView({block:'center'})}};
+ $('.peakLink').onclick=showPeak;
  const target=$('#height');if(d.h!=null)target.innerHTML='<a target="_blank" rel="noopener" href="'+d.hsrc+'">≈ '+d.h+' м над морем</a>';else heightAt(d.a,d.b,target);
+}
+// Линия от вискикурни к ближайшей вершине: показывает обе точки, повторное нажатие убирает линию
+function showPeak(){
+ const d=D[active],p=areaIndex===0?closestPeak(d):null;if(!p)return;
+ $('.peakLink').setAttribute('aria-pressed',String(!link));
+ if(link){link=null;repaint();return}
+ link={from:[d.b,d.a],to:[p[2],p[1]],km:Math.round(distance(p,d))};
+ clearTimeout(fitTimer);
+ map.fitBounds([[Math.min(d.b,p[2]),Math.min(d.a,p[1])],[Math.max(d.b,p[2]),Math.max(d.a,p[1])]],{padding:W<480?70:110,duration:600,maxZoom:11.5});
+ if(innerWidth<=850)$('#mapPane').scrollIntoView({block:'center'});
 }
 async function heightAt(lat,lon,target){
  const req=target.id==='height'?++heightRequest:0;
@@ -79,7 +90,7 @@ async function heightAt(lat,lon,target){
  }catch{if(target.isConnected&&(!req||req===heightRequest))target.textContent='Высота точки не загрузилась';}
 }
 function select(i,focus=false){
- clearTimeout(fitTimer);selectedSpot=null;active=i;detail();renderList();schedule();$('aside').scrollTop=0;$('#note').textContent='';
+ clearTimeout(fitTimer);selectedSpot=null;link=null;active=i;detail();renderList();schedule();$('aside').scrollTop=0;$('#note').textContent='';
  const d=D[i];
  if(focus&&ready&&d)map.flyTo({center:[d.b,d.a],zoom:Math.max(map.getZoom(),10),duration:480});
 }
@@ -355,8 +366,8 @@ function paint(){
    g.globalAlpha=.88;g.lineWidth=1.6;g.strokeStyle=colors[i];g.stroke()
   }g.restore()
  }
- // Приоритет подписей: выбранная вискикурня, остальные вискикурни и вершины, затем города и названия регионов
- layout=ui.slice();drawMarkers();
+ // Приоритет подписей: расстояние на линии, выбранная вискикурня, остальные вискикурни и вершины, затем города и названия регионов
+ layout=ui.slice();if(link)drawLink();drawMarkers();
  const own=layout.length;
  for(const [name,b,a] of towns){const {x,y}=project([b,a]);caption(name,x,y,'#374e52',false)}
  // Название региона ищет свободное место рядом с исходной точкой
@@ -366,6 +377,16 @@ function paint(){
  let mpp=40075017/scale*Math.cos(geo(center)[1]*pi/180),dist=[5,10,20,50,100,200,500,1000,2000,5000,10000,20000,50000,100000,200000,500000].filter(k=>k/mpp<=82).pop()||5;
  $('#scale').style.width=dist/mpp+'px';$('#scale').textContent=dist>=1000?dist/1000+' км':dist+' м';
  $('#status').textContent=drawn===total&&total?'Terrain Tiles':loading?'Загружается рельеф…':failed?'Рельеф недоступен':'Встроенная карта'
+}
+// Пунктир от вискикурни к вершине и расстояние по прямой в плашке посередине
+function drawLink(){
+ const a=project(link.from),b=project(link.to),x=(a.x+b.x)/2,y=(a.y+b.y)/2,text=link.km+' км по прямой';
+ g.save();g.setLineDash([5,4]);g.lineWidth=1.4;g.strokeStyle='#5c4426';g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();g.restore();
+ g.font='600 12px system-ui';const w=g.measureText(text).width,l=x-w/2-8,t=y-10;
+ g.fillStyle='#fffdf5';g.strokeStyle='#bd7624';g.lineWidth=1;g.beginPath();
+ if(g.roundRect)g.roundRect(l,t,w+16,20,10);else g.rect(l,t,w+16,20);
+ g.fill();g.stroke();g.textAlign='center';g.fillStyle='#173d37';g.fillText(text,x,y+4);
+ layout.push([l,t,l+w+16,t+20]);
 }
 // Подпись на холсте: точка города с именем справа или центрированное название региона. Не рисуется при пересечении
 function caption(name,x,y,color,region){
