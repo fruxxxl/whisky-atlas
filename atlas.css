@@ -53,7 +53,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) clamp(370px,32%,520px);fle
 #zones{accent-color:#19483e}
 #home{top:12px;right:12px}
 #note{bottom:68px;left:12px;background:#fffdf8;border-radius:8px;padding:7px 12px;max-width:85%}
-#note:empty,#filterToggle,#cardBar,#detail:empty{display:none}
+#note:empty,#filterToggle,#toMap,#detail:empty{display:none}
 #map .leaflet-control-attribution{font-size:10px;max-width:min(500px,70vw);text-align:right;background:#fffffff0}
 #map .leaflet-control-zoom{margin-bottom:16px}
 #map .leaflet-tooltip{font:600 13px system-ui;border:0;color:#103c37;border-radius:6px}
@@ -62,6 +62,17 @@ main{display:grid;grid-template-columns:minmax(0,1fr) clamp(370px,32%,520px);fle
 .pin.current{box-shadow:0 0 0 5px #eab35c,0 2px 8px #0008}
 aside{overflow:auto;padding:0 20px 24px}
 .row{justify-content:space-between}
+#cardNav:not([hidden]){display:flex;align-items:center;gap:4px;position:sticky;top:0;z-index:1;padding:6px 0;background:#faf9f4;border-bottom:1px solid #d4ded5}
+#cardNav button{border:0;background:transparent;font-size:14px;padding:9px 6px;color:#16675a}
+#cardNav #backList{font-weight:600;margin-right:auto}
+#cardNav button:hover,#applied button:hover{background:#deece3}
+#drinks{scroll-margin-top:64px}
+#applied:not(:empty){display:flex;gap:5px;flex-wrap:wrap;padding-top:12px}
+#applied button{font-size:13px;padding:5px 10px;border-radius:18px;background:#eaf0eb}
+#applied button::after{content:' ×';margin-left:5px}
+#empty{color:#526860;margin-top:0}
+#list .matching{color:#80511b;margin-top:3px}
+#reset{white-space:nowrap}
 #reset,.peakLink{border:0;text-decoration:underline;text-underline-offset:3px;color:#35645a;background:none;padding:0;font-size:14px}
 #detail{padding:20px 0 6px;border-bottom:1px solid #bccbc2;overflow-wrap:anywhere}
 .kicker{text-transform:uppercase;letter-spacing:1.3px;color:#885919;font-size:12px;font-weight:600}
@@ -126,10 +137,11 @@ summary{cursor:pointer;font-size:14px;font-weight:600}
  #layers button{padding:6px}
  #home{top:56px;right:9px;font-size:13px}
  aside{overflow:visible;padding:0 14px 40px}
- #cardBar:not(:empty){display:block;width:100%;text-align:left;border:none;border-bottom:1px solid #cad6ce;background:none;padding:14px 0}
- #cardBar::after{content:'▾';float:right}
- #cardBar[aria-expanded=true]::after{content:'▴'}
- #cardBar[aria-expanded=false]+#detail{display:none}
+ #toMap{display:block}
+ #cardNav button{min-height:40px;font-size:13px}
+ #list button>small{white-space:normal;text-align:right}
+ #list button>span{min-width:0;overflow-wrap:anywhere}
+ #applied button{min-height:36px}
 }
 .pin{width:100%;height:100%}
 .peak{font-size:18px;color:#883d14;text-shadow:1px 1px 2px white}
