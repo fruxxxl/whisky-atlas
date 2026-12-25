@@ -33,6 +33,7 @@ R.forEach((n,i)=>{if(areaOf[i]!==areaIndex)return;
 document.querySelectorAll('[data-mode]').forEach(b=>{b.hidden=areaIndex!==0&&b.dataset.mode==='zones'});
  if(areaIndex!==0&&mode==='zones')mode='both';
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(mode===b.dataset.mode)));
+ if(ready)reserve();
  if(!fade||reducedMotion.matches){then?.();return}
  const pane=$('#mapPane');pane.style.opacity=0;
  setTimeout(()=>{homeMap(0);then?.();pane.style.opacity=1},170)
@@ -129,26 +130,31 @@ const zones=[
  [...border,[-1.5, 55.88], [-2.0805, 55.8694], [-2.0219, 55.8049], [-2.0219, 55.8049], [-2.0786, 55.7906], [-2.0925, 55.7567], [-2.1631, 55.7229], [-2.2417, 55.6507], [-2.3063, 55.6452], [-2.3272, 55.6255], [-2.2785, 55.5894], [-2.2566, 55.549], [-2.183, 55.4626], [-2.2118, 55.4342], [-2.3252, 55.3981], [-2.36, 55.362], [-2.4635, 55.3609], [-2.552, 55.3139], [-2.6256, 55.2625], [-2.6306, 55.2231], [-2.6843, 55.1914], [-2.6843, 55.1914], [-2.7191, 55.1673], [-2.8226, 55.1345], [-2.8504, 55.1116], [-2.8504, 55.1116], [-2.8504, 55.1116], [-2.922, 55.0722], [-2.9539, 55.0416], [-3.0295, 55.046], [-3.0503, 54.9814], [-3.0503, 54.9814], [-3.23, 54.9], [-3.55, 54.83], [-4.1, 54.6], [-5.25, 54.54], [-5.4, 54.8]],
  [[-5.92,55.58],[-5.68,55.56],[-5.4,55.55],[-5.4,55.23],[-5.86,55.23]]
 ];
-function schedule(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;drawMarkers()})}
-const markers=new Map(); // ключ маркера → {point,label}
+// Вне перерисовки холста подписи маркеров обходят города и регионы, которые остались на холсте
+function schedule(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;layout=ui.concat(captions);drawMarkers()})}
+const markers=new Map(); // ключ маркера → {point,label,w,h,side}
+// Единое правило для всех подписей: прямоугольник целиком на карте и не пересекает уже занятые
+// Кроме собственного маркера: его точка уже занята этой же подписью
+const free=(x,y,w,h,own=null)=>x>=2&&y>=2&&x+w<=W-2&&y+h<=H-2&&!layout.some(([l,t,r,b,key])=>key!==own&&x<r+3&&x+w>l-3&&y<b+3&&y+h>t-3);
 function drawMarkers(host=$('#markers'),mapView=map){
  if(!ready||!map){host.replaceChildren();markers.clear();return}
- const w=host.clientWidth,h=host.clientHeight, occupied=[[0,0,255,58],[0,h-58,w,h]];
  const candidates=[];
  for(const d of view){
- const p=mapView.project([d.b,d.a]);if(p.x<0||p.y<0||p.x>w||p.y>h)continue;
+ const p=mapView.project([d.b,d.a]);if(p.x<0||p.y<0||p.x>W||p.y>H)continue;
  candidates.push({key:d.n,x:p.x,y:p.y,n:d.n,c:colors[d.r],selected:d.i===active,click:()=>{select(d.i,true);if(innerWidth<=850)$('#detail').scrollIntoView({behavior:'smooth',block:'nearest'})}});
  }
- if(areaIndex===0&&(mode==='terrain'||(mode==='both'&&mapView.getZoom()>6.6))&&mapView.getZoom()<12)for(const p of peaks){
- const xy=mapView.project([p[2],p[1]]);if(xy.x<0||xy.y<0||xy.x>w||xy.y>h)continue;
- candidates.push({key:'▲ '+p[0],x:xy.x,y:xy.y,n:'▲ '+p[0]+' · '+p[3]+' м',c:'#805738',peak:true,click:()=>{ $('#note').textContent=p[0]+' · '+p[3]+' м' }});
+ const zoom=mapView.getZoom();
+ if(areaIndex===0&&(mode==='terrain'||(mode==='both'&&zoom>6.6))&&zoom<12)for(const p of peaks){
+ const xy=mapView.project([p[2],p[1]]);if(xy.x<0||xy.y<0||xy.x>W||xy.y>H)continue;
+ // Высота вершины видна в режиме «Рельеф» и при приближении
+ candidates.push({key:'▲ '+p[0],x:xy.x,y:xy.y,n:p[0]+(mode==='terrain'||zoom>=10?' · '+p[3]+' м':''),c:'#7a5a3a',peak:true,click:()=>{$('#note').textContent=p[0]+' · '+p[3]+' м'}});
  }
  candidates.sort((a,b)=>Number(!!b.selected)-Number(!!a.selected)||Number(!!a.peak)-Number(!!b.peak));
- const collides=(x,y,ww,hh)=>x<3||y<3||x+ww>w-3||y+hh>h-3||occupied.some(([l,t,r,b])=>x<r+3&&x+ww>l-3&&y<b+3&&y+hh>t-3);
  // Узлы переиспользуются по ключу маркера: создаются только новые, удаляются исчезнувшие, порядок — перемещением тех же узлов, фокус сохраняется
  const seen=new Set(candidates.map(a=>a.key));
  for(const [key,m] of markers)if(!seen.has(key)){m.point.remove();m.label.remove();markers.delete(key)}
  let prev=null;
+ // Сначала все точки занимают место: ни одна подпись не закроет чужой маркер
  for(const a of candidates){
  let m=markers.get(a.key);
  if(!m){
@@ -159,23 +165,27 @@ function drawMarkers(host=$('#markers'),mapView=map){
  }
  if(prev?prev.label.nextSibling!==m.point:host.firstChild!==m.point){host.insertBefore(m.point,prev?prev.label.nextSibling:host.firstChild);host.insertBefore(m.label,m.point.nextSibling)}
  prev=m;
- const pt=m.point,label=m.label;
- pt.className='point'+(a.peak?' peak':'')+(a.selected?' selected':'');pt.style.setProperty('--c',a.c);pt.style.left=a.x+'px';pt.style.top=a.y+'px';if(pt.title!==a.n)pt.title=a.n;pt.setAttribute('aria-label',a.n);pt.onclick=a.click;
+ const pt=m.point;
+ pt.className='point'+(a.peak?' peak':'')+(a.selected?' selected':'');pt.style.setProperty('--c',a.c);pt.style.setProperty('--x',a.x+'px');pt.style.setProperty('--y',a.y+'px');if(pt.title!==a.n)pt.title=a.n;pt.setAttribute('aria-label',a.n);pt.onclick=a.click;
+ layout.push([a.x-9,a.y-9,a.x+9,a.y+9,a.key]);
+ }
+ for(const a of candidates){
+ const m=markers.get(a.key),label=m.label;
  label.className='label'+(a.peak?' peak':'')+(a.selected?' selected':'');label.style.setProperty('--c',a.c);label.onclick=a.click;
  // Размер подписи измеряется только при смене текста: во время анимации камеры макет не пересчитывается
  if(label.textContent!==a.n){label.textContent=a.n;m.w=0}
- const ww=m.w||(m.w=label.offsetWidth),hh=m.h||(m.h=label.offsetHeight);
- const sides=[[a.x+11,a.y-hh/2],[a.x-ww-11,a.y-hh/2],[a.x-ww/2,a.y-hh-11],[a.x-ww/2,a.y+11]];
+ const ww=m.w||(m.w=label.offsetWidth),hh=m.h||(m.h=label.offsetHeight),gap=a.selected?13:8;
+ const sides=[[a.x+gap,a.y-hh/2],[a.x-ww-gap,a.y-hh/2],[a.x-ww/2,a.y-hh-gap],[a.x-ww/2,a.y+gap]];
  // Прежняя сторона подписи сохраняется, пока свободна: при движении камеры подписи не прыгают между сторонами точки
  let spot=sides[m.side];
- if(spot&&collides(spot[0],spot[1],ww,hh))spot=null;
- if(!spot){const i=sides.findIndex(([x,y])=>!collides(x,y,ww,hh));spot=sides[i]||null;m.side=i<0?null:i}
+ if(spot&&!free(spot[0],spot[1],ww,hh,a.key))spot=null;
+ if(!spot){const i=sides.findIndex(([x,y])=>free(x,y,ww,hh,a.key));spot=sides[i]||null;m.side=i<0?null:i}
  if(!spot&&a.selected){
- for(let dy=25;dy<h&&!spot;dy+=24)for(const y of [a.y-dy,a.y+dy]){
- const x=Math.max(3,Math.min(w-ww-3,a.x-ww/2));if(!collides(x,y,ww,hh)){spot=[x,y];break}
+ for(let dy=25;dy<H&&!spot;dy+=24)for(const y of [a.y-dy,a.y+dy]){
+ const x=Math.max(2,Math.min(W-ww-2,a.x-ww/2));if(free(x,y,ww,hh,a.key)){spot=[x,y];break}
  }
  }
- if(spot){label.style.left=spot[0]+'px';label.style.top=spot[1]+'px';label.style.visibility='visible';occupied.push([spot[0],spot[1],spot[0]+ww,spot[1]+hh])}
+ if(spot){label.style.setProperty('--x',spot[0]+'px');label.style.setProperty('--y',spot[1]+'px');label.style.visibility='visible';layout.push([spot[0],spot[1],spot[0]+ww,spot[1]+hh])}
  else label.style.visibility='hidden';
  }
 }
@@ -188,8 +198,8 @@ const otherOutlines=extraLand.map(ps=>ps.map(p=>p.map(world)));
 const outlines=land.map(p=>p.map(world)),country=scotland.map(p=>p.map(world)),districts=zones.map(p=>p.map(world));
 const names=[[-6.42,55.92],[-4.67,57.99],[-3.35,57.6],[-3.58,55.4],[-5.5,55.27]];
 const towns=[['Дублин',-6.26,53.35],['Белфаст',-5.93,54.6],['Корк',-8.47,51.9],['Голуэй',-9.05,53.27],['Луисвилл',-85.76,38.25],['Лексингтон',-84.5,38.04],['Франкфорт',-84.87,38.2],['Осака',135.5,34.69],['Нагоя',136.91,35.18],['Киото',135.77,35.01],['Токио',139.69,35.68],['Эдинбург',-3.19,55.953],['Глазго',-4.25,55.864],['Инвернесс',-4.224,57.478],['Абердин',-2.1,57.15],['Данди',-2.97,56.46],['Перт',-3.43,56.4],['Стерлинг',-3.94,56.116],['Форт-Уильям',-5.11,56.82],['Портри',-6.195,57.414],['Сторновей',-6.39,58.21],['Керкуолл',-2.96,58.98],['Даффтаун',-3.127,57.445],['Порт-Эллен',-6.19,55.63],['Кэмпбелтаун',-5.605,55.425],['Алнесс',-4.258,57.696],['Тейн',-4.05,57.812],['Уик',-3.093,58.44],['Обан',-5.47,56.415],['Ротс',-3.206,57.527],['Элгин',-3.316,57.65],['Боумор',-6.285,55.757],['Данун',-4.928,55.95]];
-let W,H,z=6,center=world([-4.7,57.18]),scale=256*2**z,animation=0,selectedSpot=null,layout=[];
-const tiles=new Map(),relief=new Image();let pinned=new Set();
+let W,H,z=6,center=world([-4.7,57.18]),scale=256*2**z,animation=0,selectedSpot=null,layout=[],captions=[],ui=[];
+const tiles=new Map(),relief=new Image();let pinned=new Set(),feathered=null;
 let retryTimer=0;
 // Один отложенный repaint на конец кулдауна неудачных тайлов, только в онлайне
 function scheduleRetry(delay){
@@ -201,6 +211,12 @@ function size(){
  W=canvas.clientWidth||1;H=canvas.clientHeight||1;
  const dpr=Math.min(2,window.devicePixelRatio||1);
  canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);g.setTransform(dpr,0,0,dpr,0,0);
+ for(const m of markers.values())m.w=0;reserve()
+}
+// Кнопки над картой и строка статуса — не место для подписей
+function reserve(){
+ const pane=canvas.getBoundingClientRect(),tools=$('.tools').getBoundingClientRect();
+ ui=[[0,0,tools.right-pane.left,tools.bottom-pane.top],[0,H-58,W,H]]
 }
 function shape(paths){
  g.beginPath();
@@ -267,23 +283,25 @@ function repaint(){
 }
 function base(){
  g.fillStyle='#c8e1ea';g.fillRect(0,0,W,H);
- shape(areaIndex<=1?outlines:otherOutlines[areaIndex-1]);g.fillStyle='#f2f1dc';g.fill();g.lineWidth=1.05;g.strokeStyle='#82aaa4';g.stroke();
+ // При сильном приближении берег показывают тайлы высот, и контур суши слабеет
+ g.lineWidth=1.05;g.strokeStyle='rgba(130,170,164,'+(1-.7*clamp((z-10)/3,0,1))+')';
+ shape(areaIndex<=1?outlines:otherOutlines[areaIndex-1]);g.fillStyle='#f2f1dc';g.fill();g.stroke();
  if(areaIndex===1){shape(otherOutlines[0]);g.fill();g.stroke()}
- if(areaIndex===0&&mode!=='zones'&&relief.naturalWidth&&z<8)reliefLayer()
+ if(areaIndex===0&&mode!=='zones'&&feathered&&z<8)reliefLayer()
 }
 // Встроенная подложка рельефа Шотландии; по строкам, чтобы приблизить проекцию Меркатора
 function reliefLayer(){
- if(areaIndex!==0||!relief.naturalWidth)return;
+ if(areaIndex!==0||!feathered)return;
  const left=project([-8.8,61]).x,right=project([-.4,61]).x;
  const rows=100;g.save();g.globalAlpha=mode==='terrain'?1:.87;
  for(let i=0;i<rows;i++){
   const top=project([0,61-i*6.5/rows]).y,bottom=project([0,61-(i+1)*6.5/rows]).y;
-  if(bottom>=0&&top<H)g.drawImage(relief,0,i*relief.naturalHeight/rows,relief.naturalWidth,relief.naturalHeight/rows,left,top,right-left,bottom-top+.4)
+  if(bottom>=0&&top<H)g.drawImage(feathered,0,i*feathered.height/rows,feathered.width,feathered.height/rows,left,top,right-left,bottom-top+.4)
  }g.restore()
 }
 function paint(){
  if(!ready)return;
- layout=[];base();
+ base();
  const level=Math.floor(z);
  let drawn=0,total=0,failed=0,loading=0,cooldown=0;
  // Идёт полёт камеры или щипок: новые тайлы не запрашиваются, чтобы не грузить промежуточные масштабы
@@ -317,21 +335,25 @@ function paint(){
    g.globalAlpha=.88;g.lineWidth=1.6;g.strokeStyle=colors[i];g.stroke()
   }g.restore()
  }
- if(areaIndex===0&&mode!=='terrain'&&z<10)names.forEach((pt,i)=>{const {x,y}=project(pt);caption(R[i].toUpperCase(),x,y,colors[i],true)});
+ // Приоритет подписей: выбранная вискикурня, остальные вискикурни и вершины, затем города и названия регионов
+ layout=ui.slice();drawMarkers();
+ const own=layout.length;
  for(const [name,b,a] of towns){const {x,y}=project([b,a]);caption(name,x,y,'#374e52',false)}
+ // Название региона ищет свободное место рядом с исходной точкой
+ if(areaIndex===0&&mode!=='terrain'&&z<10)names.forEach((pt,i)=>{const {x,y}=project(pt);for(const [dx,dy] of [[0,0],[0,-26],[0,26],[-70,0],[70,0],[-70,-26],[70,-26],[-70,26],[70,26]])if(caption(R[i].toUpperCase(),x+dx,y+dy,colors[i],true))break});
+ captions=layout.slice(own);
  if(selectedSpot&&mode==='terrain'){let {x,y}=project(selectedSpot);g.beginPath();g.arc(x,y,6,0,2*pi);g.fillStyle='#a33215';g.fill();g.strokeStyle='#fff';g.lineWidth=2;g.stroke()}
  let mpp=40075017/scale*Math.cos(geo(center)[1]*pi/180),dist=[5,10,20,50,100,200,500,1000,2000,5000,10000,20000,50000,100000,200000,500000].filter(k=>k/mpp<=82).pop()||5;
  $('#scale').style.width=dist/mpp+'px';$('#scale').textContent=dist>=1000?dist/1000+' км':dist+' м';
- $('#status').textContent=drawn===total&&total?'Terrain Tiles':loading?'Загружается рельеф…':failed?'Рельеф недоступен':'Встроенная карта';
- drawMarkers()
+ $('#status').textContent=drawn===total&&total?'Terrain Tiles':loading?'Загружается рельеф…':failed?'Рельеф недоступен':'Встроенная карта'
 }
+// Подпись на холсте: точка города с именем справа или центрированное название региона. Не рисуется при пересечении
 function caption(name,x,y,color,region){
- g.font=(region?'bold ':'')+(W<480?11:12)+'px system-ui';const w=g.measureText(name).width;
- const l=x-w/2-3,r=x+w/2+3;
- if(!region&&view.some(d=>{const pt=project([d.b,d.a]);return Math.abs(pt.x-x)<86&&Math.abs(pt.y-y)<19}))return;
- if(l<0||r>W||y<24||y>H-42||layout.some(([a,b,c,d])=>l<c&&r>a&&y-15<d&&y+5>b))return;
- g.textAlign='center';g.lineWidth=3;g.strokeStyle='#fffef1';g.strokeText(name,x,y);g.fillStyle=color;g.fillText(name,x,y);
- layout.push([l,y-15,r,y+5])
+ g.font=(region?'bold ':'600 ')+(W<480?11:12)+'px system-ui';const w=g.measureText(name).width,l=region?x-w/2-3:x+3;
+ if(!free(l,y-14,w+6,18))return false;
+ g.textAlign=region?'center':'left';g.lineJoin='round';g.lineWidth=3;g.strokeStyle='#fffdf5';g.strokeText(name,region?x:x+6,y);g.fillStyle=color;g.fillText(name,region?x:x+6,y);
+ if(!region){g.beginPath();g.arc(x,y-4,2.2,0,2*pi);g.fill();g.lineWidth=1;g.stroke()}
+ layout.push([l,y-14,l+w+6,y+4]);return true
 }
 function applyView(p,level){
  const [[left,bottom],[right,top]]=extents[areaIndex];
@@ -422,8 +444,7 @@ canvas.onpointerup=canvas.onpointercancel=e=>{
 canvas.onwheel=e=>{e.preventDefault();zoomBy(clamp(-e.deltaY*(e.deltaMode?.35:.005),-.6,.6),e.offsetX,e.offsetY)};
 canvas.ondblclick=e=>zoomTo(Math.round(z)+1,e.offsetX,e.offsetY);
 $('#plus').onclick=()=>zoomTo(Math.round(z)+1);$('#minus').onclick=()=>zoomTo(Math.round(z)-1);
-// После смены размера подписи измеряются заново
-window.addEventListener('resize',()=>{size();for(const m of markers.values())m.w=0;paint()});
+window.addEventListener('resize',()=>{size();paint()});
 window.addEventListener('online',repaint);
 map={project,getZoom:()=>z,fitBounds,flyTo:({center,zoom,duration})=>fly(world(center),zoom,duration),easeTo:({center,zoom,duration})=>fly(world(center),zoom,duration)};
 
@@ -434,4 +455,13 @@ function googleLinks(d){
 }
 $('.scope').textContent=D.length+' '+plural(D.length,'вискикурня','вискикурни','вискикурен')+' · '+P.length+' '+plural(P.length,'релиз','релиза','релизов');
 size();ready=true;changeArea(0);filter();clearTimeout(fitTimer);homeMap(0);
-relief.onload=repaint;relief.src=RELIEF_IMAGE;
+// Края встроенного растра растворяются: на карте нет прямоугольной границы
+relief.onload=()=>{
+ const c=document.createElement('canvas'),soft=56,bottom=24;c.width=relief.naturalWidth;c.height=relief.naturalHeight;
+ const x=c.getContext('2d');x.drawImage(relief,0,0);x.globalCompositeOperation='destination-in';
+ for(const [x0,y0,x1,y1,w,h] of [[0,0,soft,0,soft,c.height],[c.width,0,c.width-soft,0,soft,c.height],[0,0,0,soft,c.width,soft],[0,c.height,0,c.height-bottom,c.width,bottom]]){
+  const t=x.createLinearGradient(x0,y0,x1,y1);t.addColorStop(0,'rgba(0,0,0,0)');t.addColorStop(1,'#000');x.fillStyle=t;x.fillRect(Math.min(x0,x1),Math.min(y0,y1),w,h)
+ }
+ feathered=c;repaint()
+};
+relief.src=RELIEF_IMAGE;
