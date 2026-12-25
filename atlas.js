@@ -242,9 +242,10 @@ const stores=[
  ['Декантер','https://decanter.ru/search?q='],
  ['Крю','https://www.cru.ru/search/?q=']
 ];
+const availability={OutOfStock:'нет в наличии',BackOrder:'под заказ',InStoreOnly:'только в магазине'};
 function quoteLine(o,currency){
  const shop=new URL(o.url).hostname.replace(/^www\./,'');
- const status={OutOfStock:'нет в наличии',BackOrder:'под заказ',InStoreOnly:'только в магазине'}[o.status];
+ const status=availability[o.status];
  const date=(o.date||'2026-12-25').split('-').reverse().join('.');
  return '<div class="quote">'+external(o.url,shop)+' · '+money(o.price,currency)+
   (o.was?' <del>'+money(o.was)+'</del> −'+Math.round(100*(1-o.price/o.was))+'%':'')+
@@ -253,27 +254,30 @@ function quoteLine(o,currency){
 function offer(p){
  const all=offers(p),best=all[0];
  const term=encodeURIComponent(p.n.split(' · ')[0]);
- const search=stores.map(([shop,url])=>external(url+term,shop)).join(' · ');
+ const search=stores.map(([shop,url])=>external(url+term,shop)).join('');
  const value=rubles(p),priced=P.map(rubles).filter(Boolean),below=priced.filter(v=>v<value).length;
  const rank=value?'<div class="rank">'+(below?'Дороже '+Math.round(below/priced.length*100)+'% рублёвых позиций':'Минимальная цена в рублях')+'</div>':'';
- return (p.variant?'<span class="meta">Цена за '+p.variant+'</span>':'')+
-  (best?'<strong>≈ '+money(best.price,p.currency)+'</strong> '+(p.ml/1000).toLocaleString('ru-RU')+' л'+rank+
-   quoteLine(best,p.currency):'<span class="meta">Цена не найдена</span>')+
-  '<details><summary>'+(all.length>1?'Сравнить цены · '+all.length+' '+plural(all.length,'магазин','магазина','магазинов'):'Искать цены в РФ')+'</summary>'+
-  all.slice(1).map(o=>quoteLine(o,p.currency)).join('')+
-  '<span class="meta">Проверить цены и акции в своём городе</span>'+search+'</details>';
+ const amount=best?'<strong>≈ '+money(best.price,p.currency)+'</strong>':'';
+ const info=best?[p.variant,(p.ml/1000).toLocaleString('ru-RU')+' л',availability[best.status]].filter(Boolean).join(' · '):'';
+ return '<details><summary><span>'+(all.length?'Цены · '+all.length+' '+plural(all.length,'магазин','магазина','магазинов'):'Поиск цен')+
+  '</span>'+amount+(info?'<small>'+info+'</small>':'')+'</summary>'+
+  all.map(o=>quoteLine(o,p.currency)).join('')+rank+
+  (value?'<span class="meta">Цены по Москве. Наличие уточняйте у продавца.</span>':'')+
+  '<p>Проверить цены и акции в своём городе</p><div class="links">'+search+'</div></details>';
 }
 function product(p,selected){
  const index=P.indexOf(p);
  const image=photos[index]?'<a href="'+p.src+'" target="_blank" rel="noopener"><img alt="'+escapeText(p.n)+'" src="'+photos[index]+'"></a>':'';
  const note=p.note?'<p>'+p.note+(p.noteUrl?' '+external(p.noteUrl,new URL(p.noteUrl).hostname.replace(/^www\./,'')):'')+'</p>':'';
- const profile=p.taste?'<div class="profile">'+p.taste.map(key=>tastes[key]).join(' · ')+
-  ' '+external(p.tasteUrl||p.url,'Источник')+'</div>':'<div class="meta">Вкус и аромат не уточнены</div>';
+ const profile=p.taste?'<div class="profile">'+external(p.tasteUrl||p.url,'Вкус и аромат')+' — '+p.taste.map(key=>tastes[key].toLowerCase()).join(', ')+'</div>':'';
  const video=(id,label)=>'<div class="review">'+external('https://www.youtube.com/watch?v='+id,'▶ '+label)+'</div>';
  const original=(p.videos||[]).map((v,i)=>video(v,'alcorithm'+(p.videos.length>1?' · '+(i+1):''))).join('');
  const other=p.review?video(p.review.id,p.review.author+' — '+p.review.title):'';
- return '<article'+(p===selected?' class="highlight"':'')+'>'+image+'<div><b>'+escapeText(p.n)+'</b><span class="meta">('+p.pron+')</span>'+
-  profile+'<div class="prices" data-index="'+index+'">'+offer(p)+'</div>'+note+original+other+'</div></article>';
+ const count=(p.videos?.length||0)+(p.review?1:0);
+ return '<article'+(p===selected?' class="highlight"':'')+'><div class="bottle">'+image+
+  '<div><h4>'+escapeText(p.n)+'</h4><span class="meta">('+p.pron+')</span>'+profile+'</div></div>'+
+  '<div class="prices" data-index="'+index+'">'+offer(p)+'</div>'+
+  '<details><summary>Обзоры · '+count+'</summary>'+note+original+other+'</details></article>';
 }
 function showPeak(peak){
  if(peakLine){
@@ -295,11 +299,14 @@ function detail(selected){
  const list=items(d);
  if(selected)list.sort((a,b)=>Number(b===selected)-Number(a===selected));
  out.innerHTML='<div class="kicker">'+nameOf(d)+'</div><h2>'+d.n+'</h2><span class="meta">('+d.pron+')</span>'+
-  '<p>'+d.loc+'</p><p class="muted">'+types[D.indexOf(d)]+' · <span id="height">Определяю высоту…</span></p>'+
+  '<section class="location"><h3>Расположение</h3><p>'+d.loc+'</p>'+
+  '<div class="muted">'+types[D.indexOf(d)]+' · <span id="height">Определяю высоту…</span></div>'+
+  '<div class="actions"><button id="building">Приблизить</button><button id="share">Поделиться</button></div>'+
+  '<details><summary>Карты и панорамы</summary>'+googleLinks(d)+
   (peak?'<button class="peakLink" aria-pressed="false">▲ '+peak[0]+' · '+peak[3]+' м · в '+Math.round(dist(peak)/1000)+' км</button>':'')+
-  '<p>'+d.about+' '+external(d.source,'Источник')+'</p>'+googleLinks(d)+
-  '<div class="actions"><button id="building">Приблизить</button><button id="share">Поделиться</button></div><div class="muted" id="zoomInfo"></div>'+
-  '<h3>Напитки и обзоры</h3><span class="meta">Цены за бутылку · РФ по Москве · наличие уточняйте у продавца</span>'+
+  '<div class="muted" id="zoomInfo"></div></details></section>'+
+  '<section class="story"><h3>О производителе</h3><p>'+d.about+' '+external(d.source,'Источник')+'</p></section>'+
+  '<h3>Напитки · '+list.length+'</h3>'+
   list.map(p=>product(p,selected)).join('');
  $('#building').onclick=()=>{focusPlace(d,Math.min(map.getMaxZoom(),Math.max(17,map.getZoom()+2)));$('#mapPane').scrollIntoView({block:'nearest'})};
  zoomInfo();
