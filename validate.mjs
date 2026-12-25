@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { buildKml } from './build-kml.mjs';
 
 const read = file => readFile(new URL(file, import.meta.url), 'utf8');
-const { R, colors, D, aliases, types, P, areaOf, places, areaSlug, english, slug } = new Function(await read('catalog.js') + ';return{R,colors,D,aliases,types,P,areaOf,places,areaSlug,english,slug}')();
+const { R, colors, D, aliases, types, P, areaOf, places, areaSlug, english, tastes, slug } = new Function(await read('catalog.js') + ';return{R,colors,D,aliases,types,P,areaOf,places,areaSlug,english,tastes,slug}')();
 const { photos, boundaries } = new Function(await read('assets.js') + ';return{photos,boundaries}')();
 const kml = await read('whisky-atlas.kml');
 
@@ -31,6 +31,11 @@ const checks = [
     });
   }],
   ['у каждой позиции есть карточка с ценой или обзор', () => P.forEach((p, i) => {
+    if (p.taste) {
+      assert.ok(p.taste.length && p.taste.every(key => Object.hasOwn(tastes, key)), p.n);
+      assert.equal(new Set(p.taste).size, p.taste.length, p.n);
+      assert.equal(new URL(p.tasteUrl || p.url).protocol, 'https:', p.n);
+    }
     if (p.src || photos[i]) assert.ok(p.src && photos[i], p.n);
     if (p.price != null) {
       assert.ok(p.price > 0 && p.ml > 0 && new URL(p.url).protocol === 'https:', p.n);

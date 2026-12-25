@@ -17,7 +17,24 @@ function rubles(p){
  const best=offers(p)[0];
  return best&&!p.currency&&best.status!=='OutOfStock'?best.price:null;
 }
-const items=d=>d.items.map(i=>P[i]).filter(p=>!budget.value||Math.abs(rubles(p)-budget.value)<=budget.value*.2);
+const taste=$('#taste');
+const checks=Object.entries(tastes).map(([key,name])=>{
+ const label=document.createElement('label'),box=document.createElement('input');
+ box.type='checkbox';box.value=key;
+ label.append(box,name);
+ $('#notes').append(label);
+ return box;
+});
+let notes=[];
+function setNotes(keys){
+ if(keys)for(const box of checks)box.checked=keys.includes(box.value);
+ notes=checks.filter(box=>box.checked).map(box=>box.value);
+ $('#taste summary').textContent='Вкус и аромат'+(notes.length?' · '+notes.length:'');
+}
+function items(d){
+ return d.items.map(i=>P[i]).filter(p=>notes.every(key=>p.taste?.includes(key))&&
+  (!budget.value||Math.abs(rubles(p)-budget.value)<=budget.value*.2));
+}
 const sorted=[...D].sort((a,b)=>a.n.localeCompare(b.n));
 const smallScreen=matchMedia('(max-width:850px)');
 let active=null,view=[],base=null,peakLine=null;
@@ -250,11 +267,13 @@ function product(p,selected){
  const index=P.indexOf(p);
  const image=photos[index]?'<a href="'+p.src+'" target="_blank" rel="noopener"><img alt="'+escapeText(p.n)+'" src="'+photos[index]+'"></a>':'';
  const note=p.note?'<p>'+p.note+(p.noteUrl?' '+external(p.noteUrl,new URL(p.noteUrl).hostname.replace(/^www\./,'')):'')+'</p>':'';
+ const profile=p.taste?'<div class="profile">'+p.taste.map(key=>tastes[key]).join(' · ')+
+  ' '+external(p.tasteUrl||p.url,'Источник')+'</div>':'<div class="meta">Вкус и аромат не уточнены</div>';
  const video=(id,label)=>'<div class="review">'+external('https://www.youtube.com/watch?v='+id,'▶ '+label)+'</div>';
  const original=(p.videos||[]).map((v,i)=>video(v,'alcorithm'+(p.videos.length>1?' · '+(i+1):''))).join('');
  const other=p.review?video(p.review.id,p.review.author+' — '+p.review.title):'';
  return '<article'+(p===selected?' class="highlight"':'')+'>'+image+'<div><b>'+escapeText(p.n)+'</b><span class="meta">('+p.pron+')</span>'+
-  '<div class="prices" data-index="'+index+'">'+offer(p)+'</div>'+note+original+other+'</div></article>';
+  profile+'<div class="prices" data-index="'+index+'">'+offer(p)+'</div>'+note+original+other+'</div></article>';
 }
 function showPeak(peak){
  if(peakLine){
@@ -322,7 +341,7 @@ function filter(fit){
  view=sorted.filter(d=>(area===-1||areaOf[d.r]===area)&&
   (regionId===-1||d.r===regionId)&&items(d).length);
  clusters.clearLayers().addLayers(view.map(d=>markers.get(d)));
- $('#filterToggle').textContent='Фильтры'+(area>=0||regionId>=0||budget.value?' •':'');
+ $('#filterToggle').textContent='Фильтры'+(area>=0||regionId>=0||budget.value||notes.length?' •':'');
  if(fit)showAll();
  if(map.getZoom()!=null)drawLabels();
 }
@@ -348,9 +367,20 @@ function changeFilters(fit){
  select(!fit&&view.includes(active)?active:null,false);
 }
 budget.onchange=()=>changeFilters(false);
+function changeTaste(keys){
+ setNotes(keys);
+ changeFilters(false);
+ if(!active)showAll();
+}
+$('#notes').onchange=()=>changeTaste();
+$('#clearTaste').onclick=()=>changeTaste([]);
+document.addEventListener('click',e=>{if(!taste.contains(e.target))taste.open=false});
+taste.onkeydown=e=>{
+ if(e.key==='Escape'){taste.open=false;$('#taste summary').focus()}
+};
 $('#filterToggle').onclick=()=>$('#filterToggle').setAttribute('aria-expanded',$('#filters').classList.toggle('open'));
 function reset(){
- geography();budget.value='';changeFilters(true);
+ geography();budget.value='';setNotes([]);changeFilters(true);
  window.scrollTo(0,0);
 }
 $('#reset').onclick=$('#home').onclick=reset;
@@ -468,7 +498,9 @@ combobox(region,$('#regions'),geographyChoices,c=>{
 combobox(query,$('#results'),choices,c=>{
  if(c.d){
   if(!view.includes(c.d)||(c.p&&!items(c.d).includes(c.p))){
-   geography();budget.value='';filter(false);
+   geography();budget.value='';
+   if(!items(c.d).length||(c.p&&!items(c.d).includes(c.p)))setNotes([]);
+   filter(false);
   }
   select(c.d,true,c.p);
  }else{
@@ -492,7 +524,7 @@ let restoring=false;
 function writeHash(push){
  if(restoring)return;
  const target=active?slug(active.n):regionId>=0?'region-'+regionId:areaSlug[area]||'world';
- const hash='#'+[target,base,map.getZoom(),...($('#zones').checked?[]:['plain'])].join('/');
+ const hash='#'+[target,base,map.getZoom(),...(notes.length?['taste-'+notes.join('-')]:[]),...($('#zones').checked?[]:['plain'])].join('/');
  if(location.hash!==hash)history[push?'pushState':'replaceState'](null,'',hash);
 }
 function restore(){
@@ -501,18 +533,19 @@ function restore(){
  const d=D.find(x=>slug(x.n)===name);
  const z=parts.map(Number).find(n=>n>=1&&n<=map.getMaxZoom());
  budget.value='';
+ setNotes(parts.find(v=>v.startsWith('taste-'))?.split('-').slice(1)||[]);
  const r=/^region-\d+$/.test(name)?Number(name.slice(7)):-1;
  if(R[r])geography(areaOf[r],r);else geography(areaSlug.indexOf(name));
  filter(false);
  setBase(parts.find(k=>Object.hasOwn(layers,k))||'satellite');
  $('#zones').checked=!parts.includes('plain');
  $('#zones').onchange();
- if(d)focusPlace(d,z||12);
+ if(d&&view.includes(d))focusPlace(d,z||12);
  else{
   showAll();
   if(z)map.setZoom(z);
  }
- select(d||null,false);
+ select(view.includes(d)?d:null,false);
  restoring=false;
 }
 map.on('zoomend',()=>{

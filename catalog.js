@@ -1227,6 +1227,7 @@ const types=[
   "Белорусский виски",
   "Армянский виски"
 ];
+const tastes={smoke:'Дым и торф',sweet:'Сладость',fruit:'Фрукты и ягоды',spice:'Пряности',vanilla:'Ваниль',wood:'Древесина',sea:'Морские ноты'};
 const P=[
   {
     "n": "Ardbeg 10",
@@ -1251,7 +1252,8 @@ const P=[
         "price": 8628,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["smoke", "sweet", "fruit", "spice", "vanilla"]
   },
   {
     "n": "Lagavulin 16",
@@ -1282,7 +1284,8 @@ const P=[
         "price": 11943,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["smoke", "sweet", "wood", "sea"]
   },
   {
     "n": "Laphroaig 10",
@@ -1307,7 +1310,8 @@ const P=[
         "price": 6792,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["smoke", "sweet", "sea"]
   },
   {
     "n": "Bowmore 12",
@@ -1329,7 +1333,8 @@ const P=[
         "price": 5653,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["smoke", "sweet", "fruit"]
   },
   {
     "n": "Talisker 10",
@@ -1354,7 +1359,8 @@ const P=[
         "price": 5772,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["smoke", "sweet", "fruit", "spice", "sea"]
   },
   {
     "n": "Highland Park 12",
@@ -1367,7 +1373,8 @@ const P=[
       "author": "Whisky.com",
       "title": "Highland Park Spicy & Well Rounded 12 Years | Whisky Review"
     },
-    "pron": "Ха́йленд Парк твэлв"
+    "pron": "Ха́йленд Парк твэлв",
+    "taste": ["smoke", "sweet"]
   },
   {
     "n": "Glenmorangie Original 12",
@@ -1387,7 +1394,8 @@ const P=[
         "price": 4837,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["sweet", "fruit", "vanilla"]
   },
   {
     "n": "Dalmore 12",
@@ -1418,7 +1426,8 @@ const P=[
         "price": 9767,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["fruit", "spice"]
   },
   {
     "n": "Oban 14",
@@ -1438,7 +1447,8 @@ const P=[
         "price": 10923,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["smoke", "sweet", "fruit", "sea"]
   },
   {
     "n": "Glenfiddich 12",
@@ -1464,7 +1474,8 @@ const P=[
         "price": 8216,
         "status": "InStoreOnly"
       }
-    ]
+    ],
+    "taste": ["sweet", "fruit", "wood"]
   },
   {
     "n": "Glenlivet 12",
@@ -1483,7 +1494,8 @@ const P=[
       "title": "The Glenlivet 12 Year Review: Is It Still Worth It?"
     },
     "variant": "Double Oak",
-    "pron": "Гленли́вет твэлв"
+    "pron": "Гленли́вет твэлв",
+    "taste": ["sweet", "fruit", "spice", "vanilla", "wood"]
   },
   {
     "n": "Macallan Double Cask 12",
@@ -1512,7 +1524,8 @@ const P=[
         "price": 11382,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["sweet", "fruit", "spice", "vanilla", "wood"]
   },
   {
     "n": "Aberlour 12",
@@ -1528,7 +1541,8 @@ const P=[
       "author": "Whiskey Vault",
       "title": "How to Drink Whisky - Aberlour 12"
     },
-    "pron": "Аберла́уэр твэлв"
+    "pron": "Аберла́уэр твэлв",
+    "taste": ["smoke", "fruit", "spice"]
   },
   {
     "n": "Balvenie Doublewood 12",
@@ -1548,7 +1562,8 @@ const P=[
         "price": 10101,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["sweet", "spice", "vanilla"]
   },
   {
     "n": "Auchentoshan American Oak",
@@ -1573,7 +1588,8 @@ const P=[
         "price": 3307,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["sweet", "fruit", "spice", "vanilla"]
   },
   {
     "n": "Glenkinchie 12",
@@ -1590,7 +1606,8 @@ const P=[
       "title": "Glenkinchie 12 years"
     },
     "status": "BackOrder",
-    "pron": "Гленки́нчи твэлв"
+    "pron": "Гленки́нчи твэлв",
+    "taste": ["sweet", "fruit", "spice"]
   },
   {
     "n": "Springbank 10",
@@ -1605,7 +1622,9 @@ const P=[
       "author": "Whiskey is a Journey",
       "title": "Springbank 10: Single Malt Scotch Whisky"
     },
-    "pron": "Спри́нгбэнк тен"
+    "pron": "Спри́нгбэнк тен",
+    "taste": ["smoke", "fruit", "spice"],
+    "tasteUrl": "https://www.whiskynotes.be/2022/springbank/springbank-10-12-15-18-years-2021/"
   },
   {
     "n": "Glen Scotia Double Cask",
@@ -1625,7 +1644,8 @@ const P=[
         "price": 6758,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["sweet"]
   },
   {
     "n": "Arran 10",
@@ -1650,7 +1670,8 @@ const P=[
         "price": 6622,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["fruit", "vanilla", "wood"]
   },
   {
     "n": "Old Pulteney 12",
@@ -1675,7 +1696,8 @@ const P=[
         "price": 6673,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["sweet", "fruit", "wood", "sea"]
   },
   {
     "n": "Glenfiddich 15",
@@ -1695,7 +1717,8 @@ const P=[
         "price": 8118,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["sweet", "fruit", "spice", "vanilla"]
   },
   {
     "n": "Ardbeg Uigeadail",
@@ -1721,7 +1744,8 @@ const P=[
         "price": 11552,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["smoke", "sweet", "fruit"]
   },
   {
     "n": "Talisker Skye",
@@ -1734,7 +1758,8 @@ const P=[
       "author": "Whisky.com",
       "title": "Talisker Skye | Whisky Review"
     },
-    "pron": "Та́лискер Скай"
+    "pron": "Та́лискер Скай",
+    "taste": ["smoke", "sweet", "fruit", "spice", "wood", "sea"]
   },
   {
     "n": "Glenmorangie Lasanta 12",
@@ -1755,7 +1780,8 @@ const P=[
         "price": 7353,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["sweet", "fruit", "spice"]
   },
   {
     "n": "Bushmills 10",
@@ -1775,7 +1801,8 @@ const P=[
         "price": 5375,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["sweet", "fruit", "vanilla", "wood"]
   },
   {
     "n": "Redbreast 12",
@@ -1798,7 +1825,8 @@ const P=[
         "price": 8288,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["sweet", "fruit", "spice", "wood"]
   },
   {
     "n": "Wild Turkey 101",
@@ -1813,7 +1841,8 @@ const P=[
       "title": "Is Wild Turkey 101 Still The Best Value in Bourbon?"
     },
     "status": "BackOrder",
-    "pron": "Уайлд Тёрки уан оу уан"
+    "pron": "Уайлд Тёрки уан оу уан",
+    "taste": ["sweet", "fruit", "vanilla", "wood"]
   },
   {
     "n": "Maker’s Mark",
@@ -1837,7 +1866,8 @@ const P=[
         "price": 4157,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["sweet", "fruit", "wood"]
   },
   {
     "n": "Yamazaki 12",
@@ -1857,7 +1887,8 @@ const P=[
         "price": 26172,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["sweet", "fruit", "spice", "wood"]
   },
   {
     "n": "Suntory Hakushu 12",
@@ -1882,7 +1913,9 @@ const P=[
         "price": 33596,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["smoke", "fruit"],
+    "tasteUrl": "https://house.suntory.com/hakushu-whisky/hakushu-12-years-old"
   },
   {
     "n": "Connemara Peated Single Malt",
@@ -1906,7 +1939,8 @@ const P=[
         "price": 4582,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["smoke", "sweet", "fruit", "vanilla", "wood"]
   },
   {
     "n": "Cragganmore 12",
@@ -1931,7 +1965,8 @@ const P=[
         "price": 7047,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["smoke", "sweet", "fruit", "vanilla", "wood"]
   },
   {
     "n": "Jack Daniel’s",
@@ -1955,7 +1990,8 @@ const P=[
         "price": 2763,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["smoke", "sweet", "spice", "vanilla", "wood"]
   },
   {
     "n": "Jack Daniel’s Single Barrel",
@@ -1970,7 +2006,8 @@ const P=[
       "author": "Whisky.com",
       "title": "Jack Daniel's Single Barrel | Whiskey Review"
     },
-    "pron": "Джэк Дэ́ниэлз Си́нгл Бэ́рэл"
+    "pron": "Джэк Дэ́ниэлз Си́нгл Бэ́рэл",
+    "taste": ["sweet", "vanilla", "wood"]
   },
   {
     "n": "Tullamore D.E.W. 18",
@@ -1992,7 +2029,9 @@ const P=[
         "price": 13990,
         "status": "OutOfStock"
       }
-    ]
+    ],
+    "tasteUrl": "https://decanter.ru/product/tullamore-dew-18-years-old-id82401",
+    "taste": ["sweet", "fruit", "spice", "vanilla", "wood"]
   },
   {
     "n": "Tullamore D.E.W. 10 Single Malt",
@@ -2003,7 +2042,9 @@ const P=[
     "ml": 700,
     "price": 3591,
     "status": "OutOfStock",
-    "pron": "Та́ламор Дью тен Си́нгл Молт"
+    "pron": "Та́ламор Дью тен Си́нгл Молт",
+    "taste": ["fruit"],
+    "tasteUrl": "https://distiller.com/spirits/tullamore-dew-10-year-single-malt"
   },
   {
     "n": "Torabhaig",
@@ -2019,7 +2060,8 @@ const P=[
       "author": "Whiskey Vault",
       "title": "Torabhaig Single Malt Review"
     },
-    "pron": "Торава́йг"
+    "pron": "Торава́йг",
+    "taste": ["smoke", "sweet", "fruit", "spice", "vanilla", "wood", "sea"]
   },
   {
     "n": "Laizhou Single Malt",
@@ -2037,7 +2079,8 @@ const P=[
       "author": "The Whisky Scribe",
       "title": "China’s Laizhou Distillery – Single Malts That Shocked Me!"
     },
-    "pron": "Лайчжо́у Си́нгл Молт"
+    "pron": "Лайчжо́у Си́нгл Молт",
+    "taste": ["sweet", "fruit", "spice"]
   },
   {
     "n": "Royal Ranthambore",
@@ -2053,7 +2096,8 @@ const P=[
       "author": "Whisky reviews English",
       "title": "Royal ranthambore whisky review english"
     },
-    "pron": "Ро́йал Рантхамбо́р"
+    "pron": "Ро́йал Рантхамбо́р",
+    "taste": ["smoke", "sweet", "fruit", "spice", "vanilla"]
   },
   {
     "n": "Chivas Regal 12",
@@ -2080,7 +2124,8 @@ const P=[
         "price": 5590,
         "status": "OutOfStock"
       }
-    ]
+    ],
+    "taste": ["sweet", "fruit", "vanilla"]
   },
   {
     "n": "Teeling Whiskey",
@@ -2097,7 +2142,8 @@ const P=[
       "author": "Whisky.com",
       "title": "Whiskey Review/Tasting: Teeling - The Spirit of Dublin"
     },
-    "pron": "Ти́линг Уи́ски"
+    "pron": "Ти́линг Уи́ски",
+    "taste": ["sweet", "fruit", "spice", "vanilla", "wood"]
   },
   {
     "n": "Jim Beam",
@@ -2114,7 +2160,8 @@ const P=[
       "author": "Whiskey Vault",
       "title": "Jim Beam [White Label] Review"
     },
-    "pron": "Джим Бим"
+    "pron": "Джим Бим",
+    "taste": ["spice", "wood"]
   },
   {
     "n": "Jim Beam Double Oak",
@@ -2129,7 +2176,8 @@ const P=[
       "author": "Whiskey Vault",
       "title": "Jim Beam Double Oak Review"
     },
-    "pron": "Джим Бим Да́бл Оук"
+    "pron": "Джим Бим Да́бл Оук",
+    "taste": ["sweet", "spice", "vanilla", "wood"]
   },
   {
     "n": "Jim Beam Black Triple Aged",
@@ -2140,7 +2188,8 @@ const P=[
     "ml": 1000,
     "price": 4260,
     "status": "BackOrder",
-    "pron": "Джим Бим Блэк Три́пл Эйджд"
+    "pron": "Джим Бим Блэк Три́пл Эйджд",
+    "taste": ["sweet", "fruit", "spice", "vanilla", "wood"]
   },
   {
     "n": "The Singleton 12",
@@ -2156,7 +2205,8 @@ const P=[
       "author": "Погребок",
       "title": "Шотландский виски Singleton 12 Dufftown, вы рыбов продаете? Обзор 18+"
     },
-    "pron": "Зэ Си́нглтон твэлв"
+    "pron": "Зэ Си́нглтон твэлв",
+    "taste": ["sweet", "fruit", "wood"]
   },
   {
     "n": "The Singleton of Dufftown 17 Special Release",
@@ -2171,7 +2221,8 @@ const P=[
       "author": "Malt Activist",
       "title": "(WHISKY BLOGGER HAS MELTDOWN) SINGLETON 17 DIAGEO SPECIAL RELEASE 2020 review by Malt Activist"
     },
-    "pron": "Зэ Си́нглтон ов Да́фтаун сэвэнти́н Спэ́шэл Рили́с"
+    "pron": "Зэ Си́нглтон ов Да́фтаун сэвэнти́н Спэ́шэл Рили́с",
+    "taste": ["sweet", "fruit", "spice"]
   },
   {
     "n": "Glen Moray 12",
@@ -2193,7 +2244,8 @@ const P=[
         "price": 6747,
         "status": "InStoreOnly"
       }
-    ]
+    ],
+    "taste": ["sweet", "fruit"]
   },
   {
     "n": "Glenfarclas 16",
@@ -2208,7 +2260,8 @@ const P=[
       "author": "Whisky.com",
       "title": "Glenfarclas 16 Years | Whisky Review"
     },
-    "pron": "Гленфа́рклас сиксти́н"
+    "pron": "Гленфа́рклас сиксти́н",
+    "taste": ["sweet", "fruit", "spice", "wood"]
   },
   {
     "n": "Benriach The Original Ten",
@@ -2231,7 +2284,8 @@ const P=[
         "price": 7217,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["sweet", "fruit", "spice", "wood"]
   },
   {
     "n": "Auchroisk Octave",
@@ -2243,7 +2297,8 @@ const P=[
     "price": 75.18,
     "currency": "GBP",
     "variant": "The Octave 1988 · 22 года",
-    "pron": "А́труск О́ктэйв"
+    "pron": "А́труск О́ктэйв",
+    "taste": ["sweet", "fruit", "spice", "vanilla"]
   },
   {
     "n": "Balmore Dru 8",
@@ -2253,7 +2308,9 @@ const P=[
     "url": "https://winecantina.ru/catalog/whisky/viski-balmore-dru-speyside-8-years-old-in-tube-0-7-l/",
     "ml": 700,
     "price": 5481,
-    "pron": "Балмо́р Дру эйт"
+    "pron": "Балмо́р Дру эйт",
+    "tasteUrl": "https://amwine.ru/catalog/krepkie_napitki/viski/balmore_dru_speyside_single_malt_scotch_whisky_8yo_madeira_cask/",
+    "taste": ["fruit", "spice", "wood"]
   },
   {
     "n": "Kavalan Solist Fino Sherry Cask",
@@ -2270,7 +2327,8 @@ const P=[
       "author": "Whisky In The 6",
       "title": "Kavalan Fino Solist"
     },
-    "pron": "Кавала́н Со́лист Фи́но Шэ́ри Каск"
+    "pron": "Кавала́н Со́лист Фи́но Шэ́ри Каск",
+    "taste": ["sweet", "fruit", "spice", "sea"]
   },
   {
     "n": "Kavalan Solist Port Cask 58,6%",
@@ -2287,7 +2345,9 @@ const P=[
       "title": "Kavalan Whisky Review - Solist Port Cask"
     },
     "currency": "EUR",
-    "pron": "Кавала́н Со́лист Порт Каск"
+    "pron": "Кавала́н Со́лист Порт Каск",
+    "tasteUrl": "https://decanter.ru/product/kavalan-solist-port-cask-single-cask-strength-58-6-id192346",
+    "taste": ["fruit", "spice"]
   },
   {
     "n": "Ballantine’s",
@@ -2303,7 +2363,8 @@ const P=[
       "author": "Whiskey Vault",
       "title": "The Whisk(e)y Vault - Episode 57 - Ballantine's Blended Scotch"
     },
-    "pron": "Бэ́лэнтайнз"
+    "pron": "Бэ́лэнтайнз",
+    "taste": ["sweet", "fruit", "spice", "vanilla"]
   },
   {
     "n": "Ballantine’s Shawna X",
@@ -2314,7 +2375,8 @@ const P=[
     "ml": 700,
     "price": 2910,
     "status": "OutOfStock",
-    "pron": "Бэ́лэнтайнз Шо́на Экс"
+    "pron": "Бэ́лэнтайнз Шо́на Экс",
+    "taste": ["sweet", "fruit", "spice", "vanilla"]
   },
   {
     "n": "Nikka Coffey Grain",
@@ -2330,7 +2392,9 @@ const P=[
       "author": "Whiskey is a Journey",
       "title": "Nikka Coffey Grain Whisky Review"
     },
-    "pron": "Ни́кка Ко́фи Грэйн"
+    "pron": "Ни́кка Ко́фи Грэйн",
+    "tasteUrl": "https://decanter.ru/product/nikka-coffey-grain-id13015",
+    "taste": ["sweet", "fruit", "spice", "wood"]
   },
   {
     "n": "Stairsneach 5",
@@ -2340,7 +2404,9 @@ const P=[
     "url": "https://kuper.ru/products/22260486-viski-aceo-spirits-stairsneach-islay-odnosolodovyy-700-ml-velikobritaniya-3f44b68",
     "ml": 700,
     "price": 3999.99,
-    "pron": "Ста́ршнях файв"
+    "pron": "Ста́ршнях файв",
+    "tasteUrl": "https://krd.vinotheque.ru/catalog/krepkiy_alkogol/viski/viski_islay_stairsneach_5_let_0_7_l/",
+    "taste": ["smoke", "sea"]
   },
   {
     "n": "Caol Ila 12",
@@ -2364,7 +2430,8 @@ const P=[
         "price": 7557,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["smoke", "sweet", "fruit", "sea"]
   },
   {
     "n": "Jura Winter Edition",
@@ -2386,7 +2453,8 @@ const P=[
         "price": 5517,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["sweet", "fruit", "spice", "vanilla"]
   },
   {
     "n": "Jura Journey",
@@ -2409,7 +2477,8 @@ const P=[
         "price": 4752,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["smoke", "sweet", "fruit"]
   },
   {
     "n": "Jura Gagarin",
@@ -2442,7 +2511,8 @@ const P=[
         "price": 8943,
         "status": "OutOfStock"
       }
-    ]
+    ],
+    "taste": ["sweet", "fruit", "spice", "wood"]
   },
   {
     "n": "Edradour 10",
@@ -2469,7 +2539,8 @@ const P=[
         "price": 8662,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["sweet", "fruit", "spice", "vanilla"]
   },
   {
     "n": "M&H",
@@ -2485,7 +2556,8 @@ const P=[
       "author": "Whiskey Vault",
       "title": "M&H Whisky Classic Single Malt Review"
     },
-    "pron": "Эм энд Эйч"
+    "pron": "Эм энд Эйч",
+    "taste": ["sweet", "fruit", "spice", "vanilla", "wood"]
   },
   {
     "n": "Bell’s",
@@ -2501,7 +2573,8 @@ const P=[
       "author": "The Single Malt Review",
       "title": "Bell's Blended Scotch Whisky: The Single Malt Review Episode 173"
     },
-    "pron": "Бэлз"
+    "pron": "Бэлз",
+    "taste": ["smoke", "fruit", "spice", "wood"]
   },
   {
     "n": "Hudson Baby Bourbon",
@@ -2517,7 +2590,9 @@ const P=[
       "author": "GreatDrams Whisky Reviews",
       "title": "Whisky Tastings / Review:  Hudson Baby Bourbon Video Review"
     },
-    "pron": "Ха́дсон Бэ́йби Бёрбон"
+    "pron": "Ха́дсон Бэ́йби Бёрбон",
+    "tasteUrl": "https://decanter.ru/product/hudson-baby-bourbon-id135757",
+    "taste": ["smoke", "sweet", "wood"]
   },
   {
     "n": "Hudson Manhattan Rye",
@@ -2533,7 +2608,9 @@ const P=[
       "author": "drinkswhisky",
       "title": "NEW YORK WHISKEY??? - HUDSON MANHATTAN RYE REVIEW"
     },
-    "pron": "Ха́дсон Манхэ́тэн Рай"
+    "pron": "Ха́дсон Манхэ́тэн Рай",
+    "tasteUrl": "https://decanter.ru/product/hudson-manhattan-rye-id135756",
+    "taste": ["spice"]
   },
   {
     "n": "Wolfburn Morven",
@@ -2548,7 +2625,9 @@ const P=[
       "author": "Whisky.com",
       "title": "Wolfburn Morven | Whisky Review with Mark Westmorland"
     },
-    "pron": "Ву́лфбёрн Мо́рвэн"
+    "pron": "Ву́лфбёрн Мо́рвэн",
+    "taste": ["smoke", "sweet", "fruit", "spice", "vanilla", "wood", "sea"],
+    "tasteUrl": "https://wolfburn.com/pages/frequently-asked-questions"
   },
   {
     "n": "Wolfburn Langskip",
@@ -2571,7 +2650,8 @@ const P=[
         "price": 5610,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["fruit"]
   },
   {
     "n": "Tomatin 14 Port Cask",
@@ -2587,7 +2667,8 @@ const P=[
       "author": "Whisky.com",
       "title": "Whisky Review/Tasting: Tomatin 14 years"
     },
-    "pron": "Тома́тин форти́н Порт Каск"
+    "pron": "Тома́тин форти́н Порт Каск",
+    "taste": ["fruit"]
   },
   {
     "n": "Tomatin 12",
@@ -2614,7 +2695,8 @@ const P=[
         "price": 7642,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["fruit"]
   },
   {
     "n": "Bladnoch Samsara",
@@ -2636,7 +2718,8 @@ const P=[
         "price": 13303,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["sweet", "fruit", "vanilla"]
   },
   {
     "n": "Craigellachie",
@@ -2659,7 +2742,8 @@ const P=[
         "price": 8266,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["smoke", "sweet", "fruit", "spice", "vanilla", "sea"]
   },
   {
     "n": "Benromach 10",
@@ -2675,7 +2759,8 @@ const P=[
       "author": "Gwhisky",
       "title": "Benromach 10 REVIEW: Entry-level GOLD?"
     },
-    "pron": "Бенро́мах тен"
+    "pron": "Бенро́мах тен",
+    "taste": ["smoke", "sweet", "fruit", "spice", "wood"]
   },
   {
     "n": "Port Charlotte 10",
@@ -2699,7 +2784,8 @@ const P=[
         "price": 10532,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["smoke", "sweet", "fruit", "spice", "vanilla", "sea"]
   },
   {
     "n": "Bruichladdich The Classic Laddie Scottish Barley",
@@ -2722,7 +2808,8 @@ const P=[
         "price": 10690,
         "status": "OutOfStock"
       }
-    ]
+    ],
+    "taste": ["sweet", "fruit", "spice", "wood", "sea"]
   },
   {
     "n": "Glen Deveron 16",
@@ -2737,7 +2824,9 @@ const P=[
       "author": "Whisky.com",
       "title": "Whisky Review/Tasting: Glen Deveron 16"
     },
-    "pron": "Глен Дэ́вэрон сиксти́н"
+    "pron": "Глен Дэ́вэрон сиксти́н",
+    "taste": ["smoke", "fruit", "spice", "wood"],
+    "tasteUrl": "https://distiller.com/spirits/glen-deveron-16-year"
   },
   {
     "n": "Kemlya",
@@ -2760,7 +2849,8 @@ const P=[
         "price": 16618,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["fruit", "spice", "wood"]
   },
   {
     "n": "Penderyn Myth",
@@ -2775,7 +2865,8 @@ const P=[
       "author": "Whisky.com",
       "title": "Whisky Review/Tasting: Penderyn Myth"
     },
-    "pron": "Пенде́рин Миф"
+    "pron": "Пенде́рин Миф",
+    "taste": ["sweet", "fruit", "wood"]
   },
   {
     "n": "Tullibardine 500 Sherry Finish",
@@ -2804,7 +2895,8 @@ const P=[
         "price": 6375,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["sweet", "fruit", "spice"]
   },
   {
     "n": "Inchgower 14",
@@ -2819,7 +2911,8 @@ const P=[
       "author": "Whisky.com",
       "title": "Flora & Fauna: Inchgower 14 years"
     },
-    "pron": "Инчга́уэр форти́н"
+    "pron": "Инчга́уэр форти́н",
+    "taste": ["sweet", "fruit", "spice"]
   },
   {
     "n": "Hatozaki",
@@ -2834,7 +2927,8 @@ const P=[
       "author": "Whiskey Vault",
       "title": "Hatozaki Japanese Whisky Review"
     },
-    "pron": "Хатодза́ки"
+    "pron": "Хатодза́ки",
+    "taste": ["smoke", "sweet", "fruit", "spice", "wood"]
   },
   {
     "n": "Aerstone Sea Cask 10",
@@ -2850,7 +2944,8 @@ const P=[
       "author": "Whiskey Vault",
       "title": "Aerstone 10 Year \"Land Cask\" & \"Sea Cask\" Review"
     },
-    "pron": "Э́рстоун Си Каск тен"
+    "pron": "Э́рстоун Си Каск тен",
+    "taste": ["sweet", "vanilla", "wood", "sea"]
   },
   {
     "n": "Grant’s 25",
@@ -2861,7 +2956,9 @@ const P=[
     "ml": 700,
     "price": 30180,
     "status": "OutOfStock",
-    "pron": "Грэнтс твэ́нти файв"
+    "pron": "Грэнтс твэ́нти файв",
+    "taste": ["smoke", "spice"],
+    "tasteUrl": "https://www.diffordsguide.com/beer-wine-spirits/3783/william-grants-25-year-old"
   },
   {
     "n": "Balblair",
@@ -2885,7 +2982,8 @@ const P=[
         "price": 7942,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["sweet", "fruit", "spice", "vanilla"]
   },
   {
     "n": "Dalwhinnie 15",
@@ -2907,7 +3005,8 @@ const P=[
         "price": 6707,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["sweet", "fruit", "spice"]
   },
   {
     "n": "Bunnahabhain Stiùireadair",
@@ -2929,7 +3028,8 @@ const P=[
         "price": 5908,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["sweet", "fruit", "spice", "vanilla", "sea"]
   },
   {
     "n": "anCnoc Peatheart",
@@ -2945,7 +3045,8 @@ const P=[
       "author": "Whiskey Vault",
       "title": "Whiskey Review: anCnoc Peatheart"
     },
-    "pron": "Ано́к Питха́рт"
+    "pron": "Ано́к Питха́рт",
+    "taste": ["smoke", "sweet", "fruit", "spice", "vanilla"]
   },
   {
     "n": "Nikka From the Barrel",
@@ -2960,7 +3061,8 @@ const P=[
       "author": "Whiskey is a Journey",
       "title": "Nikka From The Barrel Review"
     },
-    "pron": "Ни́кка Фром зэ Бэ́рэл"
+    "pron": "Ни́кка Фром зэ Бэ́рэл",
+    "taste": ["smoke", "sweet", "fruit", "spice", "vanilla", "wood"]
   },
   {
     "n": "Super Nikka Rare Old",
@@ -2975,7 +3077,8 @@ const P=[
       "author": "World Whisky Reviews",
       "title": "Whisky Review Super Nikka"
     },
-    "pron": "Су́пэр Ни́кка Рэр Оулд"
+    "pron": "Су́пэр Ни́кка Рэр Оулд",
+    "taste": ["smoke", "sweet", "fruit", "spice", "wood"]
   },
   {
     "n": "Nikka Taketsuru",
@@ -2999,7 +3102,8 @@ const P=[
         "price": 15207,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["sweet", "fruit", "spice"]
   },
   {
     "n": "Johnnie Walker Red Label",
@@ -3026,7 +3130,8 @@ const P=[
         "price": 1913,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["smoke", "sweet", "spice", "vanilla"]
   },
   {
     "n": "Johnnie Walker Black Label",
@@ -3048,7 +3153,9 @@ const P=[
         "price": 4327,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["smoke", "sweet", "fruit", "spice", "vanilla", "wood"],
+    "tasteUrl": "https://www.johnniewalker.com/en/our-whisky/core-range/johnnie-walker-black-label"
   },
   {
     "n": "Johnnie Walker Green Label",
@@ -3064,7 +3171,9 @@ const P=[
       "author": "Whisky.com",
       "title": "Johnnie Walker Green Label 15 Years | Whisky Review"
     },
-    "pron": "Джо́ни Уо́кер Грин Лэ́йбл"
+    "pron": "Джо́ни Уо́кер Грин Лэ́йбл",
+    "taste": ["smoke", "wood"],
+    "tasteUrl": "https://www.johnniewalker.com/en-hk/our-whisky/core-range/johnnie-walker-green-label"
   },
   {
     "n": "Natterjack Irish Whiskey",
@@ -3087,7 +3196,8 @@ const P=[
         "price": 4890,
         "status": "OutOfStock"
       }
-    ]
+    ],
+    "taste": ["sweet", "fruit", "spice", "vanilla", "wood"]
   },
   {
     "n": "Natterjack The Mistake",
@@ -3103,7 +3213,9 @@ const P=[
       "author": "Whiskey Pop",
       "title": "Is this Natterjack Whiskey TRULY a Mistake? Find out Today!"
     },
-    "pron": "Нэ́тэрджэк Зэ Мистэ́йк"
+    "pron": "Нэ́тэрджэк Зэ Мистэ́йк",
+    "taste": ["sweet", "wood"],
+    "tasteUrl": "https://www.natterjack.com/whiskey"
   },
   {
     "n": "Cutty Sark 12",
@@ -3125,7 +3237,8 @@ const P=[
         "price": 4079,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["smoke", "sweet", "vanilla"]
   },
   {
     "n": "Narach",
@@ -3140,7 +3253,9 @@ const P=[
       "author": "Mix Drink / Микс Дринк",
       "title": "Виски Нарочь / Narach Single Malt - Белорусский Сингл Молт в Хересных Бочках"
     },
-    "pron": "На́рач"
+    "pron": "На́рач",
+    "tasteUrl": "https://www.narochdistillery.by/produkciya/viski/90-narach-odnosolodovyj/",
+    "taste": ["fruit", "spice"]
   },
   {
     "n": "Old Clark",
@@ -3164,7 +3279,8 @@ const P=[
       "author": "No Nonsense Whisky",
       "title": "Ardbeg Corryvreckan | No Nonsense Whisky #261"
     },
-    "pron": "Ардбе́г Кори́врэкан"
+    "pron": "Ардбе́г Кори́врэкан",
+    "taste": ["smoke", "sweet", "fruit", "spice", "sea"]
   },
   {
     "n": "White Horse",
@@ -3179,7 +3295,8 @@ const P=[
       "author": "Moa Nilsson",
       "title": "EDINBURGH WHISKY? White Horse Review (Scotch Blended Whisky)"
     },
-    "pron": "Уайт Хорс"
+    "pron": "Уайт Хорс",
+    "taste": ["smoke", "sweet"]
   },
   {
     "n": "Laphroaig Quarter Cask",
@@ -3201,7 +3318,8 @@ const P=[
         "price": 8118,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["smoke", "sweet", "fruit", "vanilla"]
   },
   {
     "n": "Bowmore 15",
@@ -3223,7 +3341,8 @@ const P=[
         "price": 11518,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["smoke", "sweet", "fruit"]
   },
   {
     "n": "Talisker Dark Storm",
@@ -3239,7 +3358,9 @@ const P=[
       "author": "Gwhisky",
       "title": "Better than the 10? | Talisker Dark Storm REVIEW"
     },
-    "pron": "Та́лискер Дарк Сторм"
+    "pron": "Та́лискер Дарк Сторм",
+    "taste": ["smoke", "sweet", "fruit", "spice"],
+    "tasteUrl": "https://www.diffordsguide.com/beer-wine-spirits/5329/talisker-dark-storm"
   },
   {
     "n": "Talisker 57° North",
@@ -3256,7 +3377,9 @@ const P=[
       "author": "Whisky.com",
       "title": "Whisky Review/Tasting: Talisker 57° North"
     },
-    "pron": "Та́лискер фи́фти сэ́вэн дигри́з Норт"
+    "pron": "Та́лискер фи́фти сэ́вэн дигри́з Норт",
+    "taste": ["smoke", "sea"],
+    "tasteUrl": "https://www.whiskymag.com/tastings/talisker-57-north/"
   },
   {
     "n": "Glenmorangie Quinta Ruban 14",
@@ -3271,7 +3394,8 @@ const P=[
       "author": "Gwhisky",
       "title": "Is it still a favourite? | Glenmorangie 14 Quinta Ruban REVIEW"
     },
-    "pron": "Гленмо́ранджи Ки́нта Ру́бан форти́н"
+    "pron": "Гленмо́ранджи Ки́нта Ру́бан форти́н",
+    "taste": ["fruit", "spice", "wood"]
   },
   {
     "n": "Glenfiddich 21 Reserva Rum Cask Finish",
@@ -3287,7 +3411,8 @@ const P=[
       "author": "Kanwar Anand",
       "title": "GLENFIDDICH 21 REVIEW"
     },
-    "pron": "Гленфи́дих твэ́нти уан Резе́рва Рам Каск Фи́ниш"
+    "pron": "Гленфи́дих твэ́нти уан Резе́рва Рам Каск Фи́ниш",
+    "taste": ["smoke", "sweet", "fruit", "spice"]
   },
   {
     "n": "Glenfiddich 19",
@@ -3325,7 +3450,8 @@ const P=[
         "price": 15258,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["sweet", "fruit", "spice", "wood"]
   },
   {
     "n": "The Glenlivet 15",
@@ -3340,7 +3466,8 @@ const P=[
       "author": "Kanwar Anand",
       "title": "GLENLIVET 15 WHISKEY REVIEW"
     },
-    "pron": "Зэ Гленли́вет фифти́н"
+    "pron": "Зэ Гленли́вет фифти́н",
+    "taste": ["sweet", "fruit", "spice"]
   },
   {
     "n": "The Glenlivet Nàdurra",
@@ -3356,7 +3483,9 @@ const P=[
       "author": "Whisky.com",
       "title": "Whisky Review/Tasting: Glenlivet Nàdurra Peated"
     },
-    "pron": "Зэ Гленли́вет Наду́ра"
+    "pron": "Зэ Гленли́вет Наду́ра",
+    "tasteUrl": "https://decanter.ru/product/glenlivet-nadurra-oloroso-matured-id132901",
+    "taste": ["fruit", "spice"]
   },
   {
     "n": "The Glenlivet Master Distiller’s Reserve",
@@ -3372,7 +3501,9 @@ const P=[
       "title": "Whisky Review/Tasting: The Glenlivet Master Distiller's Reserve"
     },
     "currency": "GBP",
-    "pron": "Зэ Гленли́вет Ма́стэр Дисти́лерз Ризёрв"
+    "pron": "Зэ Гленли́вет Ма́стэр Дисти́лерз Ризёрв",
+    "tasteUrl": "https://decanter.ru/product/glenlivet-master-distillers-reserve-id105685",
+    "taste": ["sweet", "fruit"]
   },
   {
     "n": "The Macallan Sherry Oak 12",
@@ -3400,7 +3531,8 @@ const P=[
         "price": 13762,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["smoke", "sweet", "fruit", "spice", "vanilla", "wood"]
   },
   {
     "n": "Aberlour 14 Double Cask Matured",
@@ -3422,7 +3554,8 @@ const P=[
         "price": 10790,
         "status": "OutOfStock"
       }
-    ]
+    ],
+    "taste": ["sweet", "fruit", "spice", "vanilla", "wood"]
   },
   {
     "n": "Aberlour 10 Forest Reserve",
@@ -3439,7 +3572,8 @@ const P=[
         "price": 5092,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["sweet", "fruit", "spice", "vanilla", "wood"]
   },
   {
     "n": "Aberlour A’bunadh",
@@ -3457,7 +3591,8 @@ const P=[
       "author": "Whisky.com",
       "title": "Whisky Review/Tasting: Aberlour A'bunadh"
     },
-    "pron": "Аберла́уэр Абу́на"
+    "pron": "Аберла́уэр Абу́на",
+    "taste": ["fruit", "spice", "wood"]
   },
   {
     "n": "Auchentoshan 12",
@@ -3484,7 +3619,8 @@ const P=[
         "price": 4752,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["fruit", "spice"]
   },
   {
     "n": "Springbank Vintage 1997 Batch 1",
@@ -3497,7 +3633,9 @@ const P=[
     "price": 165,
     "currency": "GBP",
     "status": "OutOfStock",
-    "pron": "Спри́нгбэнк Ви́нтидж найнти́н на́йнти сэ́вэн Бэтч уан"
+    "pron": "Спри́нгбэнк Ви́нтидж найнти́н на́йнти сэ́вэн Бэтч уан",
+    "taste": ["smoke", "fruit", "vanilla", "sea"],
+    "tasteUrl": "https://www.thewhiskyexchange.com/p/6792/springbank-1997-1st-batch"
   },
   {
     "n": "Arran Sauternes Cask",
@@ -3513,7 +3651,8 @@ const P=[
       "author": "Gwhisky",
       "title": "Arran Sauternes Cask Finish REVIEW: Bright, Clean, and BORING?"
     },
-    "pron": "Э́рэн Сотэ́рн Каск"
+    "pron": "Э́рэн Сотэ́рн Каск",
+    "taste": ["sweet", "fruit", "spice", "sea"]
   },
   {
     "n": "Old Pulteney · выдержка не уточнена",
@@ -3524,7 +3663,8 @@ const P=[
     "ml": 700,
     "price": 5730,
     "variant": "12 лет",
-    "pron": "Оулд Па́лтни"
+    "pron": "Оулд Па́лтни",
+    "taste": ["sweet", "fruit", "wood", "sea"]
   },
   {
     "n": "Paddy",
@@ -3547,7 +3687,8 @@ const P=[
         "price": 3290,
         "status": "OutOfStock"
       }
-    ]
+    ],
+    "taste": ["sweet", "spice", "vanilla"]
   },
   {
     "n": "Jameson",
@@ -3569,7 +3710,8 @@ const P=[
         "price": 2423,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["sweet", "vanilla"]
   },
   {
     "n": "Wild Turkey · версия не уточнена",
@@ -3581,7 +3723,8 @@ const P=[
     "price": 6810,
     "status": "BackOrder",
     "variant": "Wild Turkey 81",
-    "pron": "Уайлд Тёрки"
+    "pron": "Уайлд Тёрки",
+    "taste": ["sweet", "fruit", "spice", "vanilla", "wood"]
   },
   {
     "n": "Bushmills Black Bush",
@@ -3608,7 +3751,8 @@ const P=[
         "price": 3069,
         "status": "InStock"
       }
-    ]
+    ],
+    "taste": ["sweet", "fruit"]
   }
 ];
 const english=['islay айлей','highland хайленд','speyside спейсайд','lowland лоуленд','campbeltown кэмпбелтаун','antrim','cork','kentucky','osaka','yamanashi','louth','tennessee','offaly','sichuan','uttar-pradesh','dublin','yilan','miyagi','tel-aviv','new-york','mordovia','rhondda','hyogo','hokkaido','waterford','minsk','yerevan'];
