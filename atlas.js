@@ -17,7 +17,9 @@ const areaOf=[0,0,0,0,0,1,1,2,3,3,1];
 const extents=[[[-7.75,54.92],[-1.65,59.54]],[[-10.6,51.3],[-5.3,55.55]],[[-86.15,37.26],[-84.15,38.42]],[[134.7,34.25],[139.7,36.45]]];
 let areaIndex=0;
 const area=$('#area');
-function changeArea(k,reset=true){
+function changeArea(k,reset=true,then){
+ // Другая страна: карта коротко затухает и открывается на новом месте
+ const fade=ready&&k!==areaIndex;stopFlight();
  areaIndex=k;area.value=String(k);reg.replaceChildren(new Option('Все регионы','-1'));reg.value='-1';$('#chips').replaceChildren();
  if(reset){query.value='';budget.value='99999'}
  $('#note').textContent='';
@@ -31,8 +33,11 @@ R.forEach((n,i)=>{if(areaOf[i]!==areaIndex)return;
 document.querySelectorAll('[data-mode]').forEach(b=>{b.hidden=areaIndex!==0&&b.dataset.mode==='zones'});
  if(areaIndex!==0&&mode==='zones')mode='both';
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(mode===b.dataset.mode)));
+ if(!fade||reducedMotion.matches){then?.();return}
+ const pane=$('#mapPane');pane.style.opacity=0;
+ setTimeout(()=>{homeMap(0);then?.();pane.style.opacity=1},170)
 }
-area.onchange=()=>{changeArea(+area.value);filter();clearTimeout(fitTimer);homeMap()};
+area.onchange=()=>changeArea(+area.value,true,filter);
 function closestPeak(d){
  return [...peaks].sort((a,b)=>distance(a,d)-distance(b,d))[0];
 }
@@ -49,7 +54,7 @@ function detail(){
  return '<article><a target="_blank" rel="noopener" href="'+p.src+'"><img alt="'+p.n+'" src="' +photos[j]+'"></a><div><b>'+p.n+'</b><span class="muted">'+(p.ml/1000).toLocaleString('ru-RU')+' л · Москва</span><strong>'+rub(p.price)+'</strong><a target="_blank" rel="noopener" class="shop" href="'+p.url+'">'+(j===16?'Vinotheque':'Декантер')+'</a>'+
  '</div></article>';
  }).join('');
- $('#building').onclick=()=>{if(ready){clearTimeout(fitTimer);map.flyTo({center:[d.b,d.a],zoom:12,duration:950});if(innerWidth<=850)$('#mapPane').scrollIntoView({block:'center'})}};
+ $('#building').onclick=()=>{if(ready){clearTimeout(fitTimer);map.flyTo({center:[d.b,d.a],zoom:12,duration:600});if(innerWidth<=850)$('#mapPane').scrollIntoView({block:'center'})}};
  const target=$('#height');if(d.h!=null)target.innerHTML='<a target="_blank" rel="noopener" href="'+d.hsrc+'">≈ '+d.h+' м над морем</a>';else heightAt(d.a,d.b,target);
 }
 async function heightAt(lat,lon,target){
@@ -69,7 +74,7 @@ async function heightAt(lat,lon,target){
 function select(i,focus=false){
  clearTimeout(fitTimer);selectedSpot=null;active=i;detail();renderList();schedule();$('aside').scrollTop=0;$('#note').textContent='';
  const d=D[i];
- if(focus&&ready&&d)map.flyTo({center:[d.b,d.a],zoom:Math.max(map.getZoom(),10),duration:650});
+ if(focus&&ready&&d)map.flyTo({center:[d.b,d.a],zoom:Math.max(map.getZoom(),10),duration:480});
 }
 function renderList(){
  $('#list').replaceChildren();
@@ -84,9 +89,9 @@ function frameView(){
  
  if(!ready||!view.length)return;
  if(view.length===D.filter(d=>areaOf[d.r]===areaIndex).length){homeMap();return}
- if(view.length===1){const d=view[0];map.easeTo({center:[d.b,d.a],zoom:12,duration:540});return}
+ if(view.length===1){const d=view[0];map.easeTo({center:[d.b,d.a],zoom:12,duration:500});return}
  const xs=view.map(d=>d.b),ys=view.map(d=>d.a);
- map.fitBounds([[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]],{maxZoom:13,duration:590,padding:{top:72,bottom:62,left:55,right:55}});
+ map.fitBounds([[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]],{maxZoom:13,duration:700,padding:{top:72,bottom:62,left:55,right:55}});
 }
 function filter(){
  clearTimeout(fitTimer);$('#note').textContent='';selectedSpot=null;$('aside').scrollTop=0;
@@ -100,14 +105,15 @@ query.oninput=()=>{
  const txt=norm(query.value);
  if(txt.length>=3){
   const choices=D.filter(d=>d.items.some(j=>itemMatch(d,j)));
-  if(choices.length&&!choices.some(d=>areaOf[d.r]===areaIndex))changeArea(areaOf[choices[0].r],false);
+  // Совпадения только в другой стране: карта коротко затухает и открывается там
+  if(choices.length&&!choices.some(d=>areaOf[d.r]===areaIndex))return changeArea(areaOf[choices[0].r],false,filter);
  }
  filter()
 };
 query.onkeydown=e=>{if(e.key==='Enter'&&active>=0)select(active,true)};
 reg.onchange=budget.onchange=filter;
 $('#home').onclick=()=>{query.value='';reg.value=-1;budget.value='99999';active=areaIndex===0?3:D.find(d=>areaOf[d.r]===areaIndex).i;filter();clearTimeout(fitTimer);homeMap()};
-function homeMap(){if(ready)map.fitBounds(extents[areaIndex],{padding:32,duration:500,maxZoom:10})}
+function homeMap(duration=600){if(ready)map.fitBounds(extents[areaIndex],{padding:32,duration,maxZoom:10})}
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
  mode=b.dataset.mode;
  document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
@@ -155,16 +161,22 @@ function drawMarkers(host=$('#markers'),mapView=map){
  prev=m;
  const pt=m.point,label=m.label;
  pt.className='point'+(a.peak?' peak':'')+(a.selected?' selected':'');pt.style.setProperty('--c',a.c);pt.style.left=a.x+'px';pt.style.top=a.y+'px';if(pt.title!==a.n)pt.title=a.n;pt.setAttribute('aria-label',a.n);pt.onclick=a.click;
- label.className='label'+(a.peak?' peak':'')+(a.selected?' selected':'');label.style.setProperty('--c',a.c);if(label.textContent!==a.n)label.textContent=a.n;label.onclick=a.click;label.style.visibility='hidden';
- const ww=label.offsetWidth,hh=label.offsetHeight;
- const options=[[a.x+11,a.y-hh/2],[a.x-ww-11,a.y-hh/2],[a.x-ww/2,a.y-hh-11],[a.x-ww/2,a.y+11]];
- let spot=options.find(([x,y])=>!collides(x,y,ww,hh));
+ label.className='label'+(a.peak?' peak':'')+(a.selected?' selected':'');label.style.setProperty('--c',a.c);label.onclick=a.click;
+ // Размер подписи измеряется только при смене текста: во время анимации камеры макет не пересчитывается
+ if(label.textContent!==a.n){label.textContent=a.n;m.w=0}
+ const ww=m.w||(m.w=label.offsetWidth),hh=m.h||(m.h=label.offsetHeight);
+ const sides=[[a.x+11,a.y-hh/2],[a.x-ww-11,a.y-hh/2],[a.x-ww/2,a.y-hh-11],[a.x-ww/2,a.y+11]];
+ // Прежняя сторона подписи сохраняется, пока свободна: при движении камеры подписи не прыгают между сторонами точки
+ let spot=sides[m.side];
+ if(spot&&collides(spot[0],spot[1],ww,hh))spot=null;
+ if(!spot){const i=sides.findIndex(([x,y])=>!collides(x,y,ww,hh));spot=sides[i]||null;m.side=i<0?null:i}
  if(!spot&&a.selected){
  for(let dy=25;dy<h&&!spot;dy+=24)for(const y of [a.y-dy,a.y+dy]){
  const x=Math.max(3,Math.min(w-ww-3,a.x-ww/2));if(!collides(x,y,ww,hh)){spot=[x,y];break}
  }
  }
  if(spot){label.style.left=spot[0]+'px';label.style.top=spot[1]+'px';label.style.visibility='visible';occupied.push([spot[0],spot[1],spot[0]+ww,spot[1]+hh])}
+ else label.style.visibility='hidden';
  }
 }
 
@@ -221,6 +233,13 @@ function tile(level,x,y){
  }
  return t
 }
+// Готовый тайл более мелкого масштаба, накрывающий ещё не загрузившийся
+function ancestor(el,u,v){
+ for(let a=el-1;a>=(areaIndex?5:7);a--){
+  const b=el-a,k=2**b,t=tiles.get([a,u>>b,v>>b].join('/'));
+  if(t&&t.shade)return {t,x:u%k*256/k,y:v%k*256/k,s:256/k}
+ }
+}
 function shade(t,k,level,row){
  if(t.shading)return;
  t.shading=true;
@@ -250,39 +269,47 @@ function base(){
  g.fillStyle='#c8e1ea';g.fillRect(0,0,W,H);
  shape(areaIndex<=1?outlines:otherOutlines[areaIndex-1]);g.fillStyle='#f2f1dc';g.fill();g.lineWidth=1.05;g.strokeStyle='#82aaa4';g.stroke();
  if(areaIndex===1){shape(otherOutlines[0]);g.fill();g.stroke()}
- if(areaIndex===0&&mode!=='zones'&&relief.naturalWidth&&z<8){
-  const left=project([-8.8,61]).x,right=project([-.4,61]).x;
-  const rows=100;g.save();g.globalAlpha=mode==='terrain'?1:.87;
-  for(let i=0;i<rows;i++){
-   const top=project([0,61-i*6.5/rows]).y,bottom=project([0,61-(i+1)*6.5/rows]).y;
-   if(bottom>=0&&top<H)g.drawImage(relief,0,i*relief.naturalHeight/rows,relief.naturalWidth,relief.naturalHeight/rows,left,top,right-left,bottom-top+.4)
-  }g.restore()
- }
+ if(areaIndex===0&&mode!=='zones'&&relief.naturalWidth&&z<8)reliefLayer()
+}
+// Встроенная подложка рельефа Шотландии; по строкам, чтобы приблизить проекцию Меркатора
+function reliefLayer(){
+ if(areaIndex!==0||!relief.naturalWidth)return;
+ const left=project([-8.8,61]).x,right=project([-.4,61]).x;
+ const rows=100;g.save();g.globalAlpha=mode==='terrain'?1:.87;
+ for(let i=0;i<rows;i++){
+  const top=project([0,61-i*6.5/rows]).y,bottom=project([0,61-(i+1)*6.5/rows]).y;
+  if(bottom>=0&&top<H)g.drawImage(relief,0,i*relief.naturalHeight/rows,relief.naturalWidth,relief.naturalHeight/rows,left,top,right-left,bottom-top+.4)
+ }g.restore()
 }
 function paint(){
  if(!ready)return;
  layout=[];base();
  const level=Math.floor(z);
  let drawn=0,total=0,failed=0,loading=0,cooldown=0;
+ // Идёт полёт камеры или щипок: новые тайлы не запрашиваются, чтобы не грузить промежуточные масштабы
+ const moving=!!glide||points.size>1;
  if(mode!=='zones'&&level>=(areaIndex?6:8)){
   // Высоты берём на один зум ниже: один тайл высот покрывает 4 экранных тайла, запросов вдвое меньше
-  const el=level-1,n=2**el,step=scale/n;
+  const el=level-1,n=2**el,step=scale/n,layers=[];
   const u0=Math.floor((center[0]-W/2/scale)*n),u1=Math.floor((center[0]+W/2/scale)*n),v0=Math.floor((center[1]-H/2/scale)*n),v1=Math.floor((center[1]+H/2/scale)*n);
   pinned=new Set();
-  for(let u=u0;u<=u1;u++)for(let v=v0;v<=v1;v++)pinned.add([el,u,v].join('/'));
   for(let u=u0;u<=u1;u++)for(let v=v0;v<=v1;v++){
-   const t=tile(el,u,v);total++;
-   if(t.status===-1||(t.shading&&!t.shade)){
+   const k=[el,u,v].join('/');pinned.add(k);
+   const x=W/2+(u/n-center[0])*scale,y=H/2+(v/n-center[1])*scale,t=moving?tiles.get(k):tile(el,u,v);total++;
+   if(t&&t.shade){drawn++;layers.push([t.shade,0,0,256,x,y]);continue}
+   if(t&&(t.status===-1||t.shading)){
     failed++;
     if(t.failed){const rest=5000-(Date.now()-t.failed);if(rest>0)cooldown=cooldown?Math.min(cooldown,rest):rest}
-    continue
-   }
-   if(t.status!==1){loading++;continue}
-   const x=W/2+(u/n-center[0])*scale,y=H/2+(v/n-center[1])*scale;
-   drawn++;g.globalAlpha=mode==='terrain'?.92:.48;g.drawImage(t.shade,x,y,step+.4,step+.4);g.globalAlpha=1
+   }else loading++;
+   // На месте неготового тайла — тот же участок из готового тайла более мелкого масштаба
+   const coarse=ancestor(el,u,v);if(coarse)layers.push([coarse.t.shade,coarse.x,coarse.y,coarse.s,x,y])
   }
+  if(failed)scheduleRetry(cooldown);
+  // Подложка рельефа остаётся, пока не готовы все тайлы вида
+  if(drawn<total)reliefLayer();
+  g.globalAlpha=mode==='terrain'?.92:.48;
+  for(const [img,sx,sy,s,x,y] of layers)g.drawImage(img,sx,sy,s,s,x,y,step+.4,step+.4);g.globalAlpha=1
  }
- if(failed)scheduleRetry(cooldown);
  if(areaIndex===0&&mode!=='terrain'&&z<11){
   g.save();shape(country);g.clip();
   for(const i of [1,3,2,4,0]){
@@ -311,15 +338,62 @@ function applyView(p,level){
  center=[clamp(p[0],world([left-1,0])[0],world([right+1,0])[0]),clamp(p[1],world([0,top+1])[1],world([0,bottom-1])[1])];
  z=level;scale=256*2**z;paint()
 }
-function move(p,level){applyView(p,clamp(level,4,14))}
+function move(p,level,duration){
+ if(!duration){stopFlight();applyView(p,clamp(level,4,14));return}
+ fly(p,level,duration)
+}
 function fitBounds([[west,south],[east,north]],opt){
  const a=world([west,north]),b=world([east,south]),pad=typeof opt.padding==='number'?opt.padding:58;
  const factor=Math.min(Math.max(90,W-2*pad)/Math.max(1e-9,b[0]-a[0]),Math.max(90,H-2*pad)/Math.max(1e-9,b[1]-a[1]));
- move([(a[0]+b[0])/2,(a[1]+b[1])/2],Math.min(opt.maxZoom,Math.log2(factor/256)))
+ move([(a[0]+b[0])/2,(a[1]+b[1])/2],Math.min(opt.maxZoom,Math.log2(factor/256)),opt.duration)
 }
-function zoom(delta,x=W/2,y=H/2){
- clearTimeout(fitTimer);const q=screenWorld(x,y),to=clamp(z+delta,4,14),s=256*2**to;
- move([q[0]-(x-W/2)/s,q[1]-(y-H/2)/s],to)
+// Камера: полёты с easing и плавный зум вокруг точки. При prefers-reduced-motion вид применяется сразу
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let flight=0,glide=null,zooming=false,aim=0,aimAt=0;
+function cancelFlight(){if(flight){cancelAnimationFrame(flight);flight=0}glide=null}
+function stopFlight(){cancelFlight();zooming=false}
+function tick(){
+ flight=0;if(animation){cancelAnimationFrame(animation);animation=0}
+ if(!glide)return;glide(performance.now());if(glide)flight=requestAnimationFrame(tick)
+}
+// Тайлы конечного вида запрашиваются в начале полёта
+function prefetch(p,level){
+ level=Math.floor(level);const el=level-1,n=2**el,s=256*2**level;
+ if(mode==='zones'||el<(areaIndex?5:7))return;
+ const u0=Math.floor((p[0]-W/2/s)*n),u1=Math.floor((p[0]+W/2/s)*n),v0=Math.floor((p[1]-H/2/s)*n),v1=Math.floor((p[1]+H/2/s)*n);
+ for(let u=u0;u<=u1;u++)for(let v=v0;v<=v1;v++)tile(el,u,v)
+}
+// Длительность растёт с изменением масштаба, но не больше limit
+function fly(p,level,limit=600){
+ stopFlight();level=clamp(level,4,14);
+ if(reducedMotion.matches){applyView(p,level);return}
+ const start=performance.now(),from=center,z0=z,s0=scale,s1=256*2**level,up=level>=z0,dur=Math.min(limit,340+130*Math.abs(level-z0));
+ prefetch(p,level);
+ glide=now=>{
+  const k=Math.min(1,(now-start)/dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,zt=z0+(level-z0)*e;
+  // При приближении цель равномерно едет к центру экрана, при отдалении — исходная точка уезжает из центра: смена масштаба на много уровней идёт без рывка
+  const m=up?(1-e)*s0/(256*2**zt):1-e*s1/(256*2**zt);
+  applyView([p[0]+(from[0]-p[0])*m,p[1]+(from[1]-p[1])*m],zt);
+  if(k===1)glide=null
+ };
+ flight=requestAnimationFrame(tick)
+}
+// Зум вокруг точки экрана: точка под курсором остаётся на месте
+function zoomTo(level,x=W/2,y=H/2,dur=260){
+ clearTimeout(fitTimer);cancelFlight();level=clamp(level,4,14);
+ const q=screenWorld(x,y),from=z,start=performance.now(),s=256*2**level;
+ if(reducedMotion.matches){applyView([q[0]-(x-W/2)/s,q[1]-(y-H/2)/s],level);return}
+ glide=now=>{
+  const k=Math.min(1,(now-start)/dur),zt=from+(level-from)*(1-Math.pow(1-k,3)),st=256*2**zt;
+  applyView([q[0]-(x-W/2)/st,q[1]-(y-H/2)/st],zt);
+  if(k===1)glide=null
+ };
+ flight=requestAnimationFrame(tick)
+}
+// Колесо: шаги серии накапливаются к её цели, а не к промежуточному масштабу. Мышь даёт крупные шаги, трекпад — мелкие
+function zoomBy(delta,x,y){
+ if(performance.now()-aimAt>350||!zooming)aim=z;
+ aimAt=performance.now();zooming=true;aim=clamp(aim+delta,4,14);zoomTo(aim,x,y)
 }
 function layers(){selectedSpot=null;paint()}
 const points=new Map();let motion=null;
@@ -328,7 +402,7 @@ function anchor(){
  const x=b?(a[0]+b[0])/2:a[0],y=b?(a[1]+b[1])/2:a[1];
  motion={p:screenWorld(x,y),x,y,z,dist:b?Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1])):0,moved:!!b}
 }
-canvas.onpointerdown=e=>{clearTimeout(fitTimer);canvas.setPointerCapture(e.pointerId);points.set(e.pointerId,[e.offsetX,e.offsetY]);anchor()};
+canvas.onpointerdown=e=>{clearTimeout(fitTimer);stopFlight();canvas.setPointerCapture(e.pointerId);points.set(e.pointerId,[e.offsetX,e.offsetY]);anchor()};
 canvas.onpointermove=e=>{
  if(!points.has(e.pointerId)||!motion)return;
  points.set(e.pointerId,[e.offsetX,e.offsetY]);const [a,b]=[...points.values()],x=b?(a[0]+b[0])/2:a[0],y=b?(a[1]+b[1])/2:a[1];
@@ -345,12 +419,13 @@ canvas.onpointerup=canvas.onpointercancel=e=>{
   $('#note').replaceChildren(lat.toFixed(4)+'°, '+lng.toFixed(4)+'° · ',el);el.textContent='Определяю высоту…';heightAt(lat,lng,el);repaint()
  }
 };
-canvas.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?.6:-.6,e.offsetX,e.offsetY)};
-canvas.ondblclick=e=>zoom(1,e.offsetX,e.offsetY);
-$('#plus').onclick=()=>zoom(1);$('#minus').onclick=()=>zoom(-1);
-window.addEventListener('resize',()=>{size();paint()});
+canvas.onwheel=e=>{e.preventDefault();zoomBy(clamp(-e.deltaY*(e.deltaMode?.35:.005),-.6,.6),e.offsetX,e.offsetY)};
+canvas.ondblclick=e=>zoomTo(Math.round(z)+1,e.offsetX,e.offsetY);
+$('#plus').onclick=()=>zoomTo(Math.round(z)+1);$('#minus').onclick=()=>zoomTo(Math.round(z)-1);
+// После смены размера подписи измеряются заново
+window.addEventListener('resize',()=>{size();for(const m of markers.values())m.w=0;paint()});
 window.addEventListener('online',repaint);
-map={project,getZoom:()=>z,fitBounds,flyTo:({center,zoom})=>move(world(center),zoom),easeTo:({center,zoom})=>move(world(center),zoom)};
+map={project,getZoom:()=>z,fitBounds,flyTo:({center,zoom,duration})=>fly(world(center),zoom,duration),easeTo:({center,zoom,duration})=>fly(world(center),zoom,duration)};
 
 function googleLinks(d){
  const coords=encodeURIComponent(d.a+','+d.b),prefix='https://www.google.com/maps/';
@@ -358,5 +433,5 @@ function googleLinks(d){
  return '<nav class="googleLinks" aria-label="Место в Google Картах">'+locations.map(([n,href])=>'<a target="_blank" rel="noopener noreferrer" href="'+href.replace(/&/g,'&amp;')+'">'+n+'</a>').join('')+'</nav>'
 }
 $('.scope').textContent=D.length+' '+plural(D.length,'вискикурня','вискикурни','вискикурен')+' · '+P.length+' '+plural(P.length,'релиз','релиза','релизов');
-size();ready=true;changeArea(0);filter();clearTimeout(fitTimer);homeMap();
+size();ready=true;changeArea(0);filter();clearTimeout(fitTimer);homeMap(0);
 relief.onload=repaint;relief.src=RELIEF_IMAGE;
