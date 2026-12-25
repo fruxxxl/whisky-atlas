@@ -7,7 +7,6 @@ import { buildKml } from './build-kml.mjs';
 const read = file => readFile(new URL(file, import.meta.url), 'utf8');
 const { R, colors, D, aliases, types, P, areaOf, places, areaSlug, english, slug } = new Function(await read('catalog.js') + ';return{R,colors,D,aliases,types,P,areaOf,places,areaSlug,english,slug}')();
 const { photos, boundaries } = new Function(await read('assets.js') + ';return{photos,boundaries}')();
-const html = await read('index.html');
 const kml = await read('whisky-atlas.kml');
 
 const checks = [
@@ -44,12 +43,19 @@ const checks = [
       assert.ok(!p.videos?.includes(p.review.id), p.n);
     }
   })],
-  ['ссылки на выпуски плейлиста', () => {
-    const mapped = new Set(P.flatMap(p => p.videos || []));
-    const other = [...html.matchAll(/youtube\.com\/watch\?v=([^"]+)/g)].map(m => m[1]);
-    for (const id of mapped) assert.match(id, /^[\w-]{11}$/);
-    assert.equal(new Set([...mapped, ...other]).size, 119);
-    assert.equal(mapped.size + other.length, 119);
+  ['произношение, обзоры и дополнительные цены', () => {
+    for (const row of [...D, ...P]) assert.match(row.pron, /^[а-яёА-ЯЁ́ -]+$/, row.n);
+    for (const p of P) {
+      for (const id of p.videos || []) assert.match(id, /^[\w-]{11}$/);
+      const shops = new Set();
+      for (const o of p.offers || []) {
+        const url = new URL(o.url);
+        assert.ok(!p.currency && p.price && o.price > 0 && url.protocol === 'https:', p.n);
+        assert.ok(!shops.has(url.hostname) && ['vinoteki.ru', 'www.vinowine.ru'].includes(url.hostname), p.n);
+        shops.add(url.hostname);
+        assert.ok(!o.was || o.was > o.price, p.n);
+      }
+    }
   }],
 ];
 

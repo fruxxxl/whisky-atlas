@@ -22,14 +22,16 @@ export function buildKml() {
         p.price + ' ' + (p.currency || 'RUB') + status
       ].filter(Boolean).join(' · ');
       return [
-        p.n, price, p.url, p.note, p.noteUrl,
-        ...(p.videos || []).map(id => 'АлкорИтм · https://www.youtube.com/watch?v=' + id),
+        p.n + ' (' + p.pron + ')', price, p.url,
+        ...(p.offers || []).map(o => o.price + ' RUB' + (o.status === 'OutOfStock' ? ' · нет в наличии' : o.status === 'InStoreOnly' ? ' · только в магазине' : '') + ' · ' + o.url),
+        p.note, p.noteUrl,
+        ...(p.videos || []).map(id => 'alcorithm · https://www.youtube.com/watch?v=' + id),
         p.review && p.review.author + ' · https://www.youtube.com/watch?v=' + p.review.id
       ].filter(Boolean).join('\n');
     }).join('\n\n');
     const pano = 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' + encodeURIComponent(d.a + ',' + d.b);
     const description = esc([places[areaOf[d.r]], R[d.r], d.loc, d.about, d.source, '', items, '', 'Ближайшая панорама Street View', pano].join('\n'));
-    return '    <Placemark>\n      <name>' + esc(d.n) + '</name>\n      <description>' + description + '</description>\n      <styleUrl>#r' + d.r + '</styleUrl>\n      <ExtendedData>\n        <Data name="Регион">\n          <value>' + esc(R[d.r]) + '</value>\n        </Data>\n      </ExtendedData>\n      <Point>\n        <coordinates>' + d.b + ',' + d.a + ',0</coordinates>\n      </Point>\n    </Placemark>';
+    return '    <Placemark>\n      <name>' + esc(d.n + ' (' + d.pron + ')') + '</name>\n      <description>' + description + '</description>\n      <styleUrl>#r' + d.r + '</styleUrl>\n      <ExtendedData>\n        <Data name="Регион">\n          <value>' + esc(R[d.r]) + '</value>\n        </Data>\n      </ExtendedData>\n      <Point>\n        <coordinates>' + d.b + ',' + d.a + ',0</coordinates>\n      </Point>\n    </Placemark>';
   }).join('\n');
   return '<?xml version=\'1.0\' encoding=\'utf-8\'?>\n<kml xmlns="http://www.opengis.net/kml/2.2">\n  <Document>\n    <name>Атлас виски</name>\n    <description>' + scope + '. Цены из подборки 25.12.2026. Наличие уточняйте у продавца.</description>\n' + styles + '\n' + marks + '\n  </Document>\n</kml>';
 }

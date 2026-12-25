@@ -21,11 +21,12 @@
  </div>
  <button id="filterToggle" aria-controls="filters" aria-expanded="false">Фильтры</button>
  <div id="filters">
-  <select id="area" aria-label="География"><option value="-1">Весь мир</option></select>
-  <select id="region" aria-label="Регион"></select>
-  <select id="budget" aria-label="Цена в России">
-   <option value="">Любая цена</option><option value="6000">До 6 000 ₽</option>
-   <option value="8000">До 8 000 ₽</option><option value="10000">До 10 000 ₽</option>
+  <div id="geo">
+   <input id="region" role="combobox" aria-label="Страна или регион" aria-expanded="false" aria-autocomplete="list" aria-controls="regions" autocomplete="off" placeholder="Весь мир">
+   <div id="regions" role="listbox" aria-label="Страны и регионы" hidden></div>
+  </div>
+  <select id="budget" aria-label="Цена в России, плюс-минус 20%">
+   <option value="">Любая цена</option>
   </select>
  </div>
 </header>
@@ -46,29 +47,6 @@
   <div id="detail"></div>
   <div class="row"><h3 id="count" aria-live="polite"></h3><button id="reset">Сбросить</button></div>
   <div id="list"></div>
-  <details class="about"><summary>Выпуски без метки (15)</summary>
-<p>Для этих выпусков из плейлиста <a href="https://www.youtube.com/playlist?list=PLJSTHwgS_hwrvz5O4sKSJrYXuRVLah3Ai" target="_blank" rel="noopener">«Вискарик»</a> не удалось подтвердить вискикурню.</p>
-<ul><li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=M9pqWWQ7T5s">30 июля 2023 г.</a></li>
-<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=pFsYLxLViZ4">Зима в Москве</a></li>
-<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=c0PNwJPAuF4">Kerrighan’s</a></li>
-<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=683le6mMb70">Nucky Thompson</a></li>
-<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=jH3LWlQBbU4">The Sleeping Cask · Orkney</a></li>
-<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=pvgwa0zOyoI">Scotch Terrier</a></li>
-<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=rUbRbf7_S6Q">Two Stacks</a></li>
-<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=QThAmNx4GnI">Pennypacker</a></li>
-<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=zEbryvq1Qgg">Onikishi Sakura</a></li>
-<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=1qKXbVIDt1A">Hyde № 9</a></li>
-<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=YjbbzowaGN4">Lambay</a></li>
-<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=KYF_T9CtNvw">The Irishman</a></li>
-<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=tNIwONPSVgg">Old Crofter</a></li>
-<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=lUzcySudwK0">Queen Anne</a></li>
-<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=0ZzVrRMf6mQ">Shieldaig</a></li></ul></details>
-<details class="about"><summary>О карте и данных</summary>
-   <p>Для купажей показана площадка марки или источник одного из компонентов. Границы регионов приблизительные. В Шотландии показаны районы производства виски, в других странах — административные территории.</p>
-   <p>Цены за бутылку на 25.12.2026. Если точный розлив неизвестен, в карточке указан пример. Бюджет и сравнение учитывают только рублёвые цены без архивных предложений. Наличие уточняйте у продавца.</p>
-   <p>Видео из плейлиста и других каналов могут отличаться годом розлива и партией. Дегустационные заметки передают мнения авторов.</p>
-   <p>Снимки Sentinel-2 предназначены для обзора местности. Для зданий откройте спутник Google. Ближайшая панорама Street View может быть далеко от метки.</p>
-  </details>
   <footer><a href="whisky-atlas.kml" download>Скачать метки для Google My Maps</a>
    <p>Границы © Highsoft AS и Natural Earth. Высоты — <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a>. Фотографии и товарные знаки принадлежат правообладателям. 18+</p>
   </footer>

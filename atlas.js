@@ -3,17 +3,27 @@ const $=s=>document.querySelector(s);
 const norm=s=>s.toLowerCase().replace(/ё/g,'е').normalize('NFD').replace(/и\u0306/g,'й').replace(/[^a-zа-я0-9]/g,'');
 const plural=(n,one,few,many)=>n%10===1&&n%100!==11?one:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?few:many;
 const terrainUrl='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
-const area=$('#area'),region=$('#region'),budget=$('#budget'),query=$('#q'),results=$('#results');
+const region=$('#region'),budget=$('#budget'),query=$('#q');
+let area=-1,regionId=-1;
+for(const price of [1000,1500,2000,3000,4000,5000,6000,8000,10000,12000,15000,20000,30000,40000,60000,80000,100000]){
+ const format=n=>n.toLocaleString('ru-RU');
+ budget.add(new Option('≈ '+format(price)+' ₽ ('+format(price*8/10)+'–'+format(price*12/10)+')',price));
+}
 const coords=d=>[d.a,d.b];
 const nameOf=d=>places[areaOf[d.r]]+' · '+R[d.r];
-const ruPrice=p=>p.price!=null&&!p.currency&&p.status!=='OutOfStock';
-const items=d=>d.items.map(i=>P[i]).filter(p=>!budget.value||(ruPrice(p)&&p.price<=Number(budget.value)));
+const offers=p=>p.price?[p,...p.offers||[]].sort((a,b)=>
+ Number(a.status==='OutOfStock')-Number(b.status==='OutOfStock')||a.price-b.price):[];
+function rubles(p){
+ const best=offers(p)[0];
+ return best&&!p.currency&&best.status!=='OutOfStock'?best.price:null;
+}
+const items=d=>d.items.map(i=>P[i]).filter(p=>!budget.value||Math.abs(rubles(p)-budget.value)<=budget.value*.2);
 const sorted=[...D].sort((a,b)=>a.n.localeCompare(b.n));
 const smallScreen=matchMedia('(max-width:850px)');
 let active=null,view=[],base=null,peakLine=null;
 const heightRequests=new WeakMap();
 const map=L.map('map',{
- minZoom:1,maxZoom:18,zoomControl:false,maxBounds:[[-85,-180],[85,180]],
+ minZoom:1,maxZoom:20,zoomControl:false,maxBounds:[[-85,-180],[85,180]],
  zoomAnimation:false,markerZoomAnimation:false,preferCanvas:true
 });
 L.control.zoom({position:'bottomright',zoomInTitle:'Приблизить',zoomOutTitle:'Отдалить'}).addTo(map);
@@ -69,21 +79,28 @@ const Relief=L.GridLayer.extend({
  }
 });
 // Границы исключают запросы за 180-м меридианом на широких экранах.
-const tileOptions={noWrap:true,bounds:[[-85,-180],[85,180]],maxZoom:18};
+const tileOptions={noWrap:true,bounds:[[-85,-180],[85,180]],maxZoom:20};
 const layers={
  satellite:L.tileLayer('https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/{z}/{y}/{x}.jpg',{
   ...tileOptions,maxNativeZoom:14,
   attribution:'<a href="https://cloudless.eox.at/">EOxCloudless</a> by <a href="https://eox.at/">EOX IT Services GmbH</a> (Contains modified Copernicus Sentinel data 2025) · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA</a>'
  }),
  streets:L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
-  ...tileOptions,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  ...tileOptions,maxNativeZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
  }),
  terrain:new Relief({...tileOptions,maxNativeZoom:14,attribution:'<a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a>'})
 };
 const mountains=L.layerGroup(peaks.map(([name,lat,lon,h])=>
  L.marker([lat,lon],{title:name,icon:L.divIcon({className:'peak',html:'▲',iconSize:[18,18]})}).bindTooltip(name+' · '+h+' м')
 ));
+function zoomInfo(){
+ const button=$('#building');
+ if(!button)return;
+ button.disabled=map.getZoom()===map.getMaxZoom();
+ $('#zoomInfo').textContent=base!=='streets'&&map.getZoom()>14?'Детальнее здание видно на слое «Карта» или по ссылке «Спутник Google».':'';
+}
 function updatePeaks(){
+ zoomInfo();
  if(base==='terrain'&&map.getZoom()>=7)mountains.addTo(map);else mountains.remove();
 }
 function setBase(mode){
@@ -195,32 +212,49 @@ async function share(){
 }
 function googleLinks(d){
  const coords=encodeURIComponent(d.a+','+d.b),prefix='https://www.google.com/maps/';
- const locations=[['Google Карты',prefix+'search/?api=1&query='+coords],["Спутник Google",prefix+'@?api=1&map_action=map&center='+coords+'&zoom=18&basemap=satellite'],['Street View',prefix+'@?api=1&map_action=pano&viewpoint='+coords]];
+ const locations=[['Google Карты',prefix+'search/?api=1&query='+coords],["Спутник Google",prefix+'@?api=1&map_action=map&center='+coords+'&zoom=20&basemap=satellite'],['Street View',prefix+'@?api=1&map_action=pano&viewpoint='+coords]];
  return '<nav class="links" aria-label="Место в Google Картах">'+locations.map(([n,href])=>'<a target="_blank" rel="noopener noreferrer" href="'+href.replace(/&/g,'&amp;')+'">'+n+'</a>').join('')+'</nav>'
 }
 const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const external=(url,text)=>'<a target="_blank" rel="noopener noreferrer" href="'+escapeText(url)+'">'+escapeText(text)+'</a>';
 const money=(price,currency='RUB')=>price.toLocaleString('ru-RU',{style:'currency',currency,minimumFractionDigits:0});
-const priced=P.filter(ruPrice);
+const stores=[
+ ['ВинЛаб','https://www.winelab.ru/search?q='],
+ ['Винотеки.ру','https://vinoteki.ru/search?q='],
+ ['Виновайн','https://www.vinowine.ru/search/?q='],
+ ['Декантер','https://decanter.ru/search?q='],
+ ['Крю','https://www.cru.ru/search/?q=']
+];
+function quoteLine(o,currency){
+ const shop=new URL(o.url).hostname.replace(/^www\./,'');
+ const status={OutOfStock:'нет в наличии',BackOrder:'под заказ',InStoreOnly:'только в магазине'}[o.status];
+ const date=(o.date||'2026-12-25').split('-').reverse().join('.');
+ return '<div class="quote">'+external(o.url,shop)+' · '+money(o.price,currency)+
+  (o.was?' <del>'+money(o.was)+'</del> −'+Math.round(100*(1-o.price/o.was))+'%':'')+
+  '<small>'+[date,status].filter(Boolean).join(' · ')+'</small></div>';
+}
 function offer(p){
- if(!p.price)return '<span class="meta">Цена не найдена</span>';
- const shop=new URL(p.url).hostname.replace(/^www\./,'');
- const below=priced.filter(v=>v.price<p.price).length;
- const rank=ruPrice(p)?'<div class="rank">'+(below?'Дороже '+Math.round(below/priced.length*100)+'% рублёвых позиций':'Минимальная цена в рублях')+'</div>':'';
- const status=p.status==='OutOfStock'?' · нет в наличии':p.status==='BackOrder'?' · под заказ':'';
+ const all=offers(p),best=all[0];
+ const term=encodeURIComponent(p.n.split(' · ')[0]);
+ const search=stores.map(([shop,url])=>external(url+term,shop)).join(' · ');
+ const value=rubles(p),priced=P.map(rubles).filter(Boolean),below=priced.filter(v=>v<value).length;
+ const rank=value?'<div class="rank">'+(below?'Дороже '+Math.round(below/priced.length*100)+'% рублёвых позиций':'Минимальная цена в рублях')+'</div>':'';
  return (p.variant?'<span class="meta">Цена за '+p.variant+'</span>':'')+
-  '<strong>'+money(p.price,p.currency)+'</strong> '+(p.ml/1000).toLocaleString('ru-RU')+' л'+rank+
-  '<div class="meta">'+external(p.url,shop)+status+'</div>';
+  (best?'<strong>≈ '+money(best.price,p.currency)+'</strong> '+(p.ml/1000).toLocaleString('ru-RU')+' л'+rank+
+   quoteLine(best,p.currency):'<span class="meta">Цена не найдена</span>')+
+  '<details><summary>'+(all.length>1?'Сравнить цены · '+all.length+' '+plural(all.length,'магазин','магазина','магазинов'):'Искать цены в РФ')+'</summary>'+
+  all.slice(1).map(o=>quoteLine(o,p.currency)).join('')+
+  '<span class="meta">Проверить цены и акции в своём городе</span>'+search+'</details>';
 }
 function product(p,selected){
  const index=P.indexOf(p);
  const image=photos[index]?'<a href="'+p.src+'" target="_blank" rel="noopener"><img alt="'+escapeText(p.n)+'" src="'+photos[index]+'"></a>':'';
  const note=p.note?'<p>'+p.note+(p.noteUrl?' '+external(p.noteUrl,new URL(p.noteUrl).hostname.replace(/^www\./,'')):'')+'</p>':'';
  const video=(id,label)=>'<div class="review">'+external('https://www.youtube.com/watch?v='+id,'▶ '+label)+'</div>';
- const original=(p.videos||[]).map((v,i)=>video(v,'АлкорИтм'+(p.videos.length>1?' · '+(i+1):''))).join('');
+ const original=(p.videos||[]).map((v,i)=>video(v,'alcorithm'+(p.videos.length>1?' · '+(i+1):''))).join('');
  const other=p.review?video(p.review.id,p.review.author+' — '+p.review.title):'';
- return '<article'+(p===selected?' class="highlight"':'')+'>'+image+'<div><b>'+escapeText(p.n)+'</b>'+
-  offer(p)+note+original+other+'</div></article>';
+ return '<article'+(p===selected?' class="highlight"':'')+'>'+image+'<div><b>'+escapeText(p.n)+'</b><span class="meta">('+p.pron+')</span>'+
+  '<div class="prices" data-index="'+index+'">'+offer(p)+'</div>'+note+original+other+'</div></article>';
 }
 function showPeak(peak){
  if(peakLine){
@@ -241,14 +275,15 @@ function detail(selected){
  const peak=areaOf[d.r]===0?[...peaks].sort((a,b)=>dist(a)-dist(b))[0]:null;
  const list=items(d);
  if(selected)list.sort((a,b)=>Number(b===selected)-Number(a===selected));
- out.innerHTML='<div class="kicker">'+nameOf(d)+'</div><h2>'+d.n+'</h2>'+
+ out.innerHTML='<div class="kicker">'+nameOf(d)+'</div><h2>'+d.n+'</h2><span class="meta">('+d.pron+')</span>'+
   '<p>'+d.loc+'</p><p class="muted">'+types[D.indexOf(d)]+' · <span id="height">Определяю высоту…</span></p>'+
   (peak?'<button class="peakLink" aria-pressed="false">▲ '+peak[0]+' · '+peak[3]+' м · в '+Math.round(dist(peak)/1000)+' км</button>':'')+
   '<p>'+d.about+' '+external(d.source,'Источник')+'</p>'+googleLinks(d)+
-  '<div class="actions"><button id="building">Приблизить</button><button id="share">Поделиться</button></div>'+
-  '<h3>Напитки и обзоры</h3><span class="meta">Цены за бутылку · 25.12.2026</span>'+
+  '<div class="actions"><button id="building">Приблизить</button><button id="share">Поделиться</button></div><div class="muted" id="zoomInfo"></div>'+
+  '<h3>Напитки и обзоры</h3><span class="meta">Цены за бутылку · РФ по Москве · наличие уточняйте у продавца</span>'+
   list.map(p=>product(p,selected)).join('');
- $('#building').onclick=()=>{focusPlace(d,16);$('#mapPane').scrollIntoView({block:'nearest'})};
+ $('#building').onclick=()=>{focusPlace(d,Math.min(map.getMaxZoom(),Math.max(17,map.getZoom()+2)));$('#mapPane').scrollIntoView({block:'nearest'})};
+ zoomInfo();
  $('#share').onclick=share;
  if(peak)$('.peakLink').onclick=()=>showPeak(peak);
  if(d.h!=null)$('#height').innerHTML=external(d.hsrc,'≈ '+d.h+' м над морем');
@@ -266,11 +301,10 @@ function select(d,focus=true,selected=null){
  if(last){
   markers.get(last).closeTooltip();
   markers.get(last).setIcon(icon(last));
-  $('#list [aria-current=true]')?.setAttribute('aria-current',false);
  }
+ renderList();
  if(d){
   markers.get(d).setIcon(icon(d));
-  $('#place-'+D.indexOf(d)).setAttribute('aria-current',true);
   if(focus)focusPlace(d);
   else markers.get(d).openTooltip();
  }
@@ -279,42 +313,44 @@ function select(d,focus=true,selected=null){
  if(d&&smallScreen.matches)$('#mapPane').scrollIntoView({block:'start'});
  writeHash(true);
 }
-places.forEach((name,i)=>area.add(new Option(name,i)));
-function regions(){
- region.replaceChildren(new Option('Все регионы','-1'));
- R.forEach((r,i)=>{
-  if(+area.value===-1||+area.value===areaOf[i])region.add(new Option(r,i));
- });
+function geography(a=-1,r=-1){
+ area=a;regionId=r;
+ region.value=R[r]||places[a]||'';
 }
 function filter(fit){
  query.value='';
- view=sorted.filter(d=>(+area.value===-1||areaOf[d.r]===+area.value)&&
-  (+region.value===-1||d.r===+region.value)&&items(d).length);
+ view=sorted.filter(d=>(area===-1||areaOf[d.r]===area)&&
+  (regionId===-1||d.r===regionId)&&items(d).length);
  clusters.clearLayers().addLayers(view.map(d=>markers.get(d)));
- const n=view.length,total=view.reduce((sum,d)=>sum+items(d).length,0);
- $('#count').textContent=n?n+' '+plural(n,'место','места','мест')+' · '+total+' '+plural(total,'напиток','напитка','напитков'):'Нет совпадений';
- $('#list').replaceChildren(...view.map(d=>{
-  const b=document.createElement('button'),prices=items(d).filter(ruPrice).map(p=>p.price);
+ $('#filterToggle').textContent='Фильтры'+(area>=0||regionId>=0||budget.value?' •':'');
+ if(fit)showAll();
+ if(map.getZoom()!=null)drawLabels();
+}
+function listed(){
+ return active?view.filter(d=>d.r===active.r):view;
+}
+function renderList(){
+ const list=listed();
+ const n=list.length,total=list.reduce((sum,d)=>sum+items(d).length,0);
+ $('#count').textContent=(active?R[active.r]+' · ':'')+(n?n+' '+plural(n,'место','места','мест')+' · '+total+' '+plural(total,'напиток','напитка','напитков'):'Нет совпадений');
+ $('#list').replaceChildren(...list.map(d=>{
+  const b=document.createElement('button'),prices=items(d).map(rubles).filter(Boolean);
   b.id='place-'+D.indexOf(d);
+  if(d===active)b.setAttribute('aria-current',true);
   b.innerHTML='<span><i style="background:'+colors[d.r]+'"></i>'+d.n+'<small>'+nameOf(d)+'</small></span>'+
-   (prices.length?'<small>от '+money(Math.min(...prices))+'</small>':'');
+   (prices.length?'<small>≈ '+money(Math.min(...prices))+'</small>':'');
   b.onclick=()=>select(d);
   return b;
  }));
- $('#filterToggle').textContent='Фильтры'+(+area.value>=0||+region.value>=0||budget.value?' •':'');
- if(fit)showAll();
- if(map.getZoom()!=null)drawLabels();
 }
 function changeFilters(fit){
  filter(fit);
  select(!fit&&view.includes(active)?active:null,false);
 }
-area.onchange=()=>{regions();changeFilters(true)};
-region.onchange=()=>changeFilters(true);
 budget.onchange=()=>changeFilters(false);
 $('#filterToggle').onclick=()=>$('#filterToggle').setAttribute('aria-expanded',$('#filters').classList.toggle('open'));
 function reset(){
- area.value='-1';budget.value='';regions();changeFilters(true);
+ geography();budget.value='';changeFilters(true);
  window.scrollTo(0,0);
 }
 $('#reset').onclick=$('#home').onclick=reset;
@@ -326,93 +362,128 @@ function addChoice(label,sub,keywords,data){
 }
 sorted.forEach(d=>{
  const alias=aliases[D.indexOf(d)];
- addChoice(d.n,nameOf(d),[alias,...alias.split(' ')],{d});
+ addChoice(d.n,nameOf(d),[d.pron,alias,...alias.split(' ')],{d});
 });
 sorted.forEach(d=>d.items.forEach(i=>{
  const p=P[i];
  if(p.n===d.n)return;
  const age=p.n.match(/\b[0-9]{1,2}\b/);
  const keys=age?aliases[D.indexOf(d)].split(' ').map(a=>a+age[0]):[];
- addChoice(p.n,d.n+' · '+R[d.r],keys,{d,p});
+ addChoice(p.n,d.n+' · '+R[d.r],[p.pron,...keys],{d,p});
 }));
 R.forEach((r,i)=>addChoice(r,places[areaOf[i]],english[i].split(' '),{r:i}));
 places.forEach((a,i)=>addChoice(a,'Все регионы',[areaSlug[i]],{a:i}));
-let matches=[],cursor=-1;
-function closeSearch(){
- results.hidden=true;
- query.setAttribute('aria-expanded',false);
- query.removeAttribute('aria-activedescendant');
- cursor=-1;
+const geographyChoices=[{label:'Весь мир',keys:['весьмир']}];
+places.forEach((place,a)=>{
+ const keys=[norm(place),areaSlug[a]];
+ geographyChoices.push({label:place,a,keys});
+ R.forEach((label,r)=>{
+  if(areaOf[r]===a)geographyChoices.push({label,r,a,keys:[norm(label),...english[r].split(' ').map(norm),...keys]});
+ });
+});
+function combobox(query,results,options,choose,grouped=false){
+ let matches=[],cursor=-1,rows=[];
+
+ function closeSearch(){
+  results.hidden=true;
+  query.setAttribute('aria-expanded',false);
+  query.removeAttribute('aria-activedescendant');
+  cursor=-1;
+ }
+ function highlight(i){
+  rows[cursor]?.setAttribute('aria-selected',false);
+  cursor=i;
+  const row=rows[i];
+  if(!row)return;
+  query.setAttribute('aria-activedescendant',row.id);
+  row.setAttribute('aria-selected',true);
+  row.scrollIntoView({block:'nearest'});
+ }
+ function suggest(all=false){
+  const term=all?'':norm(query.value);
+  const score=c=>Math.min(...c.keys.map(key=>key===term?0:key.startsWith(term)?1:key.includes(term)?2:3));
+  matches=options.filter(c=>score(c)<3);
+  if(grouped){
+   const groups=new Set(matches.map(c=>c.a));
+   matches=options.filter(c=>matches.includes(c)||(c.r==null&&groups.has(c.a)));
+  }else matches.sort((a,b)=>score(a)-score(b));
+  cursor=-1;
+  query.removeAttribute('aria-activedescendant');
+  results.replaceChildren();
+  let group=results;
+  rows=matches.map((c,i)=>{
+   if(grouped&&c.a!=null&&c.r==null){
+    group=document.createElement('div');
+    group.setAttribute('role','group');
+    group.setAttribute('aria-label',c.label);
+    results.append(group);
+   }
+   const row=document.createElement('div');
+   row.id=results.id+'-'+i;
+   row.setAttribute('role','option');
+   row.setAttribute('aria-selected',false);
+   if(grouped)row.textContent=c.label;
+   else row.innerHTML='<b>'+escapeText(c.label)+'</b><small>'+escapeText(c.sub)+'</small>';
+   row.onclick=()=>commit(c);
+   group.append(row);
+   return row;
+  });
+  if(!matches.length)results.innerHTML='<div role="status">Ничего не найдено</div>';
+  results.scrollTop=0;
+  results.hidden=false;
+  query.setAttribute('aria-expanded',true);
+  if(term&&matches.length)highlight(matches.findIndex(c=>score(c)<3));
+ }
+ function commit(c){
+  closeSearch();
+  query.blur();
+  choose(c);
+ }
+ query.onfocus=()=>{query.select();suggest(grouped)};
+ query.onclick=()=>{if(results.hidden)suggest(grouped)};
+ query.oninput=()=>suggest();
+ results.onmousedown=e=>e.preventDefault();
+ query.onblur=()=>{
+  closeSearch();
+  if(grouped)query.value=R[regionId]||places[area]||'';
+ };
+ query.onkeydown=e=>{
+  if(e.isComposing)return;
+  if(e.key==='Escape'){
+   e.preventDefault();query.value='';closeSearch();if(grouped)query.blur();
+  }else if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+   e.preventDefault();
+   if(results.hidden)suggest(grouped);
+   const n=matches.length;
+   if(n)highlight(e.key==='ArrowDown'?(cursor+1)%n:cursor<=0?n-1:cursor-1);
+  }else if(e.key==='Enter'&&!results.hidden&&matches.length){
+   e.preventDefault();commit(matches[Math.max(0,cursor)]);
+  }
+ };
 }
-function highlight(i){
- results.children[cursor]?.setAttribute('aria-selected',false);
- cursor=i;
- const row=results.children[i];
- if(!row)return;
- query.setAttribute('aria-activedescendant',row.id);
- row.setAttribute('aria-selected',true);
- row.scrollIntoView({block:'nearest'});
-}
-function suggest(){
- const term=norm(query.value);
- const score=c=>Math.min(...c.keys.map(key=>key===term?0:key.startsWith(term)?1:key.includes(term)?2:3));
- matches=choices.filter(c=>score(c)<3).sort((a,b)=>score(a)-score(b));
- cursor=-1;
- query.removeAttribute('aria-activedescendant');
- results.replaceChildren(...matches.map((c,i)=>{
-  const row=document.createElement('div');
-  row.id='match-'+i;
-  row.setAttribute('role','option');
-  row.setAttribute('aria-selected',false);
-  row.innerHTML='<b>'+escapeText(c.label)+'</b><small>'+escapeText(c.sub)+'</small>';
-  row.onclick=()=>choose(c);
-  return row;
- }));
- if(!matches.length)results.innerHTML='<div role="status">Ничего не найдено</div>';
- results.scrollTop=0;
- results.hidden=false;
- query.setAttribute('aria-expanded',true);
- if(term&&matches.length)highlight(0);
-}
-function choose(c){
- closeSearch();
- query.blur();
+combobox(region,$('#regions'),geographyChoices,c=>{
+ geography(c.a,c.r);
+ changeFilters(true);
+},true);
+combobox(query,$('#results'),choices,c=>{
  if(c.d){
   if(!view.includes(c.d)||(c.p&&!items(c.d).includes(c.p))){
-   area.value='-1';budget.value='';regions();filter(false);
+   geography();budget.value='';filter(false);
   }
   select(c.d,true,c.p);
  }else{
-  area.value=c.a??areaOf[c.r];regions();region.value=c.r??-1;
+  geography(c.a??areaOf[c.r],c.r);
   budget.value='';changeFilters(true);
  }
  query.value=c.label;
-}
-query.onfocus=()=>{query.select();suggest()};
-query.onclick=()=>{if(results.hidden)suggest()};
-query.oninput=suggest;
-results.onmousedown=e=>e.preventDefault();
-query.onblur=closeSearch;
-query.onkeydown=e=>{
- if(e.isComposing)return;
- if(e.key==='Escape'){
-  e.preventDefault();query.value='';closeSearch();
- }else if(e.key==='ArrowDown'||e.key==='ArrowUp'){
-  e.preventDefault();
-  if(results.hidden)suggest();
-  const n=matches.length;
-  if(n)highlight(e.key==='ArrowDown'?(cursor+1)%n:cursor<=0?n-1:cursor-1);
- }else if(e.key==='Enter'&&!results.hidden&&matches.length){
-  e.preventDefault();choose(matches[Math.max(0,cursor)]);
- }
-};
+});
 document.addEventListener('keydown',e=>{
- if(e.altKey||e.ctrlKey||e.metaKey||e.target===query||e.target.tagName==='SELECT')return;
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;
  if(e.key==='/'){e.preventDefault();query.focus();query.select();return}
- if(e.key==='Escape'){query.value='';closeSearch();return}
+ if(e.key==='Escape'){query.value='';return}
  if(!['ArrowLeft','ArrowRight'].includes(e.key)||!view.length||e.target.closest('#map'))return;
  e.preventDefault();
- const i=view.indexOf(active),next=view[i<0?0:(i+(e.key==='ArrowRight'?1:-1)+view.length)%view.length];
+ const list=listed(),i=list.indexOf(active),next=list[i<0?0:(i+(e.key==='ArrowRight'?1:-1)+list.length)%list.length];
  query.value='';
  select(next);
  if(e.target.closest('#list'))$('#list [aria-current=true]').focus({preventScroll:true});
@@ -420,7 +491,7 @@ document.addEventListener('keydown',e=>{
 let restoring=false;
 function writeHash(push){
  if(restoring)return;
- const target=active?slug(active.n):+region.value>=0?'region-'+region.value:areaSlug[+area.value]||'world';
+ const target=active?slug(active.n):regionId>=0?'region-'+regionId:areaSlug[area]||'world';
  const hash='#'+[target,base,map.getZoom(),...($('#zones').checked?[]:['plain'])].join('/');
  if(location.hash!==hash)history[push?'pushState':'replaceState'](null,'',hash);
 }
@@ -428,10 +499,10 @@ function restore(){
  restoring=true;
  const [name,...parts]=location.hash.slice(1).split('/');
  const d=D.find(x=>slug(x.n)===name);
- const z=parts.map(Number).find(n=>n>=1&&n<=18);
- area.value=areaSlug.indexOf(name);
- budget.value='';regions();
- if(/^region-\d+$/.test(name)&&R[name.slice(7)])region.value=name.slice(7);
+ const z=parts.map(Number).find(n=>n>=1&&n<=map.getMaxZoom());
+ budget.value='';
+ const r=/^region-\d+$/.test(name)?Number(name.slice(7)):-1;
+ if(R[r])geography(areaOf[r],r);else geography(areaSlug.indexOf(name));
  filter(false);
  setBase(parts.find(k=>Object.hasOwn(layers,k))||'satellite');
  $('#zones').checked=!parts.includes('plain');
@@ -452,3 +523,32 @@ map.on('zoomend',()=>{
 window.addEventListener('popstate',restore);
 new ResizeObserver(()=>map.invalidateSize({pan:false})).observe($('#mapPane'));
 restore();
+
+// Обновляем только суммы и наличие для уже проверенных ссылок и объёмов.
+async function refreshPrices(){
+ let data;
+ try{
+  const response=await fetch('https://raw.githubusercontent.com/fruxxxl/whisky-atlas/price-data/prices.json',{signal:AbortSignal.timeout(8000)});
+  if(!response.ok)return;
+  data=await response.json();
+ }catch{return}
+ for(const p of P){
+  if(p.currency)continue;
+  for(const o of offers(p)){
+   const next=data?.[o.url];
+   if(!next||next.ml!==p.ml||!Number.isFinite(next.price)||next.price<=0||
+    !['InStock','InStoreOnly','BackOrder','OutOfStock'].includes(next.status)||
+    !/^\d{4}-\d\d-\d\d$/.test(next.date)||next.date<'2026-12-25')continue;
+   o.price=next.price;o.status=next.status;o.date=next.date;
+   o.was=Number.isFinite(next.was)&&next.was>next.price?next.was:null;
+  }
+ }
+ if(budget.value){changeFilters(false);return}
+ renderList();
+ for(const el of document.querySelectorAll('.prices')){
+  const open=el.querySelector('details').open;
+  el.innerHTML=offer(P[el.dataset.index]);
+  el.querySelector('details').open=open;
+ }
+}
+refreshPrices();

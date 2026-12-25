@@ -1,0 +1,28 @@
+name: Prices
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 4 * * *'
+permissions:
+  contents: write
+concurrency: prices
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Проверить цены и опубликовать данные отдельно от сайта
+        run: |
+          git fetch origin price-data
+          git show FETCH_HEAD:prices.json > prices.json
+          node check-prices.mjs --update
+          mv prices.json "$RUNNER_TEMP/prices.json"
+          git switch --detach FETCH_HEAD
+          mv "$RUNNER_TEMP/prices.json" prices.json
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add prices.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Обновлены цены за $(date -u +%F)"
+          git push origin HEAD:refs/heads/price-data

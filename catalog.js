@@ -70,7 +70,8 @@ const D=[
       99
     ],
     "about": "В 1815 году Джон Макдугалл получил лицензию. Воду для производства берут из озера Уигедал, давшего имя одному из релизов.",
-    "source": "https://en.wikipedia.org/wiki/Ardbeg_distillery"
+    "source": "https://en.wikipedia.org/wiki/Ardbeg_distillery",
+    "pron": "Ардбе́г"
   },
   {
     "n": "Lagavulin",
@@ -83,7 +84,8 @@ const D=[
       100
     ],
     "about": "Официальная история начинается в 1816 году. Медленная вторая перегонка помогает получить плотный спирт с выраженным торфяным дымом.",
-    "source": "https://en.wikipedia.org/wiki/Lagavulin_distillery"
+    "source": "https://en.wikipedia.org/wiki/Lagavulin_distillery",
+    "pron": "Лагаву́лин"
   },
   {
     "n": "Laphroaig",
@@ -96,7 +98,8 @@ const D=[
       101
     ],
     "about": "Братья Джонстон основали производство в 1815 году. Часть ячменя здесь по-прежнему солодят на полу и сушат над торфяным огнём.",
-    "source": "https://en.wikipedia.org/wiki/Laphroaig_distillery"
+    "source": "https://en.wikipedia.org/wiki/Laphroaig_distillery",
+    "pron": "Лафро́йг"
   },
   {
     "n": "Bowmore",
@@ -109,7 +112,8 @@ const D=[
       102
     ],
     "about": "Основана в 1779 году. Часть солода готовят на месте, а один из складов выдержки расположен у самой кромки залива.",
-    "source": "https://en.wikipedia.org/wiki/Bowmore_distillery"
+    "source": "https://en.wikipedia.org/wiki/Bowmore_distillery",
+    "pron": "Бомо́р"
   },
   {
     "n": "Talisker",
@@ -124,7 +128,8 @@ const D=[
       104
     ],
     "about": "Братья Макаскиллы основали вискикурню в 1830 году. Необычные изгибы труб над перегонными кубами возвращают часть паров на повторную перегонку.",
-    "source": "https://en.wikipedia.org/wiki/Talisker_distillery"
+    "source": "https://en.wikipedia.org/wiki/Talisker_distillery",
+    "pron": "Та́лискер"
   },
   {
     "n": "Highland Park",
@@ -138,7 +143,8 @@ const D=[
       5
     ],
     "about": "Вискикурня ведёт историю с 1798 года. Для сушки солода используют местный торф с большим количеством вереска.",
-    "source": "https://en.wikipedia.org/wiki/Highland_Park_distillery"
+    "source": "https://en.wikipedia.org/wiki/Highland_Park_distillery",
+    "pron": "Ха́йленд Парк"
   },
   {
     "n": "Glenmorangie",
@@ -152,7 +158,8 @@ const D=[
       105
     ],
     "about": "В 1843 году Уильям Мэтисон превратил пивоварню в вискикурню. Длинные узкие шеи кубов дают лёгким парам больше шансов попасть в дистиллят.",
-    "source": "https://en.wikipedia.org/wiki/Glenmorangie_distillery"
+    "source": "https://en.wikipedia.org/wiki/Glenmorangie_distillery",
+    "pron": "Гленмо́ранджи"
   },
   {
     "n": "Dalmore",
@@ -164,7 +171,8 @@ const D=[
       7
     ],
     "about": "Работает с 1839 года. Перегонные кубы разного размера и водяные рубашки на их шейках позволяют получать разные по плотности спирты.",
-    "source": "https://en.wikipedia.org/wiki/Dalmore_distillery"
+    "source": "https://en.wikipedia.org/wiki/Dalmore_distillery",
+    "pron": "Далмо́р"
   },
   {
     "n": "Oban",
@@ -178,7 +186,8 @@ const D=[
       8
     ],
     "about": "Основана в 1794 году. Город и порт выросли вокруг вискикурни, поэтому для расширения здесь осталось мало места.",
-    "source": "https://en.wikipedia.org/wiki/Oban_distillery"
+    "source": "https://en.wikipedia.org/wiki/Oban_distillery",
+    "pron": "О́убэн"
   },
   {
     "n": "Glenfiddich",
@@ -193,7 +202,8 @@ const D=[
       107
     ],
     "about": "Уильям Грант начал строительство в 1886 году. Первую перегонку провели на Рождество 1887 года.",
-    "source": "https://en.wikipedia.org/wiki/Glenfiddich_distillery"
+    "source": "https://en.wikipedia.org/wiki/Glenfiddich_distillery",
+    "pron": "Гленфи́дих"
   },
   {
     "n": "The Glenlivet",
@@ -209,7 +219,8 @@ const D=[
       111
     ],
     "about": "В 1824 году Джордж Смит одним из первых в долине получил лицензию. Право на название The Glenlivet семье пришлось отстаивать в суде.",
-    "source": "https://en.wikipedia.org/wiki/The_Glenlivet_distillery"
+    "source": "https://en.wikipedia.org/wiki/The_Glenlivet_distillery",
+    "pron": "Зэ Гленли́вет"
   },
   {
     "n": "The Macallan",
@@ -222,7 +233,8 @@ const D=[
       112
     ],
     "about": "История начинается в 1824 году. В новом здании, открытом в 2018 году, сохранили характерную форму небольших медных кубов.",
-    "source": "https://en.wikipedia.org/wiki/The_Macallan_distillery"
+    "source": "https://en.wikipedia.org/wiki/The_Macallan_distillery",
+    "pron": "Зэ Мака́ллан"
   },
   {
     "n": "Aberlour",
@@ -237,7 +249,8 @@ const D=[
       115
     ],
     "about": "Джеймс Флеминг основал производство в 1879 году. В линейке часто сочетают выдержку в бочках из-под бурбона и хереса.",
-    "source": "https://en.wikipedia.org/wiki/Aberlour_distillery"
+    "source": "https://en.wikipedia.org/wiki/Aberlour_distillery",
+    "pron": "Аберла́уэр"
   },
   {
     "n": "The Balvenie",
@@ -249,7 +262,8 @@ const D=[
       13
     ],
     "about": "Уильям Грант построил вискикурню в 1892 году по соседству с Glenfiddich. Здесь сохранились собственные солодовня и бондарня.",
-    "source": "https://en.wikipedia.org/wiki/Balvenie_distillery"
+    "source": "https://en.wikipedia.org/wiki/Balvenie_distillery",
+    "pron": "Зэ Бэлве́ни"
   },
   {
     "n": "Auchentoshan",
@@ -262,7 +276,8 @@ const D=[
       116
     ],
     "about": "Основана в 1823 году. Для шотландского солодового виски здесь применяют редкую тройную перегонку.",
-    "source": "https://en.wikipedia.org/wiki/Auchentoshan_distillery"
+    "source": "https://en.wikipedia.org/wiki/Auchentoshan_distillery",
+    "pron": "Охэнто́шэн"
   },
   {
     "n": "Glenkinchie",
@@ -274,7 +289,8 @@ const D=[
       15
     ],
     "about": "Братья Рейт построили вискикурню около 1837 года. В бывшей солодовне находится музей с действующей моделью производства.",
-    "source": "https://en.wikipedia.org/wiki/Glenkinchie_distillery"
+    "source": "https://en.wikipedia.org/wiki/Glenkinchie_distillery",
+    "pron": "Гленки́нчи"
   },
   {
     "n": "Springbank",
@@ -287,7 +303,8 @@ const D=[
       117
     ],
     "about": "Работает с 1828 года. Здесь сами солодят ячмень и разливают готовый виски, а для марок Springbank, Longrow и Hazelburn используют разные схемы перегонки.",
-    "source": "https://en.wikipedia.org/wiki/Springbank_distillery"
+    "source": "https://en.wikipedia.org/wiki/Springbank_distillery",
+    "pron": "Спри́нгбэнк"
   },
   {
     "n": "Glen Scotia",
@@ -299,7 +316,8 @@ const D=[
       17
     ],
     "about": "Основана в 1832 году как Scotia. Одна пара кубов даёт спирты как из торфяного, так и из недымного солода.",
-    "source": "https://en.wikipedia.org/wiki/Glen_Scotia_distillery"
+    "source": "https://en.wikipedia.org/wiki/Glen_Scotia_distillery",
+    "pron": "Глен Ско́уша"
   },
   {
     "n": "Lochranza",
@@ -312,7 +330,8 @@ const D=[
       118
     ],
     "about": "Открылась в 1995 году. После запуска второй площадки на юге острова название Lochranza отличает эту вискикурню от Lagg.",
-    "source": "https://en.wikipedia.org/wiki/Arran_distillery"
+    "source": "https://en.wikipedia.org/wiki/Arran_distillery",
+    "pron": "Лохра́нза"
   },
   {
     "n": "Pulteney",
@@ -325,7 +344,8 @@ const D=[
       119
     ],
     "about": "Основана в 1826 году в рыбацком порту Уик. Первый перегонный куб легко узнать по плоской верхушке.",
-    "source": "https://en.wikipedia.org/wiki/Old_Pulteney_distillery"
+    "source": "https://en.wikipedia.org/wiki/Old_Pulteney_distillery",
+    "pron": "Па́лтни"
   },
   {
     "n": "Old Bushmills",
@@ -338,7 +358,8 @@ const D=[
       123
     ],
     "about": "Сама вискикурня зарегистрирована в 1784 году. Дата 1608 на этикетках относится к региональной лицензии на перегонку.",
-    "source": "https://en.wikipedia.org/wiki/Old_Bushmills_Distillery"
+    "source": "https://en.wikipedia.org/wiki/Old_Bushmills_Distillery",
+    "pron": "Оулд Бу́шмилз"
   },
   {
     "n": "Midleton",
@@ -352,7 +373,8 @@ const D=[
       121
     ],
     "about": "Современный комплекс открыт в 1975 году рядом со старой вискикурней. Здесь есть и медные кубы для pot still, и колонны для зернового виски.",
-    "source": "https://en.wikipedia.org/wiki/New_Midleton_Distillery"
+    "source": "https://en.wikipedia.org/wiki/New_Midleton_Distillery",
+    "pron": "Ми́длтон"
   },
   {
     "n": "Wild Turkey",
@@ -365,7 +387,8 @@ const D=[
       122
     ],
     "about": "Марка появилась в 1940 году. Число 101 на этикетке обозначает американскую шкалу proof и соответствует крепости 50,5%.",
-    "source": "https://en.wikipedia.org/wiki/Wild_Turkey_(bourbon)"
+    "source": "https://en.wikipedia.org/wiki/Wild_Turkey_(bourbon)",
+    "pron": "Уайлд Тёрки"
   },
   {
     "n": "Maker’s Mark",
@@ -377,7 +400,8 @@ const D=[
       27
     ],
     "about": "Первую партию заложили в 1954 году. Вместо ржи в рецепте используют красную озимую пшеницу, а горлышко бутылки покрывают красным воском.",
-    "source": "https://en.wikipedia.org/wiki/Maker%27s_Mark"
+    "source": "https://en.wikipedia.org/wiki/Maker%27s_Mark",
+    "pron": "Ме́йкерз Марк"
   },
   {
     "n": "Yamazaki",
@@ -389,7 +413,8 @@ const D=[
       28
     ],
     "about": "Строительство началось в 1923 году. На одной площадке сочетают кубы разной формы и бочки из разных пород дуба, включая японскую мидзунару.",
-    "source": "https://en.wikipedia.org/wiki/Yamazaki_distillery"
+    "source": "https://en.wikipedia.org/wiki/Yamazaki_distillery",
+    "pron": "Ямадза́ки"
   },
   {
     "n": "Hakushu",
@@ -401,7 +426,8 @@ const D=[
       29
     ],
     "about": "Suntory открыла вискикурню в 1973 году. Она стоит в лесу у подножия Японских Альп на высоте около 700 метров.",
-    "source": "https://en.wikipedia.org/wiki/Hakushu_distillery"
+    "source": "https://en.wikipedia.org/wiki/Hakushu_distillery",
+    "pron": "Ха́кусю"
   },
   {
     "n": "Cooley",
@@ -413,7 +439,8 @@ const D=[
       30
     ],
     "about": "В 1987 году Джон Тилинг переоборудовал спиртовой завод на полуострове Кули. Здесь делают в том числе редкий для Ирландии торфяной солодовый виски.",
-    "source": "https://www.whisky.com/whisky-database/distilleries/details/cooley.html"
+    "source": "https://www.whisky.com/whisky-database/distilleries/details/cooley.html",
+    "pron": "Ку́ли"
   },
   {
     "n": "Cragganmore",
@@ -425,7 +452,8 @@ const D=[
       31
     ],
     "about": "Джон Смит основал вискикурню в 1869 году рядом с железной дорогой. У кубов второй перегонки плоские верхушки.",
-    "source": "https://en.wikipedia.org/wiki/Cragganmore_distillery"
+    "source": "https://en.wikipedia.org/wiki/Cragganmore_distillery",
+    "pron": "Крэ́гэнмо́р"
   },
   {
     "n": "Jack Daniel’s",
@@ -438,7 +466,8 @@ const D=[
       33
     ],
     "about": "Свою историю марка ведёт с 1866 года. Перед выдержкой спирт медленно проходит сквозь слой угля из сахарного клёна.",
-    "source": "https://en.wikipedia.org/wiki/Jack_Daniel%27s"
+    "source": "https://en.wikipedia.org/wiki/Jack_Daniel%27s",
+    "pron": "Джэк Дэ́ниэлз"
   },
   {
     "n": "Tullamore D.E.W.",
@@ -451,7 +480,8 @@ const D=[
       35
     ],
     "about": "Производство вернулось в Талламор в 2014 году после шестидесятилетнего перерыва. Старый завод закрылся в 1954 году.",
-    "source": "https://en.wikipedia.org/wiki/Tullamore_Distillery"
+    "source": "https://en.wikipedia.org/wiki/Tullamore_Distillery",
+    "pron": "Та́ламор Дью"
   },
   {
     "n": "Torabhaig",
@@ -463,7 +493,8 @@ const D=[
       36
     ],
     "about": "Перегонку начали в январе 2017 года в восстановленных зданиях фермы. Это вторая действующая легальная вискикурня Ская после Talisker.",
-    "source": "https://en.wikipedia.org/wiki/Torabhaig_distillery"
+    "source": "https://en.wikipedia.org/wiki/Torabhaig_distillery",
+    "pron": "Торава́йг"
   },
   {
     "n": "Laizhou",
@@ -475,7 +506,8 @@ const D=[
       37
     ],
     "about": "Комплекс построили в 2021 году. В Цюнлае, традиционном центре производства байцзю, теперь делают и солодовый виски.",
-    "source": "https://www.whisky.com/whisky-database/distilleries/details/laizhou.html"
+    "source": "https://www.whisky.com/whisky-database/distilleries/details/laizhou.html",
+    "pron": "Лайчжо́у"
   },
   {
     "n": "Rampur",
@@ -487,7 +519,8 @@ const D=[
       38
     ],
     "about": "Предприятие основано в 1943 году как Rampur Distillery. Сегодня Radico Khaitan выпускает и индийский single malt, и купажи.",
-    "source": "https://en.wikipedia.org/wiki/Radico_Khaitan"
+    "source": "https://en.wikipedia.org/wiki/Radico_Khaitan",
+    "pron": "Ра́мпур"
   },
   {
     "n": "Strathisla",
@@ -499,7 +532,8 @@ const D=[
       39
     ],
     "about": "Основана в 1786 году как Milltown. Название Strathisla закрепилось после приобретения предприятия Chivas Brothers в 1950 году.",
-    "source": "https://en.wikipedia.org/wiki/Strathisla_distillery"
+    "source": "https://en.wikipedia.org/wiki/Strathisla_distillery",
+    "pron": "Страт-а́йла"
   },
   {
     "n": "Teeling",
@@ -511,7 +545,8 @@ const D=[
       40
     ],
     "about": "В 2015 году братья Тилинг открыли здесь первую новую дублинскую вискикурню более чем за столетие. Для тройной перегонки установили три медных куба.",
-    "source": "https://en.wikipedia.org/wiki/Teeling_Distillery"
+    "source": "https://en.wikipedia.org/wiki/Teeling_Distillery",
+    "pron": "Ти́линг"
   },
   {
     "n": "Jim Beam",
@@ -525,7 +560,8 @@ const D=[
       43
     ],
     "about": "Семья Бим ведёт историю производства с 1795 года. Современное название Jim Beam появилось в 1943 году в честь Джеймса Бима.",
-    "source": "https://en.wikipedia.org/wiki/Jim_Beam"
+    "source": "https://en.wikipedia.org/wiki/Jim_Beam",
+    "pron": "Джим Бим"
   },
   {
     "n": "Dufftown",
@@ -538,7 +574,8 @@ const D=[
       45
     ],
     "about": "Основана в 1895 году в здании бывшей мельницы. Название The Singleton также встречается на виски с других шотландских площадок.",
-    "source": "https://en.wikipedia.org/wiki/Dufftown_distillery"
+    "source": "https://en.wikipedia.org/wiki/Dufftown_distillery",
+    "pron": "Да́фтаун"
   },
   {
     "n": "Glen Moray",
@@ -550,7 +587,8 @@ const D=[
       46
     ],
     "about": "В 1897 году бывшую пивоварню на реке Лосси переоборудовали для перегонки виски. Здесь экспериментируют с бочками из-под вина.",
-    "source": "https://en.wikipedia.org/wiki/Glen_Moray_distillery"
+    "source": "https://en.wikipedia.org/wiki/Glen_Moray_distillery",
+    "pron": "Глен Ма́ри"
   },
   {
     "n": "Glenfarclas",
@@ -562,7 +600,8 @@ const D=[
       47
     ],
     "about": "Основана в 1836 году. С 1865 года ею управляет семья Грант, а перегонные кубы нагревают прямым огнём.",
-    "source": "https://en.wikipedia.org/wiki/Glenfarclas_distillery"
+    "source": "https://en.wikipedia.org/wiki/Glenfarclas_distillery",
+    "pron": "Гленфа́рклас"
   },
   {
     "n": "Benriach",
@@ -574,7 +613,8 @@ const D=[
       48
     ],
     "about": "Открылась в 1898 году, но вскоре перегонку остановили. Солодовня продолжала снабжать соседний Longmorn до возобновления производства в 1965 году.",
-    "source": "https://en.wikipedia.org/wiki/BenRiach_distillery"
+    "source": "https://en.wikipedia.org/wiki/BenRiach_distillery",
+    "pron": "Бенри́ах"
   },
   {
     "n": "Auchroisk",
@@ -587,7 +627,8 @@ const D=[
       50
     ],
     "about": "Строительство началось в 1972 году, первая перегонка прошла в 1974-м. Виски отсюда раньше продавали под маркой The Singleton of Auchroisk.",
-    "source": "https://en.wikipedia.org/wiki/Auchroisk_distillery"
+    "source": "https://en.wikipedia.org/wiki/Auchroisk_distillery",
+    "pron": "А́труск"
   },
   {
     "n": "Kavalan",
@@ -600,7 +641,8 @@ const D=[
       52
     ],
     "about": "Вискикурню основали в 2005 году. В жарком климате Тайваня спирт быстрее взаимодействует с древесиной и интенсивнее испаряется из бочек.",
-    "source": "https://en.wikipedia.org/wiki/Kavalan_Distillery"
+    "source": "https://en.wikipedia.org/wiki/Kavalan_Distillery",
+    "pron": "Кавала́н"
   },
   {
     "n": "Glenburgie",
@@ -613,7 +655,8 @@ const D=[
       54
     ],
     "about": "Первые упоминания относятся к 1810 году. В 2004 году предприятие перестроили, сохранив форму прежних перегонных кубов.",
-    "source": "https://en.wikipedia.org/wiki/Glenburgie_distillery"
+    "source": "https://en.wikipedia.org/wiki/Glenburgie_distillery",
+    "pron": "Гленбёрги"
   },
   {
     "n": "Miyagikyo",
@@ -625,7 +668,8 @@ const D=[
       55
     ],
     "about": "Открылась в 1969 году как вторая вискикурня Nikka. Помимо солодовых спиртов здесь получают зерновые на колоннах конструкции Энеаса Коффи.",
-    "source": "https://en.wikipedia.org/wiki/Miyagikyo_distillery"
+    "source": "https://en.wikipedia.org/wiki/Miyagikyo_distillery",
+    "pron": "Мияги́кё"
   },
   {
     "n": "Caol Ila",
@@ -638,7 +682,8 @@ const D=[
       57
     ],
     "about": "Основана в 1846 году. Название по-гэльски означает пролив между Айлой и Джурой, на который выходят окна перегонного зала.",
-    "source": "https://en.wikipedia.org/wiki/Caol_Ila_distillery"
+    "source": "https://en.wikipedia.org/wiki/Caol_Ila_distillery",
+    "pron": "Кул И́ла"
   },
   {
     "n": "Jura",
@@ -652,7 +697,8 @@ const D=[
       60
     ],
     "about": "Первую вискикурню здесь основали в 1810 году. После долгого перерыва производство возобновили в 1963 году на новых высоких кубах.",
-    "source": "https://en.wikipedia.org/wiki/Jura_distillery"
+    "source": "https://en.wikipedia.org/wiki/Jura_distillery",
+    "pron": "Джу́ра"
   },
   {
     "n": "Tomintoul",
@@ -664,7 +710,8 @@ const D=[
       61
     ],
     "about": "Основана в 1964 году. Для перегонки используют воду из источника Баллантруан, который дал имя торфяной линейке Old Ballantruan.",
-    "source": "https://en.wikipedia.org/wiki/Tomintoul_distillery"
+    "source": "https://en.wikipedia.org/wiki/Tomintoul_distillery",
+    "pron": "Томинта́ул"
   },
   {
     "n": "Edradour",
@@ -676,7 +723,8 @@ const D=[
       62
     ],
     "about": "Ведёт историю с 1825 года. На той же площадке из сильно окуренного торфом солода делают виски Ballechin.",
-    "source": "https://en.wikipedia.org/wiki/Edradour_distillery"
+    "source": "https://en.wikipedia.org/wiki/Edradour_distillery",
+    "pron": "Эдрада́ур"
   },
   {
     "n": "Milk & Honey",
@@ -688,7 +736,8 @@ const D=[
       63
     ],
     "about": "Первую израильскую вискикурню основали в 2013 году. Для экспериментов с выдержкой часть бочек отправляют к Мёртвому морю.",
-    "source": "https://mh-distillery.com/"
+    "source": "https://mh-distillery.com/",
+    "pron": "Милк энд Ха́ни"
   },
   {
     "n": "Blair Athol",
@@ -700,7 +749,8 @@ const D=[
       64
     ],
     "about": "Основана в 1798 году под названием Aldour. Позднее вискикурня стала одним из основных поставщиков солодовых спиртов для Bell’s.",
-    "source": "https://en.wikipedia.org/wiki/Blair_Athol_distillery"
+    "source": "https://en.wikipedia.org/wiki/Blair_Athol_distillery",
+    "pron": "Блэр Э́тол"
   },
   {
     "n": "Tuthilltown Spirits",
@@ -713,7 +763,8 @@ const D=[
       66
     ],
     "about": "В начале 2000-х бывшую мельницу в долине Гудзона превратили в небольшую вискикурню. Здесь появилась линейка Hudson.",
-    "source": "https://www.whisky.com/whisky/news/newsdetail/article/and-the-winner-is-hudson-baby-bourbon"
+    "source": "https://www.whisky.com/whisky/news/newsdetail/article/and-the-winner-is-hudson-baby-bourbon",
+    "pron": "Та́тлтаун Спи́ритс"
   },
   {
     "n": "Wolfburn",
@@ -726,7 +777,8 @@ const D=[
       68
     ],
     "about": "Старая вискикурня 1821 года закрылась в XIX веке. В 2013 году рядом с её руинами заработало новое производство с водой из того же ручья.",
-    "source": "https://en.wikipedia.org/wiki/Wolfburn_distillery"
+    "source": "https://en.wikipedia.org/wiki/Wolfburn_distillery",
+    "pron": "Ву́лфбёрн"
   },
   {
     "n": "Tomatin",
@@ -739,7 +791,8 @@ const D=[
       70
     ],
     "about": "Основана в 1897 году. В 1986 году перешла под контроль японских компаний Takara Shuzo и Okura.",
-    "source": "https://en.wikipedia.org/wiki/Tomatin_distillery"
+    "source": "https://en.wikipedia.org/wiki/Tomatin_distillery",
+    "pron": "Тома́тин"
   },
   {
     "n": "Bladnoch",
@@ -751,7 +804,8 @@ const D=[
       71
     ],
     "about": "Братья Макклелланды начали производство в 1817 году. После закрытия в 1990-х вискикурню несколько раз возвращали к работе.",
-    "source": "https://en.wikipedia.org/wiki/Bladnoch_distillery"
+    "source": "https://en.wikipedia.org/wiki/Bladnoch_distillery",
+    "pron": "Блэ́днох"
   },
   {
     "n": "Craigellachie",
@@ -763,7 +817,8 @@ const D=[
       72
     ],
     "about": "Основана в 1891 году. Для конденсации паров используют традиционные змеевики в чанах с холодной водой.",
-    "source": "https://en.wikipedia.org/wiki/Craigellachie_distillery"
+    "source": "https://en.wikipedia.org/wiki/Craigellachie_distillery",
+    "pron": "Крэйгэ́лахи"
   },
   {
     "n": "Benromach",
@@ -775,7 +830,8 @@ const D=[
       73
     ],
     "about": "Основана в 1898 году. После покупки компанией Gordon & MacPhail и реконструкции перегонка возобновилась в 1998 году.",
-    "source": "https://en.wikipedia.org/wiki/Benromach_distillery"
+    "source": "https://en.wikipedia.org/wiki/Benromach_distillery",
+    "pron": "Бенро́мах"
   },
   {
     "n": "Bruichladdich",
@@ -788,7 +844,8 @@ const D=[
       75
     ],
     "about": "Открылась в 1881 году. Здесь делают три линии солодового виски с разной степенью окуривания торфом — Bruichladdich, Port Charlotte и Octomore.",
-    "source": "https://en.wikipedia.org/wiki/Bruichladdich_distillery"
+    "source": "https://en.wikipedia.org/wiki/Bruichladdich_distillery",
+    "pron": "Брукла́дди"
   },
   {
     "n": "Macduff",
@@ -800,7 +857,8 @@ const D=[
       76
     ],
     "about": "Работает с 1960 года. У вискикурни пять перегонных кубов, а её солодовый виски выходил под именами Glen Deveron и The Deveron.",
-    "source": "https://en.wikipedia.org/wiki/Macduff_distillery"
+    "source": "https://en.wikipedia.org/wiki/Macduff_distillery",
+    "pron": "Макда́ф"
   },
   {
     "n": "Kemlya",
@@ -812,7 +870,8 @@ const D=[
       77
     ],
     "about": "Завод основан в 1828 году. Первые односолодовые релизы Kemlya вышли в 2022 году, среди них есть виски с довыдержкой в морёном дубе.",
-    "source": "https://www.kemlyawhisky.ru/"
+    "source": "https://www.kemlyawhisky.ru/",
+    "pron": "Кемля́"
   },
   {
     "n": "Penderyn",
@@ -824,7 +883,8 @@ const D=[
       78
     ],
     "about": "Перегонку начали в 2000 году. Установка конструкции Дэвида Фарадея объединяет медный куб и колонну, позволяя получать крепкий спирт за один цикл.",
-    "source": "https://en.wikipedia.org/wiki/Penderyn_distillery"
+    "source": "https://en.wikipedia.org/wiki/Penderyn_distillery",
+    "pron": "Пенде́рин"
   },
   {
     "n": "Tullibardine",
@@ -836,7 +896,8 @@ const D=[
       79
     ],
     "about": "В 1949 году на месте пивоварни открыли вискикурню. В серии финишных выдержек число на этикетке обозначает вместимость бочки в литрах.",
-    "source": "https://en.wikipedia.org/wiki/Tullibardine_distillery"
+    "source": "https://en.wikipedia.org/wiki/Tullibardine_distillery",
+    "pron": "Талиба́рдин"
   },
   {
     "n": "Inchgower",
@@ -848,7 +909,8 @@ const D=[
       80
     ],
     "about": "Построена в 1871 году. Значительная часть спиртов идёт в купажи, а собственный 14-летний релиз вышел в серии Flora & Fauna.",
-    "source": "https://en.wikipedia.org/wiki/Inchgower_distillery"
+    "source": "https://en.wikipedia.org/wiki/Inchgower_distillery",
+    "pron": "Инчга́уэр"
   },
   {
     "n": "Kaikyo",
@@ -860,7 +922,8 @@ const D=[
       81
     ],
     "about": "С 2017 года здесь перегоняют виски на территории семейного предприятия, известного производством саке. Название Hatozaki отсылает к маяку в Акаси.",
-    "source": "https://www.whisky.com/whisky-database/distilleries/details/kaikyo.html"
+    "source": "https://www.whisky.com/whisky-database/distilleries/details/kaikyo.html",
+    "pron": "Ка́йкё"
   },
   {
     "n": "Ailsa Bay",
@@ -873,7 +936,8 @@ const D=[
       83
     ],
     "about": "Солодовую вискикурню построили в 2007 году на территории зернового завода Girvan. На площадке получают спирты с разной интенсивностью торфяного дыма.",
-    "source": "https://www.whisky.com/whisky-database/distilleries/details/ailsa-bay.html"
+    "source": "https://www.whisky.com/whisky-database/distilleries/details/ailsa-bay.html",
+    "pron": "Э́йлса Бэй"
   },
   {
     "n": "Balblair",
@@ -885,7 +949,8 @@ const D=[
       84
     ],
     "about": "Основана в 1790 году. В 1894 году производство перенесли ближе к железной дороге, сохранив прежний источник воды.",
-    "source": "https://en.wikipedia.org/wiki/Balblair_distillery"
+    "source": "https://en.wikipedia.org/wiki/Balblair_distillery",
+    "pron": "Бэлблэ́р"
   },
   {
     "n": "Dalwhinnie",
@@ -897,7 +962,8 @@ const D=[
       85
     ],
     "about": "Первые спирты получили в 1898 году. На высоте около 350 метров над уровнем моря вискикурня служит ещё и метеостанцией.",
-    "source": "https://en.wikipedia.org/wiki/Dalwhinnie_distillery"
+    "source": "https://en.wikipedia.org/wiki/Dalwhinnie_distillery",
+    "pron": "Далви́ни"
   },
   {
     "n": "Bunnahabhain",
@@ -909,7 +975,8 @@ const D=[
       86
     ],
     "about": "Основана в 1881 году. В отличие от многих соседей на Айле, для основной линейки здесь используют почти не окуренный торфом солод.",
-    "source": "https://en.wikipedia.org/wiki/Bunnahabhain_distillery"
+    "source": "https://en.wikipedia.org/wiki/Bunnahabhain_distillery",
+    "pron": "Бу́нахэ́вен"
   },
   {
     "n": "Knockdhu",
@@ -921,7 +988,8 @@ const D=[
       87
     ],
     "about": "Перегонку начали в 1894 году. Солодовый виски продают под именем anCnoc, чтобы его не путали с продукцией Knockando.",
-    "source": "https://en.wikipedia.org/wiki/Knockdhu_distillery"
+    "source": "https://en.wikipedia.org/wiki/Knockdhu_distillery",
+    "pron": "Нокду́"
   },
   {
     "n": "Yoichi",
@@ -935,7 +1003,8 @@ const D=[
       90
     ],
     "about": "Масатака Такэцуру основал вискикурню в 1934 году. Кубы до сих пор нагревают прямым огнём на угле.",
-    "source": "https://en.wikipedia.org/wiki/Yoichi_distillery"
+    "source": "https://en.wikipedia.org/wiki/Yoichi_distillery",
+    "pron": "Ёи́ти"
   },
   {
     "n": "Cardhu",
@@ -949,7 +1018,8 @@ const D=[
       93
     ],
     "about": "В 1824 году Джон и Хелен Камминг получили лицензию. Управление производством позднее перешло к их невестке Элизабет.",
-    "source": "https://www.whisky.com/whisky-database/distilleries/details/cardhu.html"
+    "source": "https://www.whisky.com/whisky-database/distilleries/details/cardhu.html",
+    "pron": "Карду́"
   },
   {
     "n": "Gortinore",
@@ -962,7 +1032,8 @@ const D=[
       95
     ],
     "about": "Natterjack выпускают с 2019 года. Для основной версии используют смесь кукурузы и соложёного ячменя с финишем в новом американском дубе.",
-    "source": "https://www.natterjack.com/whiskey"
+    "source": "https://www.natterjack.com/whiskey",
+    "pron": "Го́ртинор"
   },
   {
     "n": "Glenrothes",
@@ -974,7 +1045,8 @@ const D=[
       96
     ],
     "about": "Первая перегонка прошла в декабре 1879 года. Вискикурня долго выпускала солодовый виски с указанием года дистилляции вместо возраста.",
-    "source": "https://www.whisky.com/whisky-database/distilleries/details/glenrothes.html"
+    "source": "https://www.whisky.com/whisky-database/distilleries/details/glenrothes.html",
+    "pron": "Гленро́тэс"
   },
   {
     "n": "Narach",
@@ -986,7 +1058,8 @@ const D=[
       97
     ],
     "about": "История винокурни начинается в 1845 году. В начале XX века на месте деревянного здания возвели каменную винокурню.",
-    "source": "https://www.narochdistillery.by/o-kompanii/"
+    "source": "https://www.narochdistillery.by/o-kompanii/",
+    "pron": "На́рач"
   },
   {
     "n": "Noy",
@@ -998,7 +1071,8 @@ const D=[
       98
     ],
     "about": "Комбинат ведёт историю с 1877 года. Помимо коньяков и вина предприятие выпускало трёхлетний виски Old Clark.",
-    "source": "https://en.wikipedia.org/wiki/Yerevan_Ararat_Brandy_Factory"
+    "source": "https://en.wikipedia.org/wiki/Yerevan_Ararat_Brandy_Factory",
+    "pron": "Ной"
   }
 ];
 const aliases=[
@@ -1163,13 +1237,21 @@ const P=[
     "videos": [
       "z0wrujQgReY"
     ],
-    "note": "АлкорИтм хвалит торфяной дым. В The Whiskey Wash за ним различают ваниль, лайм и зелёное яблоко.",
+    "note": "alcorithm хвалит торфяной дым. В The Whiskey Wash за ним различают ваниль, лайм и зелёное яблоко.",
     "noteUrl": "https://thewhiskeywash.com/whiskey-reviews/review-ardbeg10-year-old-review-2025/",
     "review": {
       "id": "6gD3Ys6wV2Y",
       "author": "Whiskey is a Journey",
       "title": "Sip It or Skip It: Ardbeg 10 Single Malt Scotch"
-    }
+    },
+    "pron": "Ардбе́г тен",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-ardbeg-10-years-old-single-malt-islay-in-gift-box-07l/",
+        "price": 8628,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Lagavulin 16",
@@ -1186,7 +1268,21 @@ const P=[
       "id": "QtUSxUwCqlg",
       "author": "Whisky.com",
       "title": "Lagavulin 16 Years | Whisky Review"
-    }
+    },
+    "pron": "Лагаву́лин сиксти́н",
+    "offers": [
+      {
+        "url": "https://www.vinowine.ru/item/lagavullin-16-let.htm",
+        "price": 10900,
+        "status": "InStoreOnly",
+        "was": 17756
+      },
+      {
+        "url": "https://vinoteki.ru/product/viski-lagavulin-16-years-old-single-malt-islay-in-gift-box-07l/",
+        "price": 11943,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Laphroaig 10",
@@ -1197,13 +1293,21 @@ const P=[
     "videos": [
       "Py6VocrXzCY"
     ],
-    "note": "АлкорИтм сравнивает аромат с йодом. В The Whiskey Wash отмечают и сладость, которая постепенно уступает дыму.",
+    "note": "alcorithm сравнивает аромат с йодом. В The Whiskey Wash отмечают и сладость, которая постепенно уступает дыму.",
     "noteUrl": "https://thewhiskeywash.com/whiskey-reviews/whisky-review-whiskey-whisky-review-laphroaig-10-year-old-laphroaig-10-distillery/",
     "review": {
       "id": "HwlWxKM04sk",
       "author": "Whiskey Aficionado Trevor Johnston",
       "title": "The Real Truth About Laphroaig 10 (And Why It's So Polarizing!)"
-    }
+    },
+    "pron": "Лафро́йг тен",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-laphroaig-10-years-old-single-malt-islay-in-gift-box-07l/",
+        "price": 6792,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Bowmore 12",
@@ -1217,7 +1321,15 @@ const P=[
       "id": "G0xSUID_UrM",
       "author": "Whiskey is a Journey",
       "title": "Sip It or Skip It: Bowmore 12"
-    }
+    },
+    "pron": "Бомо́р твэлв",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-bowmore-12-years-old-single-malt-islay-in-gift-box-07l/",
+        "price": 5653,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Talisker 10",
@@ -1234,7 +1346,15 @@ const P=[
       "id": "hExnnnwFEyg",
       "author": "Whiskey is a Journey",
       "title": "Talisker 10: Single Malt Scotch Whisky"
-    }
+    },
+    "pron": "Та́лискер тен",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-talisker-10-years-old-single-malt-skye-in-gift-box-07l/",
+        "price": 5772,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Highland Park 12",
@@ -1246,7 +1366,8 @@ const P=[
       "id": "yaJItY0J5hM",
       "author": "Whisky.com",
       "title": "Highland Park Spicy & Well Rounded 12 Years | Whisky Review"
-    }
+    },
+    "pron": "Ха́йленд Парк твэлв"
   },
   {
     "n": "Glenmorangie Original 12",
@@ -1258,7 +1379,15 @@ const P=[
       "id": "ArqNvFWyG-Q",
       "author": "Whisky.com",
       "title": "Glenmorangie Original 12 Years | Whisky Review"
-    }
+    },
+    "pron": "Гленмо́ранджи Ори́джинал твэлв",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-glenmorangie-the-original-12-years-old-single-malt-highland-in-gift-box-07l/",
+        "price": 4837,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Dalmore 12",
@@ -1269,13 +1398,27 @@ const P=[
     "videos": [
       "Rc4PQZaihpw"
     ],
-    "note": "АлкорИтм высоко оценивает этот релиз. В The Whiskey Wash отмечают, что изюм и печёные фрукты ярче в аромате, чем во вкусе.",
+    "note": "alcorithm высоко оценивает этот релиз. В The Whiskey Wash отмечают, что изюм и печёные фрукты ярче в аромате, чем во вкусе.",
     "noteUrl": "https://thewhiskeywash.com/scotch-whiskey/whisky-review-dalmore/",
     "review": {
       "id": "V8k2k3v88dE",
       "author": "Whisky.com",
       "title": "Whisky Review/Tasting: Dalmore 12 Years"
-    }
+    },
+    "pron": "Далмо́р твэлв",
+    "offers": [
+      {
+        "url": "https://www.vinowine.ru/item/dalmor-12-let.htm",
+        "price": 8900,
+        "status": "InStoreOnly",
+        "was": 11167
+      },
+      {
+        "url": "https://vinoteki.ru/product/viski-dalmore-12-years-old-single-malt-highland-in-gift-box-07l/",
+        "price": 9767,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Oban 14",
@@ -1287,7 +1430,15 @@ const P=[
       "id": "OxNI6S04eYM",
       "author": "Whiskey Vault",
       "title": "Whiskey Vault Ep 145: Oban 14 Single Malt Review and Tasting with Laphroaig and Lismore Cameo"
-    }
+    },
+    "pron": "О́убэн форти́н",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-oban-14-years-old-single-malt-highland-in-gift-box-07l/",
+        "price": 10923,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Glenfiddich 12",
@@ -1305,7 +1456,15 @@ const P=[
       "id": "OUblzUWbXfE",
       "author": "Whisky Impressions",
       "title": "Glenfiddich 12 yo whisky Review / Tasting (single malt)"
-    }
+    },
+    "pron": "Гленфи́дих твэлв",
+    "offers": [
+      {
+        "url": "https://www.vinowine.ru/item/glenfiddik-12-let-v-pu.htm",
+        "price": 8216,
+        "status": "InStoreOnly"
+      }
+    ]
   },
   {
     "n": "Glenlivet 12",
@@ -1323,7 +1482,8 @@ const P=[
       "author": "Scotch 4 Dummies",
       "title": "The Glenlivet 12 Year Review: Is It Still Worth It?"
     },
-    "variant": "Double Oak"
+    "variant": "Double Oak",
+    "pron": "Гленли́вет твэлв"
   },
   {
     "n": "Macallan Double Cask 12",
@@ -1338,7 +1498,21 @@ const P=[
       "id": "jliXu2ljroY",
       "author": "Whisky.com",
       "title": "Macallan Double Cask 12 Years | Whisky Review"
-    }
+    },
+    "pron": "Мака́ллан Да́бл Каск твэлв",
+    "offers": [
+      {
+        "url": "https://www.vinowine.ru/item/Macallan-Double-Cask-12-Years-Old-gift-box.htm",
+        "price": 9990,
+        "status": "InStoreOnly",
+        "was": 15830
+      },
+      {
+        "url": "https://vinoteki.ru/product/viski-macallan-double-cask-12-years-old-single-malt-speyside-in-gift-box-07l/",
+        "price": 11382,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Aberlour 12",
@@ -1353,7 +1527,8 @@ const P=[
       "id": "_kJRBFtSPio",
       "author": "Whiskey Vault",
       "title": "How to Drink Whisky - Aberlour 12"
-    }
+    },
+    "pron": "Аберла́уэр твэлв"
   },
   {
     "n": "Balvenie Doublewood 12",
@@ -1365,7 +1540,15 @@ const P=[
       "id": "MWPzYmca3Yg",
       "author": "The Whiskey Dictionary",
       "title": "The Balvenie - Doublewood 12 Year | The Whiskey Dictionary"
-    }
+    },
+    "pron": "Бэлве́ни Да́блвуд твэлв",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-balvenie-doublewood-12-years-old-single-malt-speyside-in-tube-07l/",
+        "price": 10101,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Auchentoshan American Oak",
@@ -1377,7 +1560,20 @@ const P=[
       "id": "P5n3bot95cY",
       "author": "Whisky.com",
       "title": "Auchentoshan American Oak"
-    }
+    },
+    "pron": "Охэнто́шэн Амэ́рикэн Оук",
+    "offers": [
+      {
+        "url": "https://www.vinowine.ru/item/okentoshan-amerikan-ouk.htm",
+        "price": 4069,
+        "status": "InStoreOnly"
+      },
+      {
+        "url": "https://vinoteki.ru/product/viski-auchentoshan-american-oak-single-malt-lowland-in-gift-box-07l/",
+        "price": 3307,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Glenkinchie 12",
@@ -1393,7 +1589,8 @@ const P=[
       "author": "Whisky.com",
       "title": "Glenkinchie 12 years"
     },
-    "status": "BackOrder"
+    "status": "BackOrder",
+    "pron": "Гленки́нчи твэлв"
   },
   {
     "n": "Springbank 10",
@@ -1407,7 +1604,8 @@ const P=[
       "id": "n8rF_139Z0o",
       "author": "Whiskey is a Journey",
       "title": "Springbank 10: Single Malt Scotch Whisky"
-    }
+    },
+    "pron": "Спри́нгбэнк тен"
   },
   {
     "n": "Glen Scotia Double Cask",
@@ -1419,7 +1617,15 @@ const P=[
       "id": "3ulrYUEzpk8",
       "author": "Whisky.com",
       "title": "Glen Scotia Double Cask | Whisky Review"
-    }
+    },
+    "pron": "Глен Ско́уша Да́бл Каск",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-glen-scotia-double-cask-single-malt-campbeltown-in-gift-box-07l/",
+        "price": 6758,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Arran 10",
@@ -1431,7 +1637,20 @@ const P=[
       "id": "R8OEkgQSX3g",
       "author": "Whiskey is a Journey",
       "title": "Sip It or Skip It: Arran 10"
-    }
+    },
+    "pron": "Э́рэн тен",
+    "offers": [
+      {
+        "url": "https://www.vinowine.ru/item/10-let-arran.htm",
+        "price": 10525,
+        "status": "InStoreOnly"
+      },
+      {
+        "url": "https://vinoteki.ru/product/viski-arran-10-years-old-single-malt-arran-in-tube-07l/",
+        "price": 6622,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Old Pulteney 12",
@@ -1443,7 +1662,20 @@ const P=[
       "id": "s901nujmg1w",
       "author": "Casks-n-Que",
       "title": "Why This Scotch is a Winner! Old Pulteney 12"
-    }
+    },
+    "pron": "Оулд Па́лтни твэлв",
+    "offers": [
+      {
+        "url": "https://www.vinowine.ru/item/12-let-old-pulteni.htm",
+        "price": 6020,
+        "status": "InStoreOnly"
+      },
+      {
+        "url": "https://vinoteki.ru/product/viski-old-pulteney-12-years-old-single-malt-highland-07l/",
+        "price": 6673,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Glenfiddich 15",
@@ -1455,7 +1687,15 @@ const P=[
       "id": "C8VR61PkShQ",
       "author": "McIntyre's Malts",
       "title": "What does GLENFIDDICH 15 TASTE like? Let's find out"
-    }
+    },
+    "pron": "Гленфи́дих фифти́н",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-glenfiddich-15-years-old-single-malt-speyside-in-tube-07l/",
+        "price": 8118,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Ardbeg Uigeadail",
@@ -1466,14 +1706,22 @@ const P=[
     "videos": [
       "U9R3r9xRh6I"
     ],
-    "note": "АлкорИтм выделяет торфяной дым. В The Whiskey Wash к нему добавляют табак, кожу и кофе тёмной обжарки.",
+    "note": "alcorithm выделяет торфяной дым. В The Whiskey Wash к нему добавляют табак, кожу и кофе тёмной обжарки.",
     "noteUrl": "https://thewhiskeywash.com/scotch-whiskey/whisky-review-ardbeg-uigeadail/",
     "review": {
       "id": "vRhCb-VIagg",
       "author": "Whisky.com",
       "title": "Whisky Review/Tasting: Ardbeg Uigeadail"
     },
-    "status": "BackOrder"
+    "status": "BackOrder",
+    "pron": "Ардбе́г У́гадал",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-ardbeg-uigeadail-single-malt-islay-in-gift-box-07l/",
+        "price": 11552,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Talisker Skye",
@@ -1485,7 +1733,8 @@ const P=[
       "id": "EWUwgXD6soQ",
       "author": "Whisky.com",
       "title": "Talisker Skye | Whisky Review"
-    }
+    },
+    "pron": "Та́лискер Скай"
   },
   {
     "n": "Glenmorangie Lasanta 12",
@@ -1498,7 +1747,15 @@ const P=[
       "author": "Мир Качественного Алкоголя",
       "title": "Glenmorangie Lasanta 12 - Обзор Односолодового виски (Гленморанджи Ласанта 12 лет)"
     },
-    "status": "BackOrder"
+    "status": "BackOrder",
+    "pron": "Гленмо́ранджи Ласа́нта твэлв",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-glenmorangie-the-lasanta-12-yo-single-malt-highland-in-gift-box-07l/",
+        "price": 7353,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Bushmills 10",
@@ -1510,7 +1767,15 @@ const P=[
       "id": "6FeNbqVzOQo",
       "author": "Whisky.com",
       "title": "Bushmills 10 Years | Whiskey Review"
-    }
+    },
+    "pron": "Бу́шмилз тен",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-bushmills-10-years-old-single-malt-in-tube-07l/",
+        "price": 5375,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Redbreast 12",
@@ -1525,7 +1790,15 @@ const P=[
       "author": "Whiskey Vault",
       "title": "Ep 193: Redbreast 12 Irish Whiskey Review and Tasting with Jameson and Green Spot Comparison"
     },
-    "status": "BackOrder"
+    "status": "BackOrder",
+    "pron": "Ре́дбрэст твэлв",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-redbreast-12-years-old-in-gift-box-07l/",
+        "price": 8288,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Wild Turkey 101",
@@ -1539,7 +1812,8 @@ const P=[
       "author": "Bourbon Junkies",
       "title": "Is Wild Turkey 101 Still The Best Value in Bourbon?"
     },
-    "status": "BackOrder"
+    "status": "BackOrder",
+    "pron": "Уайлд Тёрки уан оу уан"
   },
   {
     "n": "Maker’s Mark",
@@ -1555,7 +1829,15 @@ const P=[
       "id": "6sLF1xPKvd8",
       "author": "Whiskey Wars",
       "title": "Maker's Mark Review - A very popular Bourbon - How good is it ?"
-    }
+    },
+    "pron": "Ме́йкерз Марк",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-makers-mark-kentucky-straight-bourbon-07l/",
+        "price": 4157,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Yamazaki 12",
@@ -1567,7 +1849,15 @@ const P=[
       "id": "6mKcdy8yQWg",
       "author": "Uncensored Whiskey Reviews",
       "title": "The Yamazaki 12 Year Re-Review"
-    }
+    },
+    "pron": "Ямадза́ки твэлв",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-suntory-yamazaki-12-years-old-single-malt-in-gift-box-07l/",
+        "price": 26172,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Suntory Hakushu 12",
@@ -1579,7 +1869,20 @@ const P=[
       "id": "-DxTkTrrbto",
       "author": "Whiskey is a Journey",
       "title": "Sip It or Skip It: Hakushu 12 Japanese Single Malt Whisky"
-    }
+    },
+    "pron": "Са́нтори Ха́кусю твэлв",
+    "offers": [
+      {
+        "url": "https://www.vinowine.ru/item/Suntory-Hakushu-12-Years-Old-43-5-gift-box.htm",
+        "price": 37159.2,
+        "status": "InStoreOnly"
+      },
+      {
+        "url": "https://vinoteki.ru/product/viski-suntory-hakushu-12-years-single-malt-in-gift-box-07l/",
+        "price": 33596,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Connemara Peated Single Malt",
@@ -1595,7 +1898,15 @@ const P=[
       "author": "Whisky.com",
       "title": "Connemara Original"
     },
-    "status": "BackOrder"
+    "status": "BackOrder",
+    "pron": "Ко́нема́ра Пи́тид Си́нгл Молт",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-connemara-peated-single-malt-in-tube-07l/",
+        "price": 4582,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Cragganmore 12",
@@ -1606,13 +1917,21 @@ const P=[
     "url": "https://decanter.ru/product/cragganmore-12-years-old-id246947",
     "ml": 700,
     "price": 7890,
-    "note": "АлкорИтму этот релиз не понравился. WhiskyNotes хвалит аромат абрикоса и мёда, но отмечает горечь во вкусе.",
+    "note": "alcorithm не оценил этот релиз. WhiskyNotes хвалит аромат абрикоса и мёда, но отмечает горечь во вкусе.",
     "noteUrl": "https://www.whiskynotes.be/2018/cragganmore/cragganmore-12-years/",
     "review": {
       "id": "EyBhrmdMQT8",
       "author": "Whisky.com",
       "title": "Whisky Review/Tasting: Cragganmore 12 years"
-    }
+    },
+    "pron": "Крэ́гэнмо́р твэлв",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-cragganmore-12-years-old-single-malt-speyside-in-gift-box-07l/",
+        "price": 7047,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Jack Daniel’s",
@@ -1628,7 +1947,15 @@ const P=[
       "id": "fridhw47nhI",
       "author": "Whisky.com",
       "title": "Whiskey Review/Tasting: Jack Daniel's Old No 7"
-    }
+    },
+    "pron": "Джэк Дэ́ниэлз",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-jack-daniels-tennessee-07l/",
+        "price": 2763,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Jack Daniel’s Single Barrel",
@@ -1642,7 +1969,8 @@ const P=[
       "id": "lPbnAYEGGJY",
       "author": "Whisky.com",
       "title": "Jack Daniel's Single Barrel | Whiskey Review"
-    }
+    },
+    "pron": "Джэк Дэ́ниэлз Си́нгл Бэ́рэл"
   },
   {
     "n": "Tullamore D.E.W. 18",
@@ -1656,7 +1984,15 @@ const P=[
       "id": "4A4Tn8uu3ik",
       "author": "АЛКОПАРФЮМЕР",
       "title": "TULLAMORE DEW 18 / дегустация ирландского виски в День святого Патрика"
-    }
+    },
+    "pron": "Та́ламор Дью эйти́н",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-tullamore-dew-18-years-old-single-malt-in-gift-box-07l/",
+        "price": 13990,
+        "status": "OutOfStock"
+      }
+    ]
   },
   {
     "n": "Tullamore D.E.W. 10 Single Malt",
@@ -1666,7 +2002,8 @@ const P=[
     "url": "https://winecantina.ru/catalog/whisky/talmor_dyu_10_letniy_v_podarochnoy_korobke_700_ml/",
     "ml": 700,
     "price": 3591,
-    "status": "OutOfStock"
+    "status": "OutOfStock",
+    "pron": "Та́ламор Дью тен Си́нгл Молт"
   },
   {
     "n": "Torabhaig",
@@ -1681,7 +2018,8 @@ const P=[
       "id": "ZNvd1zigBzg",
       "author": "Whiskey Vault",
       "title": "Torabhaig Single Malt Review"
-    }
+    },
+    "pron": "Торава́йг"
   },
   {
     "n": "Laizhou Single Malt",
@@ -1698,7 +2036,8 @@ const P=[
       "id": "sHZpXyzLPf0",
       "author": "The Whisky Scribe",
       "title": "China’s Laizhou Distillery – Single Malts That Shocked Me!"
-    }
+    },
+    "pron": "Лайчжо́у Си́нгл Молт"
   },
   {
     "n": "Royal Ranthambore",
@@ -1713,7 +2052,8 @@ const P=[
       "id": "PdbWAP2XqeE",
       "author": "Whisky reviews English",
       "title": "Royal ranthambore whisky review english"
-    }
+    },
+    "pron": "Ро́йал Рантхамбо́р"
   },
   {
     "n": "Chivas Regal 12",
@@ -1727,7 +2067,20 @@ const P=[
       "id": "ikA5un1MuMI",
       "author": "Whiskey Vault",
       "title": "Chivas Regal 12 Scotch Whisky Review"
-    }
+    },
+    "pron": "Ши́вас Ри́гал твэлв",
+    "offers": [
+      {
+        "url": "https://www.vinowine.ru/item/chivas-rigal-12-let-v-pu.htm",
+        "price": 3640,
+        "status": "InStoreOnly"
+      },
+      {
+        "url": "https://vinoteki.ru/product/viski-chivas-regal-12-years-old-in-gift-box-07l/",
+        "price": 5590,
+        "status": "OutOfStock"
+      }
+    ]
   },
   {
     "n": "Teeling Whiskey",
@@ -1743,7 +2096,8 @@ const P=[
       "id": "XE6OyERBF5U",
       "author": "Whisky.com",
       "title": "Whiskey Review/Tasting: Teeling - The Spirit of Dublin"
-    }
+    },
+    "pron": "Ти́линг Уи́ски"
   },
   {
     "n": "Jim Beam",
@@ -1759,7 +2113,8 @@ const P=[
       "id": "E8xe35e516A",
       "author": "Whiskey Vault",
       "title": "Jim Beam [White Label] Review"
-    }
+    },
+    "pron": "Джим Бим"
   },
   {
     "n": "Jim Beam Double Oak",
@@ -1773,7 +2128,8 @@ const P=[
       "id": "sXhB-U3Ox5k",
       "author": "Whiskey Vault",
       "title": "Jim Beam Double Oak Review"
-    }
+    },
+    "pron": "Джим Бим Да́бл Оук"
   },
   {
     "n": "Jim Beam Black Triple Aged",
@@ -1783,7 +2139,8 @@ const P=[
     "url": "https://decanter.ru/product/jim-beam-black-triple-aged-6-years-old-id179608",
     "ml": 1000,
     "price": 4260,
-    "status": "BackOrder"
+    "status": "BackOrder",
+    "pron": "Джим Бим Блэк Три́пл Эйджд"
   },
   {
     "n": "The Singleton 12",
@@ -1798,7 +2155,8 @@ const P=[
       "id": "p4OjK0dQn6w",
       "author": "Погребок",
       "title": "Шотландский виски Singleton 12 Dufftown, вы рыбов продаете? Обзор 18+"
-    }
+    },
+    "pron": "Зэ Си́нглтон твэлв"
   },
   {
     "n": "The Singleton of Dufftown 17 Special Release",
@@ -1812,7 +2170,8 @@ const P=[
       "id": "TEFVVr6kVvk",
       "author": "Malt Activist",
       "title": "(WHISKY BLOGGER HAS MELTDOWN) SINGLETON 17 DIAGEO SPECIAL RELEASE 2020 review by Malt Activist"
-    }
+    },
+    "pron": "Зэ Си́нглтон ов Да́фтаун сэвэнти́н Спэ́шэл Рили́с"
   },
   {
     "n": "Glen Moray 12",
@@ -1826,7 +2185,15 @@ const P=[
       "id": "U4oe-DqwYlc",
       "author": "Whisky.com",
       "title": "Glen Moray 12 years | Whisky Review"
-    }
+    },
+    "pron": "Глен Ма́ри твэлв",
+    "offers": [
+      {
+        "url": "https://www.vinowine.ru/item/glen-morey-12-let-1.htm",
+        "price": 6747,
+        "status": "InStoreOnly"
+      }
+    ]
   },
   {
     "n": "Glenfarclas 16",
@@ -1840,7 +2207,8 @@ const P=[
       "id": "fl-3JyCTAao",
       "author": "Whisky.com",
       "title": "Glenfarclas 16 Years | Whisky Review"
-    }
+    },
+    "pron": "Гленфа́рклас сиксти́н"
   },
   {
     "n": "Benriach The Original Ten",
@@ -1850,12 +2218,20 @@ const P=[
     "url": "https://decanter.ru/product/benriach-the-original-ten-id195000",
     "ml": 700,
     "price": 6590,
-    "note": "АлкорИтм находит вкус резким даже после выдержки в трёх типах бочек.",
+    "note": "alcorithm находит вкус резким даже после выдержки в трёх типах бочек.",
     "review": {
       "id": "EQON-33sGnM",
       "author": "Whisky.com",
       "title": "Benriach The Original Ten 10 years old"
-    }
+    },
+    "pron": "Бенри́ах Зи Ори́джинал Тен",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-benriach-the-original-ten-10-years-single-malt-speyside-in-tube-07l/",
+        "price": 7217,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Auchroisk Octave",
@@ -1866,7 +2242,8 @@ const P=[
     "ml": 700,
     "price": 75.18,
     "currency": "GBP",
-    "variant": "The Octave 1988 · 22 года"
+    "variant": "The Octave 1988 · 22 года",
+    "pron": "А́труск О́ктэйв"
   },
   {
     "n": "Balmore Dru 8",
@@ -1875,7 +2252,8 @@ const P=[
     ],
     "url": "https://winecantina.ru/catalog/whisky/viski-balmore-dru-speyside-8-years-old-in-tube-0-7-l/",
     "ml": 700,
-    "price": 5481
+    "price": 5481,
+    "pron": "Балмо́р Дру эйт"
   },
   {
     "n": "Kavalan Solist Fino Sherry Cask",
@@ -1891,7 +2269,8 @@ const P=[
       "id": "qcDSzLRNIro",
       "author": "Whisky In The 6",
       "title": "Kavalan Fino Solist"
-    }
+    },
+    "pron": "Кавала́н Со́лист Фи́но Шэ́ри Каск"
   },
   {
     "n": "Kavalan Solist Port Cask 58,6%",
@@ -1907,7 +2286,8 @@ const P=[
       "author": "Cask and a Glass",
       "title": "Kavalan Whisky Review - Solist Port Cask"
     },
-    "currency": "EUR"
+    "currency": "EUR",
+    "pron": "Кавала́н Со́лист Порт Каск"
   },
   {
     "n": "Ballantine’s",
@@ -1922,7 +2302,8 @@ const P=[
       "id": "Fwcckf7Mx-w",
       "author": "Whiskey Vault",
       "title": "The Whisk(e)y Vault - Episode 57 - Ballantine's Blended Scotch"
-    }
+    },
+    "pron": "Бэ́лэнтайнз"
   },
   {
     "n": "Ballantine’s Shawna X",
@@ -1932,7 +2313,8 @@ const P=[
     "url": "https://decanter.ru/product/ballantines-finest-shawna-x-limited-edition-id194563",
     "ml": 700,
     "price": 2910,
-    "status": "OutOfStock"
+    "status": "OutOfStock",
+    "pron": "Бэ́лэнтайнз Шо́на Экс"
   },
   {
     "n": "Nikka Coffey Grain",
@@ -1947,7 +2329,8 @@ const P=[
       "id": "T3px2AgQB-8",
       "author": "Whiskey is a Journey",
       "title": "Nikka Coffey Grain Whisky Review"
-    }
+    },
+    "pron": "Ни́кка Ко́фи Грэйн"
   },
   {
     "n": "Stairsneach 5",
@@ -1956,7 +2339,8 @@ const P=[
     ],
     "url": "https://kuper.ru/products/22260486-viski-aceo-spirits-stairsneach-islay-odnosolodovyy-700-ml-velikobritaniya-3f44b68",
     "ml": 700,
-    "price": 3999.99
+    "price": 3999.99,
+    "pron": "Ста́ршнях файв"
   },
   {
     "n": "Caol Ila 12",
@@ -1966,13 +2350,21 @@ const P=[
     "url": "https://decanter.ru/product/caol-ila-aged-12-years-old-id244701",
     "ml": 700,
     "price": 7910,
-    "note": "АлкорИтм выделяет дым. В The Whiskey Wash также отмечают солоноватый вкус и свежую зелень.",
+    "note": "alcorithm выделяет дым. В The Whiskey Wash также отмечают солоноватый вкус и свежую зелень.",
     "noteUrl": "https://thewhiskeywash.com/reviews/whisky-review-caol-ila-12-year-old/",
     "review": {
       "id": "GiLmp7PDL6Y",
       "author": "Whisky Shared",
       "title": "Caol Ila 12 Year Old Whisky Review"
-    }
+    },
+    "pron": "Кул И́ла твэлв",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-caol-ila-12-years-old-single-malt-islay-in-gift-box-07l/",
+        "price": 7557,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Jura Winter Edition",
@@ -1986,7 +2378,15 @@ const P=[
       "id": "v-NWMO1ZgME",
       "author": "Moa Nilsson",
       "title": "WINTER WHISKY? Jura Winter Edition Review (Scotch Highland Single Malt)"
-    }
+    },
+    "pron": "Джу́ра Уи́нтэр Эди́шн",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-jura-winter-edition-single-malt-jura-in-tube-07l/",
+        "price": 5517,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Jura Journey",
@@ -2001,14 +2401,23 @@ const P=[
       "id": "dkdEGGkl_Wc",
       "author": "The Crafty Drammers",
       "title": "Jura Journey and Ardmore Legacy are they cheap for a reason?"
-    }
+    },
+    "pron": "Джу́ра Джёрни",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-jura-journey-single-malt-jura-in-tube-07l/",
+        "price": 4752,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Jura Gagarin",
     "videos": [
       "fovRZtRDqoU"
     ],
-    "note": "«Гагарин» — название выпуска на День космонавтики. Независимый розлив Jura по этикетке определить не удалось."
+    "note": "«Гагарин» — название выпуска на День космонавтики. Независимый розлив Jura по этикетке определить не удалось.",
+    "pron": "Джу́ра Гага́рин"
   },
   {
     "n": "Tomintoul 10",
@@ -2019,13 +2428,21 @@ const P=[
     "ml": 700,
     "price": 7820,
     "status": "BackOrder",
-    "note": "АлкорИтм отмечает мягкость и баланс. Malt Mondays ставит 75 из 100, а Whiskyfun выделяет в аромате яблоко и грушу.",
+    "note": "alcorithm отмечает мягкость и баланс. Malt Mondays ставит 75 из 100, а Whiskyfun выделяет в аромате яблоко и грушу.",
     "noteUrl": "https://www.whiskyfun.com/2024/A-Few-Tomintouls.html",
     "review": {
       "id": "NxTlc-1nTI4",
       "author": "Malt Mondays",
       "title": "Tomintoul 10 Review: Whisky Review #6"
-    }
+    },
+    "pron": "Томинта́ул тен",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-tomintoul-10-years-old-single-malt-speyside-07l/",
+        "price": 8943,
+        "status": "OutOfStock"
+      }
+    ]
   },
   {
     "n": "Edradour 10",
@@ -2039,7 +2456,20 @@ const P=[
       "id": "pzSRKJlSMcE",
       "author": "Whisky.com",
       "title": "Whisky Review/Tasting: Edradour 10 years"
-    }
+    },
+    "pron": "Эдрада́ур тен",
+    "offers": [
+      {
+        "url": "https://www.vinowine.ru/item/edradu-10-let-1.htm",
+        "price": 11866,
+        "status": "InStoreOnly"
+      },
+      {
+        "url": "https://vinoteki.ru/product/viski-edradour-10-years-old-single-malt-highland-in-tube-07l/",
+        "price": 8662,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "M&H",
@@ -2054,7 +2484,8 @@ const P=[
       "id": "5sLLvIAg7fo",
       "author": "Whiskey Vault",
       "title": "M&H Whisky Classic Single Malt Review"
-    }
+    },
+    "pron": "Эм энд Эйч"
   },
   {
     "n": "Bell’s",
@@ -2069,7 +2500,8 @@ const P=[
       "id": "nABOebGnSX4",
       "author": "The Single Malt Review",
       "title": "Bell's Blended Scotch Whisky: The Single Malt Review Episode 173"
-    }
+    },
+    "pron": "Бэлз"
   },
   {
     "n": "Hudson Baby Bourbon",
@@ -2084,7 +2516,8 @@ const P=[
       "id": "kjPjqNfeRlM",
       "author": "GreatDrams Whisky Reviews",
       "title": "Whisky Tastings / Review:  Hudson Baby Bourbon Video Review"
-    }
+    },
+    "pron": "Ха́дсон Бэ́йби Бёрбон"
   },
   {
     "n": "Hudson Manhattan Rye",
@@ -2099,7 +2532,8 @@ const P=[
       "id": "es2WU7MxONw",
       "author": "drinkswhisky",
       "title": "NEW YORK WHISKEY??? - HUDSON MANHATTAN RYE REVIEW"
-    }
+    },
+    "pron": "Ха́дсон Манхэ́тэн Рай"
   },
   {
     "n": "Wolfburn Morven",
@@ -2113,7 +2547,8 @@ const P=[
       "id": "Y094ySoqvp0",
       "author": "Whisky.com",
       "title": "Wolfburn Morven | Whisky Review with Mark Westmorland"
-    }
+    },
+    "pron": "Ву́лфбёрн Мо́рвэн"
   },
   {
     "n": "Wolfburn Langskip",
@@ -2128,7 +2563,15 @@ const P=[
       "id": "erlwB7IfgZY",
       "author": "Whisky.com",
       "title": "Wolfburn Langskip | Whisky Review with Mark Westmorland"
-    }
+    },
+    "pron": "Ву́лфбёрн Лэ́нгскип",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-wolfburn-langskip-single-malt-highland-in-gift-box-07l/",
+        "price": 5610,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Tomatin 14 Port Cask",
@@ -2143,7 +2586,8 @@ const P=[
       "id": "79noHXkWJr4",
       "author": "Whisky.com",
       "title": "Whisky Review/Tasting: Tomatin 14 years"
-    }
+    },
+    "pron": "Тома́тин форти́н Порт Каск"
   },
   {
     "n": "Tomatin 12",
@@ -2157,7 +2601,20 @@ const P=[
       "id": "0oVZe3u5sYc",
       "author": "Whisky.com",
       "title": "Tomatin 12 Years | Whisky Review"
-    }
+    },
+    "pron": "Тома́тин твэлв",
+    "offers": [
+      {
+        "url": "https://www.vinowine.ru/item/12-let-tomatin.htm",
+        "price": 7856,
+        "status": "InStoreOnly"
+      },
+      {
+        "url": "https://vinoteki.ru/product/viski-tomatin-12-years-old-single-malt-highland-in-gift-box-07l/",
+        "price": 7642,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Bladnoch Samsara",
@@ -2171,7 +2628,15 @@ const P=[
       "id": "L9EcKVdQbhs",
       "author": "Whisky.com",
       "title": "Whisky Review/Tasting: Bladnoch Samsara"
-    }
+    },
+    "pron": "Блэ́днох Самса́ра",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-bladnoch-samsara-single-malt-lowland-in-gift-box-07l/",
+        "price": 13303,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Craigellachie",
@@ -2186,7 +2651,15 @@ const P=[
       "id": "bbV9gdjzSxY",
       "author": "Whiskey Vault",
       "title": "Whiskey Vault Ep 138: Craigellachie 13 Whisky Review and Tasting with Glenfarclas/Glencadam cameo"
-    }
+    },
+    "pron": "Крэйгэ́лахи",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-craigellachie-13-years-old-single-malt-speyside-in-tube-07l/",
+        "price": 8266,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Benromach 10",
@@ -2201,7 +2674,8 @@ const P=[
       "id": "Gx5D_fDNPgQ",
       "author": "Gwhisky",
       "title": "Benromach 10 REVIEW: Entry-level GOLD?"
-    }
+    },
+    "pron": "Бенро́мах тен"
   },
   {
     "n": "Port Charlotte 10",
@@ -2217,7 +2691,15 @@ const P=[
       "id": "-WcaZt9Y094",
       "author": "Malt Activist",
       "title": "Port Charlotte 10 REVIEW | Is This The BEST HEAVILY PEATED Islay Whisky?"
-    }
+    },
+    "pron": "Порт Ша́рлот тен",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-bruichladdich-port-charlotte-10-years-old-single-malt-islay-07l/",
+        "price": 10532,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Bruichladdich The Classic Laddie Scottish Barley",
@@ -2232,7 +2714,15 @@ const P=[
       "id": "xIr4Mcbm8aI",
       "author": "Whisky Riffs",
       "title": "Bruichladdich, The Classic Laddie - Islay Unpeated?"
-    }
+    },
+    "pron": "Брукла́дди Зэ Кла́сик Лэ́дди Ско́тиш Ба́рли",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-bruichladdich-the-classic-laddie-scottish-barley-single-malt-islay-07l/",
+        "price": 10690,
+        "status": "OutOfStock"
+      }
+    ]
   },
   {
     "n": "Glen Deveron 16",
@@ -2246,7 +2736,8 @@ const P=[
       "id": "vEH-go_Z1qU",
       "author": "Whisky.com",
       "title": "Whisky Review/Tasting: Glen Deveron 16"
-    }
+    },
+    "pron": "Глен Дэ́вэрон сиксти́н"
   },
   {
     "n": "Kemlya",
@@ -2261,7 +2752,15 @@ const P=[
       "id": "l3bx3T9TcF8",
       "author": "Мир Качественного Алкоголя",
       "title": "Вот как делается первый Российский Виски KEMLYA"
-    }
+    },
+    "pron": "Кемля́",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-kemlya-russian-oak-single-malt-single-cask-in-wooden-box-07l/",
+        "price": 16618,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Penderyn Myth",
@@ -2275,7 +2774,8 @@ const P=[
       "id": "RwwVInBTPxo",
       "author": "Whisky.com",
       "title": "Whisky Review/Tasting: Penderyn Myth"
-    }
+    },
+    "pron": "Пенде́рин Миф"
   },
   {
     "n": "Tullibardine 500 Sherry Finish",
@@ -2290,7 +2790,21 @@ const P=[
       "id": "Jfn3N4ziIaU",
       "author": "No Nonsense Whisky",
       "title": "Tullibardine 500 Sherry Cask Finish"
-    }
+    },
+    "pron": "Талиба́рдин файв ха́ндрэд Шэ́ри Фи́ниш",
+    "offers": [
+      {
+        "url": "https://www.vinowine.ru/item/tullibardin-500-sherri-kask-finish-v-podarochnoy-korobke.htm",
+        "price": 5450,
+        "status": "InStoreOnly",
+        "was": 9361
+      },
+      {
+        "url": "https://vinoteki.ru/product/viski-tullibardine-500-sherry-finish-single-malt-highland-in-gift-box-07l/",
+        "price": 6375,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Inchgower 14",
@@ -2304,7 +2818,8 @@ const P=[
       "id": "bTJNftTZsHU",
       "author": "Whisky.com",
       "title": "Flora & Fauna: Inchgower 14 years"
-    }
+    },
+    "pron": "Инчга́уэр форти́н"
   },
   {
     "n": "Hatozaki",
@@ -2318,7 +2833,8 @@ const P=[
       "id": "7LOKFP67L1c",
       "author": "Whiskey Vault",
       "title": "Hatozaki Japanese Whisky Review"
-    }
+    },
+    "pron": "Хатодза́ки"
   },
   {
     "n": "Aerstone Sea Cask 10",
@@ -2333,7 +2849,8 @@ const P=[
       "id": "2DizZxIVTr4",
       "author": "Whiskey Vault",
       "title": "Aerstone 10 Year \"Land Cask\" & \"Sea Cask\" Review"
-    }
+    },
+    "pron": "Э́рстоун Си Каск тен"
   },
   {
     "n": "Grant’s 25",
@@ -2343,7 +2860,8 @@ const P=[
     "url": "https://decanter.ru/product/grants-25-years-old-id4553",
     "ml": 700,
     "price": 30180,
-    "status": "OutOfStock"
+    "status": "OutOfStock",
+    "pron": "Грэнтс твэ́нти файв"
   },
   {
     "n": "Balblair",
@@ -2359,7 +2877,15 @@ const P=[
       "id": "RBZraphNR8w",
       "author": "RB Whisky World",
       "title": "Balblair 12 Years Old - 2 Minute Whisky Review"
-    }
+    },
+    "pron": "Бэлблэ́р",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-balblair-12-years-old-single-malt-highland-in-gift-box-07l/",
+        "price": 7942,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Dalwhinnie 15",
@@ -2373,7 +2899,15 @@ const P=[
       "id": "X7iU86YFEJ4",
       "author": "Gwhisky",
       "title": "Has it improved? | Dalwhinnie 15 re-REVIEW"
-    }
+    },
+    "pron": "Далви́ни фифти́н",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-dalwhinnie-15-years-old-single-malt-highland-in-gift-box-07l/",
+        "price": 6707,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Bunnahabhain Stiùireadair",
@@ -2387,7 +2921,15 @@ const P=[
       "id": "MMcbEl6M5Hw",
       "author": "Whiskey Novice",
       "title": "Bunnahabhain Stiùireadair review #107 with The Whiskey Novice"
-    }
+    },
+    "pron": "Бу́нахэ́вен Стью́радэр",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-bunnahabhain-stiuireadair-single-malt-islay-in-tube-07l/",
+        "price": 5908,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "anCnoc Peatheart",
@@ -2402,7 +2944,8 @@ const P=[
       "id": "L2QHzxO-NCE",
       "author": "Whiskey Vault",
       "title": "Whiskey Review: anCnoc Peatheart"
-    }
+    },
+    "pron": "Ано́к Питха́рт"
   },
   {
     "n": "Nikka From the Barrel",
@@ -2416,7 +2959,8 @@ const P=[
       "id": "XfuruS0WasA",
       "author": "Whiskey is a Journey",
       "title": "Nikka From The Barrel Review"
-    }
+    },
+    "pron": "Ни́кка Фром зэ Бэ́рэл"
   },
   {
     "n": "Super Nikka Rare Old",
@@ -2430,7 +2974,8 @@ const P=[
       "id": "hyfO4lOnd7M",
       "author": "World Whisky Reviews",
       "title": "Whisky Review Super Nikka"
-    }
+    },
+    "pron": "Су́пэр Ни́кка Рэр Оулд"
   },
   {
     "n": "Nikka Taketsuru",
@@ -2446,7 +2991,15 @@ const P=[
       "id": "duQb2ZeIhdU",
       "author": "No Nonsense Whisky",
       "title": "Nikka Taketsuru Pure Malt | No Nonsense Whisky #96"
-    }
+    },
+    "pron": "Ни́кка Такэцу́ру",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-nikka-taketsuru-pure-malt-in-gift-box-07l/",
+        "price": 15207,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Johnnie Walker Red Label",
@@ -2460,7 +3013,20 @@ const P=[
       "id": "wML7zydMz_4",
       "author": "No Nonsense Whisky",
       "title": "Johnnie Walker Red Label (Is it trash?) | No Nonsense Whisky #66"
-    }
+    },
+    "pron": "Джо́ни Уо́кер Рэд Лэ́йбл",
+    "offers": [
+      {
+        "url": "https://www.vinowine.ru/item/dzhonni-uoker-red-leybl.htm",
+        "price": 2690,
+        "status": "InStoreOnly"
+      },
+      {
+        "url": "https://vinoteki.ru/product/viski-johnnie-walker-red-label-07l/",
+        "price": 1913,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Johnnie Walker Black Label",
@@ -2474,7 +3040,15 @@ const P=[
       "id": "NfxcnsL5Pa0",
       "author": "No Nonsense Whisky",
       "title": "Johnnie Walker Black Label (The best JW?) | No Nonsense Whisky #203"
-    }
+    },
+    "pron": "Джо́ни Уо́кер Блэк Лэ́йбл",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-johnnie-walker-black-label-12-year-old-in-gift-box-07l/",
+        "price": 4327,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Johnnie Walker Green Label",
@@ -2489,7 +3063,8 @@ const P=[
       "id": "fMIAbLu_EME",
       "author": "Whisky.com",
       "title": "Johnnie Walker Green Label 15 Years | Whisky Review"
-    }
+    },
+    "pron": "Джо́ни Уо́кер Грин Лэ́йбл"
   },
   {
     "n": "Natterjack Irish Whiskey",
@@ -2504,7 +3079,15 @@ const P=[
       "id": "MYkkz9Q1Uek",
       "author": "WhiskyJason",
       "title": "Natterjack from Gortinore Distillers - Irish Whiskey Review from WhiskyJason"
-    }
+    },
+    "pron": "Нэ́тэрджэк А́йриш Уи́ски",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-gortinore-natterjack-in-tube-07l/",
+        "price": 4890,
+        "status": "OutOfStock"
+      }
+    ]
   },
   {
     "n": "Natterjack The Mistake",
@@ -2519,7 +3102,8 @@ const P=[
       "id": "8JDREb3KFDg",
       "author": "Whiskey Pop",
       "title": "Is this Natterjack Whiskey TRULY a Mistake? Find out Today!"
-    }
+    },
+    "pron": "Нэ́тэрджэк Зэ Мистэ́йк"
   },
   {
     "n": "Cutty Sark 12",
@@ -2533,7 +3117,15 @@ const P=[
       "id": "-blsjcxWffQ",
       "author": "Agrestal Vestige",
       "title": "Cutty Sark 12 - Blended Scotch Whisky Review"
-    }
+    },
+    "pron": "Ка́ти Сарк твэлв",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-cutty-sark-12-years-old-07l/",
+        "price": 4079,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Narach",
@@ -2547,14 +3139,16 @@ const P=[
       "id": "47VUIKb8bGY",
       "author": "Mix Drink / Микс Дринк",
       "title": "Виски Нарочь / Narach Single Malt - Белорусский Сингл Молт в Хересных Бочках"
-    }
+    },
+    "pron": "На́рач"
   },
   {
     "n": "Old Clark",
     "videos": [
       "lF-uyKgnOTQ"
     ],
-    "note": "В обзоре — армянский Old Clark. Одноимённые напитки российского производства в цену не включены."
+    "note": "В обзоре — армянский Old Clark. Одноимённые напитки российского производства в цену не включены.",
+    "pron": "Оулд Кларк"
   },
   {
     "n": "Ardbeg Corryvreckan",
@@ -2569,7 +3163,8 @@ const P=[
       "id": "L_pkSstPspw",
       "author": "No Nonsense Whisky",
       "title": "Ardbeg Corryvreckan | No Nonsense Whisky #261"
-    }
+    },
+    "pron": "Ардбе́г Кори́врэкан"
   },
   {
     "n": "White Horse",
@@ -2583,7 +3178,8 @@ const P=[
       "id": "-RWkM6tdvx4",
       "author": "Moa Nilsson",
       "title": "EDINBURGH WHISKY? White Horse Review (Scotch Blended Whisky)"
-    }
+    },
+    "pron": "Уайт Хорс"
   },
   {
     "n": "Laphroaig Quarter Cask",
@@ -2597,7 +3193,15 @@ const P=[
       "id": "ybosfXm2vEI",
       "author": "Gwhisky",
       "title": "The Legend | Laphroaig Quarter Cask reREVIEW"
-    }
+    },
+    "pron": "Лафро́йг Кво́ртэр Каск",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-laphroaig-quarter-cask-single-malt-islay-in-gift-box-07l/",
+        "price": 8118,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Bowmore 15",
@@ -2611,7 +3215,15 @@ const P=[
       "id": "2HrlAdqW1Jg",
       "author": "WhiskyBrasil.com",
       "title": "Bowmore 15 Review"
-    }
+    },
+    "pron": "Бомо́р фифти́н",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-bowmore-15-years-old-single-malt-islay-in-gift-box-07l/",
+        "price": 11518,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Talisker Dark Storm",
@@ -2626,7 +3238,8 @@ const P=[
       "id": "v5F5-dbGAb4",
       "author": "Gwhisky",
       "title": "Better than the 10? | Talisker Dark Storm REVIEW"
-    }
+    },
+    "pron": "Та́лискер Дарк Сторм"
   },
   {
     "n": "Talisker 57° North",
@@ -2642,7 +3255,8 @@ const P=[
       "id": "6Y0EONzA6mE",
       "author": "Whisky.com",
       "title": "Whisky Review/Tasting: Talisker 57° North"
-    }
+    },
+    "pron": "Та́лискер фи́фти сэ́вэн дигри́з Норт"
   },
   {
     "n": "Glenmorangie Quinta Ruban 14",
@@ -2656,7 +3270,8 @@ const P=[
       "id": "VotmdLsy-Nw",
       "author": "Gwhisky",
       "title": "Is it still a favourite? | Glenmorangie 14 Quinta Ruban REVIEW"
-    }
+    },
+    "pron": "Гленмо́ранджи Ки́нта Ру́бан форти́н"
   },
   {
     "n": "Glenfiddich 21 Reserva Rum Cask Finish",
@@ -2666,12 +3281,13 @@ const P=[
     "url": "https://decanter.ru/product/glenfiddich-21-years-reserva-rum-cask-finish-id269398",
     "ml": 700,
     "price": 35000,
-    "note": "Финиш в бочках из-под рома. АлкорИтм считает, что результат не оправдывает цену даже с учётом возраста.",
+    "note": "Финиш в бочках из-под рома. alcorithm считает, что результат не оправдывает цену даже с учётом возраста.",
     "review": {
       "id": "RMGSi0nwsyw",
       "author": "Kanwar Anand",
       "title": "GLENFIDDICH 21 REVIEW"
-    }
+    },
+    "pron": "Гленфи́дих твэ́нти уан Резе́рва Рам Каск Фи́ниш"
   },
   {
     "n": "Glenfiddich 19",
@@ -2686,7 +3302,8 @@ const P=[
       "id": "tPiCxrgO4mM",
       "author": "Whisky Lovers Society",
       "title": "Glenfiddich Bourbon cask 19 years old | Whisky review"
-    }
+    },
+    "pron": "Гленфи́дих найнти́н"
   },
   {
     "n": "The Glenlivet 18",
@@ -2700,7 +3317,15 @@ const P=[
       "id": "x3hnnYgRSJE",
       "author": "Whisky.com",
       "title": "Whisky Review/Tasting: Glenlivet 18 years"
-    }
+    },
+    "pron": "Зэ Гленли́вет эйти́н",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-the-glenlivet-18-years-old-single-malt-speyside-in-gift-box-07l/",
+        "price": 15258,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "The Glenlivet 15",
@@ -2714,7 +3339,8 @@ const P=[
       "id": "potDBYCXH70",
       "author": "Kanwar Anand",
       "title": "GLENLIVET 15 WHISKEY REVIEW"
-    }
+    },
+    "pron": "Зэ Гленли́вет фифти́н"
   },
   {
     "n": "The Glenlivet Nàdurra",
@@ -2729,7 +3355,8 @@ const P=[
       "id": "E4Ejql_CJ2c",
       "author": "Whisky.com",
       "title": "Whisky Review/Tasting: Glenlivet Nàdurra Peated"
-    }
+    },
+    "pron": "Зэ Гленли́вет Наду́ра"
   },
   {
     "n": "The Glenlivet Master Distiller’s Reserve",
@@ -2744,7 +3371,8 @@ const P=[
       "author": "Whisky.com",
       "title": "Whisky Review/Tasting: The Glenlivet Master Distiller's Reserve"
     },
-    "currency": "GBP"
+    "currency": "GBP",
+    "pron": "Зэ Гленли́вет Ма́стэр Дисти́лерз Ризёрв"
   },
   {
     "n": "The Macallan Sherry Oak 12",
@@ -2758,7 +3386,21 @@ const P=[
       "id": "jFoJx7Wri-Y",
       "author": "Gwhisky",
       "title": "Macallan 12 Sherry Oak | Legendary or Overrated?"
-    }
+    },
+    "pron": "Зэ Мака́ллан Шэ́ри Оук твэлв",
+    "offers": [
+      {
+        "url": "https://www.vinowine.ru/item/Macallan-Sherry-Oak-12-Years-Old-gift-box.htm",
+        "price": 14850,
+        "status": "InStoreOnly",
+        "was": 18187
+      },
+      {
+        "url": "https://vinoteki.ru/product/viski-macallan-sherry-oak-cask12-years-old-single-malt-speyside-in-gift-box-07l_2/",
+        "price": 13762,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Aberlour 14 Double Cask Matured",
@@ -2772,7 +3414,15 @@ const P=[
       "id": "WL4srbJQUdo",
       "author": "Whisky.com",
       "title": "Aberlour 14 Years Double Cask"
-    }
+    },
+    "pron": "Аберла́уэр форти́н Да́бл Каск Мэтю́эрд",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-aberlour-14-years-old-double-cask-matured-single-malt-speyside-07l/",
+        "price": 10790,
+        "status": "OutOfStock"
+      }
+    ]
   },
   {
     "n": "Aberlour 10 Forest Reserve",
@@ -2781,7 +3431,15 @@ const P=[
     ],
     "url": "https://decanter.ru/product/aberlour-forest-reserve-10-years-old-id279300",
     "ml": 700,
-    "price": 5700
+    "price": 5700,
+    "pron": "Аберла́уэр тен Фо́рэст Ризёрв",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-aberlour-10-years-old-forest-reserve-single-malt-speyside-07l/",
+        "price": 5092,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Aberlour A’bunadh",
@@ -2798,7 +3456,8 @@ const P=[
       "id": "Jrs_ofDYp4s",
       "author": "Whisky.com",
       "title": "Whisky Review/Tasting: Aberlour A'bunadh"
-    }
+    },
+    "pron": "Аберла́уэр Абу́на"
   },
   {
     "n": "Auchentoshan 12",
@@ -2812,7 +3471,20 @@ const P=[
       "id": "29ZLF83iR8g",
       "author": "Whiskey Vault",
       "title": "Whiskey Vault Ep 147: Auchentoshan 12 Single Malt Scotch Whisky Review and Tasting"
-    }
+    },
+    "pron": "Охэнто́шэн твэлв",
+    "offers": [
+      {
+        "url": "https://www.vinowine.ru/item/okentoshan-12-let.htm",
+        "price": 6790,
+        "status": "InStoreOnly"
+      },
+      {
+        "url": "https://vinoteki.ru/product/viski-auchentoshan-12-years-old-single-malt-lowland-in-gift-box-07l/",
+        "price": 4752,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Springbank Vintage 1997 Batch 1",
@@ -2824,7 +3496,8 @@ const P=[
     "ml": 700,
     "price": 165,
     "currency": "GBP",
-    "status": "OutOfStock"
+    "status": "OutOfStock",
+    "pron": "Спри́нгбэнк Ви́нтидж найнти́н на́йнти сэ́вэн Бэтч уан"
   },
   {
     "n": "Arran Sauternes Cask",
@@ -2839,7 +3512,8 @@ const P=[
       "id": "2Zg6guWvl_c",
       "author": "Gwhisky",
       "title": "Arran Sauternes Cask Finish REVIEW: Bright, Clean, and BORING?"
-    }
+    },
+    "pron": "Э́рэн Сотэ́рн Каск"
   },
   {
     "n": "Old Pulteney · выдержка не уточнена",
@@ -2849,7 +3523,8 @@ const P=[
     "url": "https://decanter.ru/product/old-pulteney-12-years-old-id105267",
     "ml": 700,
     "price": 5730,
-    "variant": "12 лет"
+    "variant": "12 лет",
+    "pron": "Оулд Па́лтни"
   },
   {
     "n": "Paddy",
@@ -2864,7 +3539,15 @@ const P=[
       "id": "lU1aRpupihY",
       "author": "The Whiskey Dictionary",
       "title": "Paddy's Irish Whiskey | The Whiskey Dictionary"
-    }
+    },
+    "pron": "Пэ́ди",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-paddy-07l/",
+        "price": 3290,
+        "status": "OutOfStock"
+      }
+    ]
   },
   {
     "n": "Jameson",
@@ -2878,7 +3561,15 @@ const P=[
       "id": "0T2QlkVtJG4",
       "author": "Whisky.com",
       "title": "Jameson | Whiskey Review"
-    }
+    },
+    "pron": "Дже́ймэсэн",
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-jameson-07l/",
+        "price": 2423,
+        "status": "InStock"
+      }
+    ]
   },
   {
     "n": "Wild Turkey · версия не уточнена",
@@ -2889,7 +3580,8 @@ const P=[
     "ml": 1000,
     "price": 6810,
     "status": "BackOrder",
-    "variant": "Wild Turkey 81"
+    "variant": "Wild Turkey 81",
+    "pron": "Уайлд Тёрки"
   },
   {
     "n": "Bushmills Black Bush",
@@ -2903,7 +3595,20 @@ const P=[
       "id": "A_wwcQNxOlM",
       "author": "Whisky.com",
       "title": "Bushmills Black Bush | Whiskey Review"
-    }
+    },
+    "pron": "Бу́шмилз Блэк Буш",
+    "offers": [
+      {
+        "url": "https://www.vinowine.ru/item/bushmils-blek-bush-v-pu.htm",
+        "price": 2950,
+        "status": "InStoreOnly"
+      },
+      {
+        "url": "https://vinoteki.ru/product/viski-bushmills-black-bush-07l/",
+        "price": 3069,
+        "status": "InStock"
+      }
+    ]
   }
 ];
 const english=['islay айлей','highland хайленд','speyside спейсайд','lowland лоуленд','campbeltown кэмпбелтаун','antrim','cork','kentucky','osaka','yamanashi','louth','tennessee','offaly','sichuan','uttar-pradesh','dublin','yilan','miyagi','tel-aviv','new-york','mordovia','rhondda','hyogo','hokkaido','waterford','minsk','yerevan'];
