@@ -152,8 +152,9 @@ document.addEventListener('keydown',e=>{
  select(d.i,true);
  // фокус остаётся на том же виде управления: на кнопке списка или на маркере
  if(fromList)[...document.querySelectorAll('#list button')].find(b=>b.getAttribute('aria-current')==='true')?.focus();
- else if(fromMarker)document.querySelector('#markers .point[aria-label="'+CSS.escape(d.n)+'"]')?.focus();
+ else if(fromMarker)focusMarker(d.n);
 });
+document.addEventListener('pointerdown',()=>{pendingFocus=null},true);
 reg.onchange=budget.onchange=filter;
 $('#filterToggle').onclick=()=>{const open=$('#filters').classList.toggle('open');$('#filterToggle').setAttribute('aria-expanded',String(open))};
 // Карточка на телефоне: свёрнутая строка под картой раскрывается и занимает экран, повторное нажатие возвращает к карте
@@ -222,6 +223,8 @@ const zones=[
 // Вне перерисовки холста подписи маркеров обходят города и регионы, которые остались на холсте
 function schedule(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;layout=ui.concat(captions);drawMarkers()})}
 const markers=new Map(); // ключ маркера → {point,label,w,h,side}
+let pendingFocus=null; // маркер, на который вернуть фокус, когда он появится в кадре после перелёта
+function focusMarker(key){const m=markers.get(key);if(m&&m.point.isConnected)m.point.focus();else pendingFocus=key}
 // Единое правило для всех подписей: прямоугольник целиком на карте и не пересекает уже занятые
 // Кроме собственного маркера: его точка уже занята этой же подписью
 const free=(x,y,w,h,own=null)=>x>=2&&y>=2&&x+w<=W-2&&y+h<=H-2&&!layout.some(([l,t,r,b,key])=>key!==own&&x<r+3&&x+w>l-3&&y<b+3&&y+h>t-3);
@@ -275,6 +278,7 @@ function drawMarkers(host=$('#markers'),mapView=map){
  if(spot){label.style.setProperty('--x',spot[0]+'px');label.style.setProperty('--y',spot[1]+'px');label.style.visibility='visible';layout.push([spot[0],spot[1],spot[0]+ww,spot[1]+hh])}
  else label.style.visibility='hidden';
  }
+ if(pendingFocus){const key=pendingFocus;pendingFocus=null;focusMarker(key)}
 }
 
 const canvas=$('#map'),g=canvas.getContext('2d'),pi=Math.PI;
