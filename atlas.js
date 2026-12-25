@@ -260,22 +260,31 @@ function shade(t,k,level,row){
  if(t.shading)return;
  t.shading=true;
  try{
-  const cv=document.createElement('canvas');cv.width=cv.height=256;const ct=cv.getContext('2d',{willReadFrequently:true});
-  ct.drawImage(t.img,0,0);const pixels=ct.getImageData(0,0,256,256),d=pixels.data,h=new Float32Array(65536);
+  // Затенение считается один раз при загрузке тайла: суша и вода в двух холстах, исходный рисунок больше не нужен
+  const cv=document.createElement('canvas'),wv=document.createElement('canvas');cv.width=cv.height=wv.width=wv.height=256;
+  const ct=cv.getContext('2d',{willReadFrequently:true});
+  ct.drawImage(t.img,0,0);const pixels=ct.getImageData(0,0,256,256),d=pixels.data,h=new Float32Array(65536),water=new ImageData(256,256);
   for(let j=0;j<h.length;j++)h[j]=d[j*4]*256+d[j*4+1]+d[j*4+2]/256-32768;
-  shadeTile(d,h,40075017/(256*2**level*Math.cosh(pi*(1-2*(row+.5)/2**level))));
-  ct.putImageData(pixels,0,0);t.shade=cv;repaint()
+  // На мелком масштабе пиксель крупнее и склоны положе: контраст растёт вдвое за уровень, чтобы рельеф читался так же
+  shadeTile(d,water.data,h,40075017/(256*2**level*Math.cosh(pi*(1-2*(row+.5)/2**level))),1.25*2**Math.max(0,9-level));
+  ct.putImageData(pixels,0,0);wv.getContext('2d').putImageData(water,0,0);t.shade=cv;t.water=wv;t.img=null;repaint()
  }catch{}
 }
-// Градиент по высотам: внутри — центральная разность, на краях тайла — односторонняя, края не обнуляются
-function shadeTile(d,h,metres){
+// Тонировка по высоте: жёлто-зелёные долины, зелёные и охристые склоны, светлые вершины; цвет для каждого метра — в таблице
+const tint=(()=>{const stops=[[0,226,226,178],[120,205,209,160],[300,182,198,142],[600,186,199,142],[1000,208,205,168],[1400,234,231,202],[4000,246,244,238]],t=new Uint8Array(4001*3);
+ for(let m=0;m<=4000;m++){let i=1;while(stops[i][0]<m)i++;const [a,...p]=stops[i-1],[b,...q]=stops[i],k=(m-a)/(b-a);for(let c=0;c<3;c++)t[m*3+c]=p[c]+(q[c]-p[c])*k}
+ return t})();
+// Классический hillshade: свет с северо-запада (азимут 315°, высота 45°). Нормали из центральных разностей; на краях тайла — односторонние по трём точкам, они считают наклон в центре пикселя, поэтому соседние тайлы не расходятся
+function shadeTile(d,w,h,metres,contrast){
  for(let j=0;j<h.length;j++){
   const i=4*j,x=j%256,y=j>>8;
-  const l=x?h[j-1]:h[j],r=x<255?h[j+1]:h[j],u=y?h[j-256]:h[j],v=y<255?h[j+256]:h[j];
-  const slope=(r-l)/((x&&x<255?2:1)*metres)+(v-u)/((y&&y<255?2:1)*metres);
-  if(h[j]<=0){d[i+3]=0;continue}
-  const rgb=slope>.12?[255,248,216]:slope<-.08?[46,55,54]:h[j]>620?[173,127,70]:[78,136,85];
-  d[i]=rgb[0];d[i+1]=rgb[1];d[i+2]=rgb[2];d[i+3]=Math.min(128,24+Math.abs(slope)*185)
+  if(h[j]<=0){d[i+3]=0;w[i]=186;w[i+1]=220;w[i+2]=240;w[i+3]=255;continue}
+  // Соседняя вода не превращает берег в обрыв: для производной её высота равна высоте самого пикселя
+  const at=k=>h[k]>0?h[k]:h[j];
+  const gx=(x?x<255?at(j+1)-at(j-1):3*h[j]-4*at(j-1)+at(j-2):-3*h[j]+4*at(j+1)-at(j+2))/(2*metres),gy=(y?y<255?at(j+256)-at(j-256):3*h[j]-4*at(j-256)+at(j-512):-3*h[j]+4*at(j+256)-at(j+512))/(2*metres);
+  // Освещённость склона — скалярное произведение нормали с направлением на свет; ровная поверхность даёт 0.707
+  const light=(.5*(gx+gy)+.7071)/Math.sqrt(1+gx*gx+gy*gy),c=3*Math.min(4000,h[j]|0),b=Math.max(.55,Math.min(1.22,1+contrast*(light-.7071)));
+  d[i]=tint[c]*b;d[i+1]=tint[c+1]*b;d[i+2]=tint[c+2]*b;d[i+3]=255
  }
 }
 function repaint(){
@@ -283,8 +292,8 @@ function repaint(){
 }
 function base(){
  g.fillStyle='#c8e1ea';g.fillRect(0,0,W,H);
- // При сильном приближении берег показывают тайлы высот, и контур суши слабеет
- g.lineWidth=1.05;g.strokeStyle='rgba(130,170,164,'+(1-.7*clamp((z-10)/3,0,1))+')';
+ // Контур суши не дублирует берег, который уже нарисован: растром рельефа на мелком масштабе, тайлами высот — при сильном приближении
+ g.lineWidth=1.05;g.strokeStyle='rgba(130,170,164,'+(feathered&&mode!=='zones'&&z<8?0:1-.7*clamp((z-10)/3,0,1))+')';
  shape(areaIndex<=1?outlines:otherOutlines[areaIndex-1]);g.fillStyle='#f2f1dc';g.fill();g.stroke();
  if(areaIndex===1){shape(otherOutlines[0]);g.fill();g.stroke()}
  if(areaIndex===0&&mode!=='zones'&&feathered&&z<8)reliefLayer()
@@ -314,24 +323,29 @@ function paint(){
   for(let u=u0;u<=u1;u++)for(let v=v0;v<=v1;v++){
    const k=[el,u,v].join('/');pinned.add(k);
    const x=W/2+(u/n-center[0])*scale,y=H/2+(v/n-center[1])*scale,t=moving?tiles.get(k):tile(el,u,v);total++;
-   if(t&&t.shade){drawn++;layers.push([t.shade,0,0,256,x,y]);continue}
+   if(t&&t.shade){drawn++;layers.push([t.shade,t.water,0,0,256,x,y]);continue}
    if(t&&(t.status===-1||t.shading)){
     failed++;
     if(t.failed){const rest=5000-(Date.now()-t.failed);if(rest>0)cooldown=cooldown?Math.min(cooldown,rest):rest}
    }else loading++;
    // На месте неготового тайла — тот же участок из готового тайла более мелкого масштаба
-   const coarse=ancestor(el,u,v);if(coarse)layers.push([coarse.t.shade,coarse.x,coarse.y,coarse.s,x,y])
+   const coarse=ancestor(el,u,v);if(coarse)layers.push([coarse.t.shade,coarse.t.water,coarse.x,coarse.y,coarse.s,x,y])
   }
   if(failed)scheduleRetry(cooldown);
   // Подложка рельефа остаётся, пока не готовы все тайлы вида
   if(drawn<total)reliefLayer();
-  g.globalAlpha=mode==='terrain'?.92:.48;
-  for(const [img,sx,sy,s,x,y] of layers)g.drawImage(img,sx,sy,s,s,x,y,step+.4,step+.4);g.globalAlpha=1
+  // При приближении рельеф становится плотнее; вода из тайлов проявляется позже суши: на мелком масштабе берег рисует контур
+  const alpha=mode==='terrain'?1:.48+.47*clamp((z-8.5)/1.5,0,1);
+  g.globalAlpha=alpha;
+  for(const [img,,sx,sy,s,x,y] of layers)g.drawImage(img,sx,sy,s,s,x,y,step+.4,step+.4);
+  g.globalAlpha=alpha*(.6+.4*clamp((z-8)/3,0,1));
+  for(const [,sea,sx,sy,s,x,y] of layers)g.drawImage(sea,sx,sy,s,s,x,y,step+.4,step+.4);g.globalAlpha=1
  }
  if(areaIndex===0&&mode!=='terrain'&&z<11){
   g.save();shape(country);g.clip();
   for(const i of [1,3,2,4,0]){
-   shape([districts[i]]);g.fillStyle=colors[i];g.globalAlpha=(mode==='zones'?.48:.2)*clamp(11-z,0,1);g.fill();
+   // Заливка региона — для обзора: при приближении берег рисует рельеф, и остаётся только контур
+   shape([districts[i]]);g.fillStyle=colors[i];g.globalAlpha=(mode==='zones'?.48:.2*clamp(10-z,0,1))*clamp(11-z,0,1);g.fill();
    g.globalAlpha=.88;g.lineWidth=1.6;g.strokeStyle=colors[i];g.stroke()
   }g.restore()
  }
@@ -459,8 +473,9 @@ size();ready=true;changeArea(0);filter();clearTimeout(fitTimer);homeMap(0);
 relief.onload=()=>{
  const c=document.createElement('canvas'),soft=56,bottom=24;c.width=relief.naturalWidth;c.height=relief.naturalHeight;
  const x=c.getContext('2d');x.drawImage(relief,0,0);x.globalCompositeOperation='destination-in';
- for(const [x0,y0,x1,y1,w,h] of [[0,0,soft,0,soft,c.height],[c.width,0,c.width-soft,0,soft,c.height],[0,0,0,soft,c.width,soft],[0,c.height,0,c.height-bottom,c.width,bottom]]){
-  const t=x.createLinearGradient(x0,y0,x1,y1);t.addColorStop(0,'rgba(0,0,0,0)');t.addColorStop(1,'#000');x.fillStyle=t;x.fillRect(Math.min(x0,x1),Math.min(y0,y1),w,h)
+ // Градиент накрывает весь холст: за пределами градиента продолжается непрозрачный край, а destination-in вне заливки всё стирает
+ for(const [x0,y0,x1,y1] of [[0,0,soft,0],[c.width,0,c.width-soft,0],[0,0,0,soft],[0,c.height,0,c.height-bottom]]){
+  const t=x.createLinearGradient(x0,y0,x1,y1);t.addColorStop(0,'rgba(0,0,0,0)');t.addColorStop(1,'#000');x.fillStyle=t;x.fillRect(0,0,c.width,c.height)
  }
  feathered=c;repaint()
 };
