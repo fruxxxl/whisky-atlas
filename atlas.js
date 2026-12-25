@@ -3,18 +3,18 @@ const peaks=[["Бен-Невис",56.79685,-5.003508,1345],["Бен-Макдуи
 // Индекс вискикурни — позиция в каталоге, в данных его нет
 D.forEach((d,i)=>d.i=i);
 const $=s=>document.querySelector(s), reg=$('#region'), budget=$('#budget'), query=$('#q');
-const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]/g,'');
+const norm=s=>s.toLowerCase().replace(/ё/g,'е').normalize('NFD').replace(/и\u0306/g,'й').replace(/[^a-zа-я0-9]/g,'');
 const rub=n=>n.toLocaleString('ru-RU')+' ₽';
 const plural=(n,one,few,many)=>n%10===1&&n%100!==11?one:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?few:many;
-const english=['islay айлей','highland хайленд','speyside спейсайд','lowland лоуленд','campbeltown кэмпбелтаун','antrim','cork','kentucky','osaka','yamanashi','louth'];
+const english=['islay айлей','highland хайленд','speyside спейсайд','lowland лоуленд','campbeltown кэмпбелтаун','antrim','cork','kentucky','osaka','yamanashi','louth','tennessee','offaly','sichuan','uttar-pradesh','dublin','yilan','miyagi','tel-aviv','new-york','mordovia','rhondda','hyogo','hokkaido','waterford','minsk','yerevan'];
 const itemMatch=(d,i)=>[d.n,aliases[d.i],P[i].n].some(t=>norm(t).includes(norm(query.value)));
 let byName=false;
-const items=d=>d.items.filter(i=>P[i].price<=+budget.value && (itemMatch(d,i)||(!byName&&[R[d.r],english[d.r],d.loc].some(t=>norm(t).includes(norm(query.value))))));
+const items=d=>d.items.filter(i=>(budget.value==='99999'||P[i].price<=+budget.value) && (itemMatch(d,i)||(!byName&&[R[d.r],english[d.r],d.loc].some(t=>norm(t).includes(norm(query.value))))));
 let fitTimer,active=3, view=[], mode='both', map=null, ready=false, frame=0, heightRequest=0, link=null, restoring=false, still=false;
 const terrainUrl='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
-const places=['Шотландия','Остров Ирландия','США','Япония'];
-const areaOf=[0,0,0,0,0,1,1,2,3,3,1];
-const extents=[[[-7.75,54.92],[-1.65,59.54]],[[-10.6,51.3],[-5.3,55.55]],[[-86.15,37.26],[-84.15,38.42]],[[134.7,34.25],[139.7,36.45]]];
+const places=['Шотландия','Остров Ирландия','США','Япония','Уэльс','Тайвань','Китай','Израиль','Россия','Индия','Беларусь','Армения'];
+const areaOf=[0,0,0,0,0,1,1,2,3,3,1,2,1,6,9,1,5,3,7,2,8,4,3,3,1,10,11];
+const extents=[[[-7.75,54.7],[-1.65,59.54]],[[-10.6,51.3],[-5.3,55.55]],[[-87,34.9],[-73.6,42.1]],[[134.4,34.2],[141.5,43.7]],[[-4.52,51.11],[-2.52,52.41]],[[120.69,24.06],[122.69,25.36]],[[102.51,29.74],[104.51,31.04]],[[33.76,31.4],[35.76,32.7]],[[44.24,54.05],[46.24,55.35]],[[78.04,28.12],[80.04,29.42]],[[25.69,54.28],[27.69,55.58]],[[43.5,39.52],[45.5,40.82]]];
 let areaIndex=0;
 const area=$('#area');
 function changeArea(k,reset=true,then){
@@ -45,23 +45,31 @@ function closestPeak(d){
 }
 function distance(p,d){return Math.hypot((p[1]-d.a)*111.2,(p[2]-d.b)*111.2*Math.cos(d.a*Math.PI/180))}
 // Положение цены среди всех релизов атласа: доля более дорогих или более дешёвых и точка на шкале
+const priced=P.filter(p=>p.price!=null);
+function priceLabel(list){
+ const prices=list.map(i=>P[i].price).filter(n=>n!=null);
+ return prices.length?'от '+rub(Math.min(...prices)):'';
+}
 function priceRank(price){
- const below=P.filter(p=>p.price<price).length,above=P.filter(p=>p.price>price).length,share=Math.round(Math.max(below,above)/P.length*100);
- return {at:Math.round(100*below/(P.length-1)),text:!below?'самая низкая цена в атласе':!above?'самая высокая цена в атласе':(below>above?'дороже ':'дешевле ')+share+'% релизов атласа'}
+ const below=priced.filter(p=>p.price<price).length,above=priced.filter(p=>p.price>price).length,share=Math.round(Math.max(below,above)/priced.length*100);
+ return {at:Math.round(100*below/(priced.length-1)),text:!below?'самая низкая цена в атласе':!above?'самая высокая цена в атласе':(below>above?'дороже ':'дешевле ')+share+'% релизов атласа'}
 }
 function detail(){
  const d=D[active], out=$('#detail');
  if(!d){out.innerHTML='<p>Ничего не найдено. Измените фильтры или нажмите «Сбросить фильтры».</p>';$('#cardSummary').textContent='Ничего не найдено';return}
- const p=areaIndex===0?closestPeak(d):null,list=items(d);
- $('#cardSummary').innerHTML='<b>'+d.n+'</b> · '+R[d.r]+(list.length?' · от '+rub(Math.min(...list.map(j=>P[j].price))):'');
+ const p=areaIndex===0?closestPeak(d):null,list=items(d),label=priceLabel(list);
+ $('#cardSummary').innerHTML='<b>'+d.n+'</b> · '+R[d.r]+(label?' · '+label:'');
  out.innerHTML='<small>'+R[d.r]+' · '+places[areaIndex]+'</small><h2>'+d.n+'</h2><p class="place">'+d.loc+'</p>'+
  '<p class="facts">'+types[d.i]+' · <span id="height">Определяю высоту…</span>'+(p?'<br><button class="peakLink" aria-pressed="'+!!link+'">Ближайшая из отмеченных вершин: <span>▲ '+p[0]+' · '+p[3]+' м · около '+Math.round(distance(p,d))+' км</span></button>':'')+'</p>'+
  googleLinks(d)+'<div class="actions"><button id="building">Приблизить на карте</button><button id="share">Поделиться</button></div>'+
- (list.length?'<h3 class="releases">Релизы<span> · цены в Москве на 25.12.2026</span></h3>':'')+
+ (list.length?'<h3 class="releases">Релизы'+(label?'<span> · цены в Москве на 25.12.2026</span>':'')+'</h3>':'')+
  list.map(j=>{
- const p=P[j],rank=priceRank(p.price);
+ const p=P[j];
+ const videos=(p.videos||[]).map((id,i)=>'<a class="review" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+id+'">▶ Обзор на YouTube'+(p.videos.length>1?' '+(i+1):'')+'</a>').join('');
+ if(p.price==null)return '<article><div><b>'+p.n+'</b>'+videos+'</div></article>';
+ const rank=priceRank(p.price);
  return '<article><a target="_blank" rel="noopener" href="'+p.src+'"><img alt="'+p.n+'" src="' +photos[j]+'"></a><div><b>'+p.n+'</b><span class="muted">'+(p.ml/1000).toLocaleString('ru-RU')+' л</span><div class="price"><strong>'+rub(p.price)+'</strong><span class="rank">'+rank.text+'</span></div><i class="scale" style="--at:'+rank.at+'%"></i><a target="_blank" rel="noopener" class="shop" href="'+p.url+'">'+(j===16?'Vinotheque':'Декантер')+'</a>'+
- '</div></article>';
+ videos+'</div></article>';
  }).join('');
  $('#building').onclick=()=>{if(ready){clearTimeout(fitTimer);map.flyTo({center:[d.b,d.a],zoom:12,duration:600});if(innerWidth<=850)$('#mapPane').scrollIntoView({block:'center'})}};
  const peakButton=$('.peakLink');if(peakButton)peakButton.onclick=showPeak;
@@ -102,7 +110,7 @@ function renderList(){
  $('#list').replaceChildren();
  for(const d of view){
  const b=document.createElement('button');b.setAttribute('aria-current',String(d.i===active));
- b.innerHTML='<span>'+d.n+'</span><span>'+rub(Math.min(...items(d).map(j=>P[j].price)))+'</span>';
+ b.innerHTML='<span>'+d.n+'</span><span>'+(priceLabel(items(d))||'Обзоры')+'</span>';
  b.onclick=()=>{select(d.i,true);if(narrow.matches)setCard(true)};$('#list').append(b);
  }
  // Счётчик вверху и заголовок списка показывают текущий отбор
@@ -177,7 +185,7 @@ function setMode(m){
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{setMode(b.dataset.mode);layers();schedule();writeHash(true)});
 
 // Ссылки вида #talisker, #talisker/terrain/11 или #scotland/6.2: вискикурня или страна, затем слой и масштаб
-const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),areaSlug=['scotland','ireland','usa','japan'];
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),areaSlug=['scotland','ireland','usa','japan','wales','taiwan','china','israel','russia','india','belarus','armenia'];
 // Выбор и смена слоя добавляют запись в историю, зум и фильтры обновляют текущую
 function writeHash(push){
  if(restoring)return;
@@ -288,7 +296,13 @@ const geo=([x,y])=>[x*360-180,Math.atan(Math.sinh(pi*(1-2*y)))*180/pi];
 const otherOutlines=extraLand.map(ps=>ps.map(p=>p.map(world)));
 const outlines=land.map(p=>p.map(world)),country=scotland.map(p=>p.map(world)),districts=zones.map(p=>p.map(world));
 const names=[[-6.42,55.92],[-4.67,57.99],[-3.35,57.6],[-3.58,55.4],[-5.5,55.27]];
-const towns=[['Дублин',-6.26,53.35],['Белфаст',-5.93,54.6],['Корк',-8.47,51.9],['Голуэй',-9.05,53.27],['Луисвилл',-85.76,38.25],['Лексингтон',-84.5,38.04],['Франкфорт',-84.87,38.2],['Осака',135.5,34.69],['Нагоя',136.91,35.18],['Киото',135.77,35.01],['Токио',139.69,35.68],['Эдинбург',-3.19,55.953],['Глазго',-4.25,55.864],['Инвернесс',-4.224,57.478],['Абердин',-2.1,57.15],['Данди',-2.97,56.46],['Перт',-3.43,56.4],['Стерлинг',-3.94,56.116],['Форт-Уильям',-5.11,56.82],['Портри',-6.195,57.414],['Сторновей',-6.39,58.21],['Керкуолл',-2.96,58.98],['Даффтаун',-3.127,57.445],['Порт-Эллен',-6.19,55.63],['Кэмпбелтаун',-5.605,55.425],['Алнесс',-4.258,57.696],['Тейн',-4.05,57.812],['Уик',-3.093,58.44],['Обан',-5.47,56.415],['Ротс',-3.206,57.527],['Элгин',-3.316,57.65],['Боумор',-6.285,55.757],['Данун',-4.928,55.95]];
+const towns=[
+ ['Кардифф',-3.18,51.48],['Суонси',-3.94,51.62],['Тайбэй',121.56,25.04],['Илань',121.75,24.76],
+ ['Чэнду',104.07,30.57],['Яань',103,29.98],['Иерусалим',35.22,31.77],['Хайфа',34.99,32.79],
+ ['Саранск',45.18,54.18],['Лукоянов',44.49,55.03],['Морадабад',78.77,28.84],['Барели',79.43,28.37],
+ ['Поставы',26.84,55.12],['Молодечно',26.86,54.31],['Гюмри',43.85,40.79],['Севан',44.95,40.55],
+ ['Нашвилл',-86.78,36.16],['Нью-Йорк',-74,40.71],['Саппоро',141.35,43.06],['Сендай',140.87,38.27],
+ ['Дублин',-6.26,53.35],['Белфаст',-5.93,54.6],['Корк',-8.47,51.9],['Голуэй',-9.05,53.27],['Луисвилл',-85.76,38.25],['Лексингтон',-84.5,38.04],['Франкфорт',-84.87,38.2],['Осака',135.5,34.69],['Нагоя',136.91,35.18],['Киото',135.77,35.01],['Токио',139.69,35.68],['Эдинбург',-3.19,55.953],['Глазго',-4.25,55.864],['Инвернесс',-4.224,57.478],['Абердин',-2.1,57.15],['Данди',-2.97,56.46],['Перт',-3.43,56.4],['Стерлинг',-3.94,56.116],['Форт-Уильям',-5.11,56.82],['Портри',-6.195,57.414],['Сторновей',-6.39,58.21],['Керкуолл',-2.96,58.98],['Даффтаун',-3.127,57.445],['Порт-Эллен',-6.19,55.63],['Кэмпбелтаун',-5.605,55.425],['Алнесс',-4.258,57.696],['Тейн',-4.05,57.812],['Уик',-3.093,58.44],['Обан',-5.47,56.415],['Ротс',-3.206,57.527],['Элгин',-3.316,57.65],['Боумор',-6.285,55.757],['Данун',-4.928,55.95]];
 let W,H,z=6,center=world([-4.7,57.18]),scale=256*2**z,animation=0,selectedSpot=null,layout=[],captions=[],ui=[];
 const tiles=new Map(),relief=new Image();let pinned=new Set(),feathered=null;
 let retryTimer=0;

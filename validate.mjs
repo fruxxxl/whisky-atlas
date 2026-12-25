@@ -7,6 +7,7 @@ import { buildKml } from './build-kml.mjs';
 const read = file => readFile(new URL(file, import.meta.url), 'utf8');
 const { R, colors, D, aliases, types, P } = new Function(await read('catalog.js') + ';return{R,colors,D,aliases,types,P}')();
 const { photos } = new Function(await read('assets.js') + ';return{photos}')();
+const html = await read('index.html');
 const kml = await read('whisky-atlas.kml');
 
 const checks = [
@@ -20,7 +21,17 @@ const checks = [
   }],
   ['длина colors совпадает с R', () => assert.equal(colors.length, R.length)],
   ['KML синхронен с каталогом', () => assert.equal(buildKml(), kml)],
-  ['у photos столько же элементов, сколько у P', () => assert.equal(photos.length, P.length)],
+  ['у каждой позиции есть карточка с ценой или обзор', () => P.forEach((p, i) => {
+    if (p.price != null) assert.ok(photos[i] && p.src && p.url && p.ml, p.n);
+    else assert.ok(p.videos?.length, p.n);
+  })],
+  ['ссылки на выпуски плейлиста', () => {
+    const mapped = new Set(P.flatMap(p => p.videos || []));
+    const other = [...html.matchAll(/youtube\.com\/watch\?v=([^"]+)/g)].map(m => m[1]);
+    for (const id of mapped) assert.match(id, /^[\w-]{11}$/);
+    assert.equal(new Set([...mapped, ...other]).size, 119);
+    assert.equal(mapped.size + other.length, 119);
+  }],
 ];
 
 let failed = 0;

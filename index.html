@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Карта вискикурен Шотландии, Ирландии, США и Японии. Исследуйте регионы, сравнивайте виски и цены в Москве.">
+<meta name="description" content="Карта вискикурен мира. Исследуйте регионы, сравнивайте виски и цены в Москве.">
 <meta property="og:title" content="Атлас виски · Вискикурни мира">
-<meta property="og:description" content="Карта вискикурен Шотландии, Ирландии, США и Японии. Исследуйте регионы, сравнивайте виски и цены в Москве.">
+<meta property="og:description" content="Карта вискикурен мира. Исследуйте регионы, сравнивайте виски и цены в Москве.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23103c37'/><path d='M4 4h8l-.6 6.5a2 2 0 0 1-2 1.5H6.6a2 2 0 0 1-2-1.5L4 4z' fill='%23e2a33d'/></svg>">
 <title>Атлас виски · Вискикурни мира</title>
 <style>
@@ -43,11 +43,12 @@ aside{padding:0 15px 40px;border:0}
 body:not(.cardOpen) #detail{display:none}
 .actions button{flex:1;width:auto}#credit{font-size:10px}#meta{bottom:31px}
 }
+.review{display:block;margin-top:7px;color:#126753;font-size:14px}
 </style>
 </head>
 <body>
 <header><div id="brand"><span class="age">18+</span><div><div class="eyebrow">Whisky Atlas · 18+</div><h1>Атлас виски</h1></div></div>
-<div id="filters"><select id="area" aria-label="География"><option value="0">Шотландия</option><option value="1">Остров Ирландия</option><option value="2">США</option><option value="3">Япония</option></select><input id="q" type="search" aria-label="Поиск" placeholder="Виски или вискикурня">
+<div id="filters"><select id="area" aria-label="География"><option value="0">Шотландия</option><option value="1">Остров Ирландия</option><option value="2">США</option><option value="3">Япония</option><option value="4">Уэльс</option><option value="5">Тайвань</option><option value="6">Китай</option><option value="7">Израиль</option><option value="8">Россия</option><option value="9">Индия</option><option value="10">Беларусь</option><option value="11">Армения</option></select><input id="q" type="search" aria-label="Поиск" placeholder="Виски или вискикурня">
 <div id="panel"><select id="region" aria-label="Регион"><option value="-1">Все регионы</option></select>
 <select id="budget" aria-label="Цена в Москве"><option value="99999">Любая цена</option><option value="6000">До 6 000 ₽</option><option value="8000">До 8 000 ₽</option><option value="10000">До 10 000 ₽</option></select></div><button id="filterToggle" aria-expanded="false" aria-controls="panel">Фильтры<span id="filterCount"></span></button></div></header>
 <div id="bar"><div id="layers" role="group" aria-label="Слои карты"><button data-mode="both" aria-pressed="true">Вместе</button><button data-mode="zones" aria-pressed="false">Регионы</button><button data-mode="terrain" aria-pressed="false">Рельеф</button></div><div id="chips"></div><span class="scope"></span></div>
@@ -59,7 +60,24 @@ body:not(.cardOpen) #detail{display:none}
 <div class="tools"><button id="plus" aria-label="Приблизить">＋</button><button id="minus" aria-label="Отдалить">−</button><button id="home">Сбросить фильтры</button></div><div class="mapnote" id="note" aria-live="polite"></div></section>
 <aside><button id="cardBar" aria-expanded="false" aria-controls="detail"><span id="cardSummary"></span></button><div id="detail"></div>
 <h3 id="count"></h3><div id="list"></div>
-<details class="about"><summary>О карте и данных</summary><p>Цены в Москве проверены 25.12.2026. Наличие и стоимость уточняйте у продавца. Упаковка может отличаться. Карта работает без сети, затенение рельефа при приближении и высота точки загружаются по интернету.</p><p id="scotlandNote">Границы шотландских регионов приблизительны. Спейсайд показан отдельно внутри Хайленда, Скай, Арран и Оркни относятся к Хайленду. <a href="https://www.legislation.gov.uk/uksi/2009/2890/pdfs/uksi_20092890_en.pdf#page=8" target="_blank" rel="noopener">Правила Scotch Whisky Regulations</a>.</p><p>Высоты по <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a> приблизительны. Фотографии и товарные знаки принадлежат их правообладателям.</p></details>
+<details class="about"><summary>Выпуски без метки (15)</summary>
+<p>Для этих выпусков из плейлиста <a href="https://www.youtube.com/playlist?list=PLJSTHwgS_hwrvz5O4sKSJrYXuRVLah3Ai" target="_blank" rel="noopener">«Вискарик»</a> не удалось подтвердить вискикурню.</p>
+<ul><li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=M9pqWWQ7T5s">30 июля 2023 г.</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=pFsYLxLViZ4">Зима в Москве</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=c0PNwJPAuF4">Kerrighan’s</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=683le6mMb70">Nucky Thompson</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=jH3LWlQBbU4">The Sleeping Cask · Orkney</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=pvgwa0zOyoI">Scotch Terrier</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=rUbRbf7_S6Q">Two Stacks</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=QThAmNx4GnI">Pennypacker</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=zEbryvq1Qgg">Onikishi Sakura</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=1qKXbVIDt1A">Hyde № 9</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=YjbbzowaGN4">Lambay</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=KYF_T9CtNvw">The Irishman</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=tNIwONPSVgg">Old Crofter</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=lUzcySudwK0">Queen Anne</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=0ZzVrRMf6mQ">Shieldaig</a></li></ul></details>
+<details class="about"><summary>О карте и данных</summary><p>Для купажей метка может обозначать площадку марки или источник одного из компонентов. Фильтр по бюджету учитывает только релизы с ценой. Цены в Москве проверены 25.12.2026. Наличие и стоимость уточняйте у продавца. Упаковка может отличаться. Карта работает без сети, затенение рельефа при приближении и высота точки загружаются по интернету.</p><p id="scotlandNote">Границы шотландских регионов приблизительны. Спейсайд показан отдельно внутри Хайленда, Скай, Арран и Оркни относятся к Хайленду. <a href="https://www.legislation.gov.uk/uksi/2009/2890/pdfs/uksi_20092890_en.pdf#page=8" target="_blank" rel="noopener">Правила Scotch Whisky Regulations</a>.</p><p>Высоты по <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a> приблизительны. Фотографии и товарные знаки принадлежат их правообладателям.</p></details>
 <footer>18+ · Карта рельефа · Uwe Dedering, Eric Gaba, NordNordWest, с наложением районов · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank">CC BY-SA 3.0</a> · Геоданные © Highsoft AS 2026 по материалам Natural Earth · <a href="whisky-atlas.kml" download>Скачать метки для Google My Maps</a></footer></aside></main>
 <script src="catalog.js"></script>
 <script src="assets.js"></script>

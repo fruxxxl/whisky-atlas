@@ -16,10 +16,11 @@ export function buildKml() {
   const marks = D.map(d => {
     const items = d.items.map(i => {
       const p = P[i];
-      return p.n + ' · ' + String(p.ml / 1000).replace('.', ',') + ' л · Москва · ' + p.price + ' ₽\n' + p.url;
+      const offer = p.price == null ? '' : ' · ' + String(p.ml / 1000).replace('.', ',') + ' л · Москва · ' + p.price + ' ₽\n' + p.url;
+      return [p.n + offer, ...(p.videos || []).map(id => 'https://www.youtube.com/watch?v=' + id)].join('\n');
     }).join('\n');
     const pano = 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' + encodeURIComponent(d.a + ',' + d.b);
-    const description = esc([R[d.r], d.loc, '', 'Цены на 25.12.2026', items, '', 'Ближайшая панорама Street View', pano].join('\n'));
+    const description = esc([R[d.r], d.loc, '', items, '', 'Ближайшая панорама Street View', pano].join('\n'));
     return '    <Placemark>\n      <name>' + esc(d.n) + '</name>\n      <description>' + description + '</description>\n      <styleUrl>#r' + d.r + '</styleUrl>\n      <ExtendedData>\n        <Data name="Регион">\n          <value>' + esc(R[d.r]) + '</value>\n        </Data>\n      </ExtendedData>\n      <Point>\n        <coordinates>' + d.b + ',' + d.a + ',0</coordinates>\n      </Point>\n    </Placemark>';
   }).join('\n');
   return '<?xml version=\'1.0\' encoding=\'utf-8\'?>\n<kml xmlns="http://www.opengis.net/kml/2.2">\n  <Document>\n    <name>Атлас виски</name>\n    <description>' + scope + '. Цены из подборки 25.12.2026. Наличие уточняйте у продавца.</description>\n' + styles + '\n' + marks + '\n  </Document>\n</kml>';

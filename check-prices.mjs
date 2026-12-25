@@ -24,6 +24,7 @@ if (process.argv.includes('--test')) {
   const source = await readFile(new URL('catalog.js', import.meta.url), 'utf8');
   const rows = JSON.parse(source.match(/const P=(\[[\s\S]+?\]);/)[1]);
   for (const row of rows) {
+    if (!row.url) continue;
     if (new URL(row.url).hostname !== 'decanter.ru') {
       console.log(row.n, 'проверить вручную', row.url);
       continue;

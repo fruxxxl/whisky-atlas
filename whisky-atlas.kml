@@ -2,7 +2,7 @@
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Document>
     <name>Атлас виски</name>
-    <description>27 вискикурен · 31 релиз. Цены из подборки 25.12.2026. Наличие уточняйте у продавца.</description>
+    <description>74 вискикурни · 124 релиза. Цены из подборки 25.12.2026. Наличие уточняйте у продавца.</description>
     <Style id="r0">
       <IconStyle>
         <color>ff2043c4</color>
@@ -102,16 +102,164 @@
         </Icon>
       </IconStyle>
     </Style>
+    <Style id="r11">
+      <IconStyle>
+        <color>ff2043c4</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="r12">
+      <IconStyle>
+        <color>ff536712</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="r13">
+      <IconStyle>
+        <color>ff0062ad</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="r14">
+      <IconStyle>
+        <color>ffa74b37</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="r15">
+      <IconStyle>
+        <color>ff6a2292</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="r16">
+      <IconStyle>
+        <color>ff215398</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="r17">
+      <IconStyle>
+        <color>ff536712</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="r18">
+      <IconStyle>
+        <color>ff1d5190</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="r19">
+      <IconStyle>
+        <color>ff3941b8</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="r20">
+      <IconStyle>
+        <color>ff976045</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="r21">
+      <IconStyle>
+        <color>ff916332</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="r22">
+      <IconStyle>
+        <color>ff2043c4</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="r23">
+      <IconStyle>
+        <color>ff536712</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="r24">
+      <IconStyle>
+        <color>ff0062ad</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="r25">
+      <IconStyle>
+        <color>ffa74b37</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="r26">
+      <IconStyle>
+        <color>ff6a2292</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
     <Placemark>
       <name>Ardbeg</name>
       <description>Айла
 Южный берег Айлы, к востоку от Порт-Эллена
 
-Цены на 25.12.2026
 Ardbeg 10 · 0,7 л · Москва · 7500 ₽
 https://decanter.ru/product/ardbeg-10-yo-id5287
+https://www.youtube.com/watch?v=z0wrujQgReY
 Ardbeg Uigeadail · 0,7 л · Москва · 11240 ₽
 https://decanter.ru/product/ardbeg-uigeadail-id5286
+https://www.youtube.com/watch?v=U9R3r9xRh6I
+Ardbeg Corryvreckan
+https://www.youtube.com/watch?v=9mueljcb1pY
+https://www.youtube.com/watch?v=r_r_5vFwL2U
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.64085%2C-6.10811</description>
@@ -128,11 +276,13 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.64085%2
     <Placemark>
       <name>Lagavulin</name>
       <description>Айла
-Бухта Лагавулин, между Ardbeg и Laphroaig
+Бухта Лагавулин, между Ardbeg и Laphroaig. Lagavulin — один из компонентов купажа White Horse.
 
-Цены на 25.12.2026
 Lagavulin 16 · 0,7 л · Москва · 12680 ₽
 https://decanter.ru/product/lagavulin-16-years-old-id245221
+https://www.youtube.com/watch?v=hQ9NiVcsHDk
+White Horse
+https://www.youtube.com/watch?v=R2nFEOjFzVM
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.63565%2C-6.12614</description>
@@ -151,9 +301,11 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.63565%2
       <description>Айла
 Юг Айлы, у Порт-Эллена
 
-Цены на 25.12.2026
 Laphroaig 10 · 0,7 л · Москва · 6660 ₽
 https://decanter.ru/product/laphroaig-10-years-old-id266553
+https://www.youtube.com/watch?v=Py6VocrXzCY
+Laphroaig Quarter Cask
+https://www.youtube.com/watch?v=vbiYLhGNM3U
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.62974%2C-6.15129</description>
@@ -172,9 +324,10 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.62974%2
       <description>Айла
 Боумор, берег залива Лох-Индаал
 
-Цены на 25.12.2026
 Bowmore 12 · 0,7 л · Москва · 6360 ₽
 https://decanter.ru/product/bowmore-12-years-id3350
+Bowmore 15
+https://www.youtube.com/watch?v=zkI4_ks3810
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.75681%2C-6.29021</description>
@@ -193,11 +346,15 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.75681%2
       <description>Хайленд
 Остров Скай, деревня Карбост на берегу Лох-Харпорт
 
-Цены на 25.12.2026
 Talisker 10 · 0,7 л · Москва · 6600 ₽
 https://decanter.ru/product/talisker-10-years-old-id244854
+https://www.youtube.com/watch?v=6Yl5xlehTzM
 Talisker Skye · 0,7 л · Москва · 5300 ₽
 https://decanter.ru/product/talisker-skye-id106275
+Talisker Dark Storm
+https://www.youtube.com/watch?v=6Yl5xlehTzM
+Talisker 57° North
+https://www.youtube.com/watch?v=6Yl5xlehTzM
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.301%2C-6.3525</description>
@@ -216,7 +373,6 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.301%2C-
       <description>Хайленд
 Оркнейские острова, южная окраина Керкуолла
 
-Цены на 25.12.2026
 Highland Park 12 · 0,7 л · Москва · 10430 ₽
 https://decanter.ru/product/highland-park-aged-12-years-id2229
 
@@ -237,11 +393,12 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=58.96901%2
       <description>Хайленд
 Тейн, берег залива Дорнох-Ферт
 
-Цены на 25.12.2026
 Glenmorangie Original 12 · 0,7 л · Москва · 5140 ₽
 https://decanter.ru/product/glenmorangie-the-original-12-years-old-id261148
 Glenmorangie Lasanta 12 · 0,7 л · Москва · 6850 ₽
 https://decanter.ru/product/glenmorangie-the-lasanta-12-years-id125471
+Glenmorangie Quinta Ruban 14
+https://www.youtube.com/watch?v=6echuMRJxKY
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.82589%2C-4.078</description>
@@ -260,9 +417,9 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.82589%2
       <description>Хайленд
 Алнесс, берег Кромарти-Ферт
 
-Цены на 25.12.2026
 Dalmore 12 · 0,7 л · Москва · 9890 ₽
 https://decanter.ru/product/dalmore-12-years-old-id4044
+https://www.youtube.com/watch?v=Rc4PQZaihpw
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.68809%2C-4.24312</description>
@@ -281,7 +438,6 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.68809%2
       <description>Хайленд
 Обан, западное побережье материковой Шотландии
 
-Цены на 25.12.2026
 Oban 14 · 0,7 л · Москва · 10560 ₽
 https://decanter.ru/product/oban-14-years-old-id247636
 
@@ -302,11 +458,16 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=56.41482%2
       <description>Спейсайд
 Даффтаун, долина реки Фиддик
 
-Цены на 25.12.2026
 Glenfiddich 12 · 0,7 л · Москва · 5510 ₽
 https://decanter.ru/product/glenfiddich-malt-scotch-whisky-12-yo-id12899
+https://www.youtube.com/watch?v=1xyv9Ag3JSE
+https://www.youtube.com/watch?v=dVedgSDJm0Q
 Glenfiddich 15 · 0,7 л · Москва · 9090 ₽
 https://decanter.ru/product/glenfiddich-malt-scotch-whisky-15-yo-id132959
+Glenfiddich 21 Reserva Rum Cask Finish
+https://www.youtube.com/watch?v=2uYthaUaalQ
+Glenfiddich 19
+https://www.youtube.com/watch?v=EWjxWPOrw64
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.45361%2C-3.12861</description>
@@ -325,9 +486,17 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.45361%2
       <description>Спейсайд
 Долина реки Ливет, у Баллиндаллоха
 
-Цены на 25.12.2026
 Glenlivet 12 · 0,7 л · Москва · 7540 ₽
 https://decanter.ru/product/glenlivet-12-yo-id2030
+https://www.youtube.com/watch?v=kAHgmnulCqM
+The Glenlivet 18
+https://www.youtube.com/watch?v=kM-iM55b48g
+The Glenlivet 15
+https://www.youtube.com/watch?v=7fjTyg_G2tw
+The Glenlivet Nàdurra
+https://www.youtube.com/watch?v=VTAm5r3teSk
+The Glenlivet Master Distiller’s Reserve
+https://www.youtube.com/watch?v=KYPldRCqt00
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.3433%2C-3.3387</description>
@@ -346,9 +515,11 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.3433%2C
       <description>Спейсайд
 Крейгеллаки, западный берег реки Спей
 
-Цены на 25.12.2026
 Macallan Double Cask 12 · 0,7 л · Москва · 13540 ₽
 https://decanter.ru/product/macallan-double-cask-12-years-old-id15253
+https://www.youtube.com/watch?v=_izLb133q3k
+The Macallan Sherry Oak 12
+https://www.youtube.com/watch?v=oLRzBTp4AcU
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.48482%2C-3.21099</description>
@@ -367,9 +538,15 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.48482%2
       <description>Спейсайд
 Аберлауэр, у впадения ручья Лауэр в Спей
 
-Цены на 25.12.2026
 Aberlour 12 · 0,7 л · Москва · 5980 ₽
 https://decanter.ru/product/aberlour-12-years-old-id4950
+https://www.youtube.com/watch?v=Dj-p7Ir3Pkk
+Aberlour 14 Double Cask Matured
+https://www.youtube.com/watch?v=2N6mK6u8o5I
+Aberlour 10 Forest Reserve
+https://www.youtube.com/watch?v=1uRNJeqHbkk
+Aberlour A’bunadh
+https://www.youtube.com/watch?v=BczDYSLqkmw
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.46677%2C-3.22653</description>
@@ -388,7 +565,6 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.46677%2
       <description>Спейсайд
 Даффтаун, к северу от Glenfiddich
 
-Цены на 25.12.2026
 Balvenie Doublewood 12 · 0,7 л · Москва · 8824 ₽
 https://decanter.ru/product/balvenie-doublewood-12-yo-malt-scotch-whisky-id3999
 
@@ -409,9 +585,10 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.45822%2
       <description>Лоуленд
 Клайдбанк, к западу от Глазго
 
-Цены на 25.12.2026
 Auchentoshan American Oak · 0,7 л · Москва · 3990 ₽
 https://decanter.ru/product/auchentoshan-american-oak-id6832
+Auchentoshan 12
+https://www.youtube.com/watch?v=hxFpdldfrjs
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.92263%2C-4.43791</description>
@@ -430,9 +607,9 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.92263%2
       <description>Лоуленд
 Восточный Лотиан, к юго-востоку от Эдинбурга
 
-Цены на 25.12.2026
 Glenkinchie 12 · 0,75 л · Москва · 8590 ₽
 https://decanter.ru/product/glenkinchie-12-years-old-id2161
+https://www.youtube.com/watch?v=dqmfn1D2qAo
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.89104%2C-2.89011</description>
@@ -451,9 +628,11 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.89104%2
       <description>Кэмпбелтаун
 Кэмпбелтаун, юг полуострова Кинтайр
 
-Цены на 25.12.2026
 Springbank 10 · 0,7 л · Москва · 8990 ₽
 https://vinotheque.ru/catalog/krepkiy_alkogol/viski/viski_springbank_10_let_0_7_l_p_u/
+Springbank Vintage 1997 Batch 1
+https://www.youtube.com/watch?v=WMteDlWxPZg
+https://www.youtube.com/watch?v=hf_PGES_oLE
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.4254%2C-5.6084</description>
@@ -472,7 +651,6 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.4254%2C
       <description>Кэмпбелтаун
 Кэмпбелтаун, северная сторона бухты
 
-Цены на 25.12.2026
 Glen Scotia Double Cask · 0,7 л · Москва · 6110 ₽
 https://decanter.ru/product/glen-scotia-double-cask-id80716
 
@@ -493,9 +671,10 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.4293%2C
       <description>Хайленд
 Север острова Арран, деревня Лохранза
 
-Цены на 25.12.2026
 Arran 10 · 0,7 л · Москва · 6830 ₽
 https://decanter.ru/product/arran-10-years-id3360
+Arran Sauternes Cask
+https://www.youtube.com/watch?v=2N6mK6u8o5I
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.69944%2C-5.28028</description>
@@ -514,9 +693,10 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.69944%2
       <description>Хайленд
 Уик, северо-восточное побережье
 
-Цены на 25.12.2026
 Old Pulteney 12 · 0,7 л · Москва · 6550 ₽
 https://decanter.ru/product/old-pulteney-12-years-old-id105267
+Old Pulteney · выдержка не уточнена
+https://www.youtube.com/watch?v=EoGfz3cqDTA
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=58.43556%2C-3.08463</description>
@@ -535,9 +715,10 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=58.43556%2
       <description>Антрим
 Бушмилс, графство Антрим, Северная Ирландия
 
-Цены на 25.12.2026
 Bushmills 10 · 0,7 л · Москва · 5920 ₽
 https://decanter.ru/product/bushmills-10-yo-id2055
+Bushmills Black Bush
+https://www.youtube.com/watch?v=_izLb133q3k
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.20179%2C-6.52073</description>
@@ -556,9 +737,12 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.20179%2
       <description>Корк
 Мидлтон, графство Корк
 
-Цены на 25.12.2026
 Redbreast 12 · 0,7 л · Москва · 8700 ₽
 https://decanter.ru/product/redbreast-12-yo-id5332
+Paddy
+https://www.youtube.com/watch?v=NiyldeHewTI
+Jameson
+https://www.youtube.com/watch?v=vBe0M8FK93Q
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=51.91749%2C-8.16278</description>
@@ -577,9 +761,10 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=51.91749%2
       <description>Кентукки
 Лоренсберг, долина реки Кентукки
 
-Цены на 25.12.2026
 Wild Turkey 101 · 0,7 л · Москва · 6800 ₽
 https://decanter.ru/product/wild-turkey-101-id12675
+Wild Turkey · версия не уточнена
+https://www.youtube.com/watch?v=pNVYVS4wtMA
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=38.04056%2C-84.85384</description>
@@ -598,9 +783,10 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=38.04056%2
       <description>Кентукки
 Лоретто, округ Марион
 
-Цены на 25.12.2026
 Maker’s Mark · 0,7 л · Москва · 3580 ₽
 https://decanter.ru/product/makers-mark-id2067
+https://www.youtube.com/watch?v=oh5hKiPAZ-E
+https://www.youtube.com/watch?v=3fFnJoXzMng
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=37.64778%2C-85.34889</description>
@@ -619,7 +805,6 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=37.64778%2
       <description>Осака
 Симамото, префектура Осака
 
-Цены на 25.12.2026
 Yamazaki 12 · 0,7 л · Москва · 30000 ₽
 https://decanter.ru/product/suntory-yamazaki-12-years-id3306
 
@@ -640,7 +825,6 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=34.893194%
       <description>Яманаси
 Хокуто, у подножия Японских Альп
 
-Цены на 25.12.2026
 Suntory Hakushu 12 · 0,7 л · Москва · 31000 ₽
 https://decanter.ru/product/suntory-hakushu-12-years-id3366
 
@@ -661,9 +845,9 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=35.82667%2
       <description>Лаут
 Полуостров Кули, графство Лаут
 
-Цены на 25.12.2026
 Connemara Peated Single Malt · 0,7 л · Москва · 4660 ₽
 https://decanter.ru/product/connemara-peated-single-malt-id263066
+https://www.youtube.com/watch?v=SlnoJtkBA_Y
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=53.996639%2C-6.221556</description>
@@ -675,6 +859,994 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=53.996639%
       </ExtendedData>
       <Point>
         <coordinates>-6.221556,53.996639,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Cragganmore</name>
+      <description>Спейсайд
+Баллиндаллох, долина Спея
+
+Cragganmore 12
+https://www.youtube.com/watch?v=BIBRxZoutEg
+https://www.youtube.com/watch?v=mmmqr06W76s
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.41028%2C-3.395</description>
+      <styleUrl>#r2</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Спейсайд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-3.395,57.41028,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Jack Daniel’s</name>
+      <description>Теннесси
+Линчберг, родник Кейв-Спринг
+
+Jack Daniel’s
+https://www.youtube.com/watch?v=WFI9opd7Jwg
+https://www.youtube.com/watch?v=3fFnJoXzMng
+Jack Daniel’s Single Barrel
+https://www.youtube.com/watch?v=PmQ6gHw6qOs
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=35.285%2C-86.36806</description>
+      <styleUrl>#r11</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Теннесси</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-86.36806,35.285,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Tullamore D.E.W.</name>
+      <description>Оффали
+Талламор, современная вискикурня марки. Выдержанные релизы могут происходить с других площадок.
+
+Tullamore D.E.W. 18
+https://www.youtube.com/watch?v=dWHbwGKjhg4
+Tullamore D.E.W. 10 Single Malt
+https://www.youtube.com/watch?v=6KvvbNAQ85M
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=53.25323%2C-7.50074</description>
+      <styleUrl>#r12</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Оффали</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-7.50074,53.25323,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Torabhaig</name>
+      <description>Хайленд
+Полуостров Слит на юге острова Скай
+
+Torabhaig
+https://www.youtube.com/watch?v=mhsQkDQpRiQ
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.11301%2C-5.84856</description>
+      <styleUrl>#r1</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Хайленд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-5.84856,57.11301,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Laizhou</name>
+      <description>Сычуань
+Цюнлай, к западу от Чэнду
+
+Laizhou Single Malt
+https://www.youtube.com/watch?v=VZIhWvG355Q
+https://www.youtube.com/watch?v=H6lQwn3JIFA
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=30.39473%2C103.50769</description>
+      <styleUrl>#r13</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Сычуань</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>103.50769,30.39473,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Rampur</name>
+      <description>Уттар-Прадеш
+Рампур, площадка производителя Radico Khaitan. В купаже есть шотландские спирты.
+
+Royal Ranthambore
+https://www.youtube.com/watch?v=jLnkf4jbLdM
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=28.77476%2C79.03531</description>
+      <styleUrl>#r14</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Уттар-Прадеш</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>79.03531,28.77476,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Strathisla</name>
+      <description>Спейсайд
+Кит, дом Chivas Regal. В купаж входят спирты нескольких вискикурен.
+
+Chivas Regal 12
+https://www.youtube.com/watch?v=zNpYZlHYzjw
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.54649%2C-2.95427</description>
+      <styleUrl>#r2</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Спейсайд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-2.95427,57.54649,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Teeling</name>
+      <description>Дублин
+Дублин, район Либертис. Отмечена вискикурня марки.
+
+Teeling Whiskey
+https://www.youtube.com/watch?v=3YwcpADevd4
+https://www.youtube.com/watch?v=l4oBHgkkuu8
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=53.33786%2C-6.27683</description>
+      <styleUrl>#r15</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Дублин</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-6.27683,53.33786,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Jim Beam</name>
+      <description>Кентукки
+Клермонт, площадка James B. Beam
+
+Jim Beam
+https://www.youtube.com/watch?v=FeKMp-564y8
+https://www.youtube.com/watch?v=3fFnJoXzMng
+Jim Beam Double Oak
+https://www.youtube.com/watch?v=k6Ebpmlgn8k
+Jim Beam Black Triple Aged
+https://www.youtube.com/watch?v=PmQ6gHw6qOs
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=37.92998%2C-85.65381</description>
+      <styleUrl>#r7</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Кентукки</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-85.65381,37.92998,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Dufftown</name>
+      <description>Спейсайд
+Даффтаун, долина реки Даллан
+
+The Singleton 12
+https://www.youtube.com/watch?v=hUre-V0Qcr4
+The Singleton of Dufftown 17 Special Release
+https://www.youtube.com/watch?v=aZkc1NNpBG8
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.43575%2C-3.12782</description>
+      <styleUrl>#r2</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Спейсайд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-3.12782,57.43575,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Glen Moray</name>
+      <description>Спейсайд
+Элгин, берег реки Лосси
+
+Glen Moray 12
+https://www.youtube.com/watch?v=09L767qGtjA
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.64444%2C-3.34111</description>
+      <styleUrl>#r2</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Спейсайд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-3.34111,57.64444,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Glenfarclas</name>
+      <description>Спейсайд
+У подножия горы Бенриннес
+
+Glenfarclas 16
+https://www.youtube.com/watch?v=g6w8EZaNcN8
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.427%2C-3.31636</description>
+      <styleUrl>#r2</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Спейсайд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-3.31636,57.427,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Benriach</name>
+      <description>Спейсайд
+Южнее Элгина, по дороге в Ротс
+
+Benriach The Original Ten
+https://www.youtube.com/watch?v=eRGdjd6g55E
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.61194%2C-3.29278</description>
+      <styleUrl>#r2</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Спейсайд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-3.29278,57.61194,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Auchroisk</name>
+      <description>Спейсайд
+Малбен, недалеко от реки Спей
+
+Auchroisk Octave
+https://www.youtube.com/watch?v=9mueljcb1pY
+Balmore Dru 8
+https://www.youtube.com/watch?v=vp0xlK7j50Y
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.548%2C-3.11553</description>
+      <styleUrl>#r2</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Спейсайд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-3.11553,57.548,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Kavalan</name>
+      <description>Илань
+Юаньшань, равнина Илань
+
+Kavalan Solist Fino Sherry Cask
+https://www.youtube.com/watch?v=NjhDDhTuMls
+Kavalan Solist Port Cask 58,6%
+https://www.youtube.com/watch?v=CP4BR1okjAc
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=24.7137%2C121.6919</description>
+      <styleUrl>#r16</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Илань</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>121.6919,24.7137,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Glenburgie</name>
+      <description>Спейсайд
+Между Форресом и Элгином. Один из источников солодового виски для Ballantine’s.
+
+Ballantine’s
+https://www.youtube.com/watch?v=STJFBUt-HFA
+Ballantine’s Shawna X
+https://www.youtube.com/watch?v=3fCJcbjI-tE
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.62383%2C-3.51821</description>
+      <styleUrl>#r2</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Спейсайд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-3.51821,57.62383,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Miyagikyo</name>
+      <description>Мияги
+Сендай, долина реки Никкава. Здесь установлены колонны Coffey компании Nikka.
+
+Nikka Coffey Grain
+https://www.youtube.com/watch?v=VCg_7vLqQIE
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=38.30806%2C140.65056</description>
+      <styleUrl>#r17</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Мияги</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>140.65056,38.30806,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Caol Ila</name>
+      <description>Айла
+Пролив Айла, к северу от Порт-Аскейга. Источник Stairsneach указан автором обзора.
+
+Stairsneach 5
+https://www.youtube.com/watch?v=_cYNGFxwfJY
+Caol Ila 12
+https://www.youtube.com/watch?v=Fw3r1JD5tGo
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.85448%2C-6.10934</description>
+      <styleUrl>#r0</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Айла</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-6.10934,55.85448,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Jura</name>
+      <description>Хайленд
+Крейгхаус, восточный берег острова Джура
+
+Jura Winter Edition
+https://www.youtube.com/watch?v=9kE1KHIY-g4
+Jura Journey
+https://www.youtube.com/watch?v=UKSHiX9vpoI
+Jura Gagarin
+https://www.youtube.com/watch?v=fovRZtRDqoU
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.83289%2C-5.95106</description>
+      <styleUrl>#r1</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Хайленд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-5.95106,55.83289,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Tomintoul</name>
+      <description>Спейсайд
+Долина Гленливет, на берегу реки Эйвон
+
+Tomintoul 10
+https://www.youtube.com/watch?v=bVCS2FXJJPs
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.31201%2C-3.41237</description>
+      <styleUrl>#r2</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Спейсайд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-3.41237,57.31201,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Edradour</name>
+      <description>Хайленд
+Холмы к востоку от Питлохри
+
+Edradour 10
+https://www.youtube.com/watch?v=m1__YNQNhW0
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=56.70089%2C-3.70281</description>
+      <styleUrl>#r1</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Хайленд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-3.70281,56.70089,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Milk &amp; Honey</name>
+      <description>Тель-Авив
+Тель-Авив, улица Ха-Тхия
+
+M&amp;H
+https://www.youtube.com/watch?v=SM1y_c61k0k
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=32.04997%2C34.7635</description>
+      <styleUrl>#r18</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Тель-Авив</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>34.7635,32.04997,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Blair Athol</name>
+      <description>Хайленд
+Питлохри, одна из вискикурен купажа Bell’s
+
+Bell’s
+https://www.youtube.com/watch?v=7dYNNv6d02o
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=56.69847%2C-3.72083</description>
+      <styleUrl>#r1</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Хайленд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-3.72083,56.69847,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Tuthilltown Spirits</name>
+      <description>Нью-Йорк
+Гардинер, долина Гудзона
+
+Hudson Baby Bourbon
+https://www.youtube.com/watch?v=PmQ6gHw6qOs
+Hudson Manhattan Rye
+https://www.youtube.com/watch?v=PmQ6gHw6qOs
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=41.68699%2C-74.17583</description>
+      <styleUrl>#r19</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Нью-Йорк</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-74.17583,41.68699,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Wolfburn</name>
+      <description>Хайленд
+Западная окраина Терсо, Кейтнесс
+
+Wolfburn Morven
+https://www.youtube.com/watch?v=5tuzymFlzqc
+Wolfburn Langskip
+https://www.youtube.com/watch?v=sqnV84DiyJ4
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=58.59528%2C-3.55139</description>
+      <styleUrl>#r1</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Хайленд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-3.55139,58.59528,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Tomatin</name>
+      <description>Хайленд
+Долина реки Финдхорн к югу от Инвернесса
+
+Tomatin 14 Port Cask
+https://www.youtube.com/watch?v=sURkJJfGc4Q
+Tomatin 12
+https://www.youtube.com/watch?v=kM-C6shISAs
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.33889%2C-4.00917</description>
+      <styleUrl>#r1</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Хайленд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-4.00917,57.33889,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Bladnoch</name>
+      <description>Лоуленд
+Уигтаун, на берегу реки Бладнох
+
+Bladnoch Samsara
+https://www.youtube.com/watch?v=YbzgFFA56wk
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=54.85833%2C-4.46194</description>
+      <styleUrl>#r3</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Лоуленд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-4.46194,54.85833,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Craigellachie</name>
+      <description>Спейсайд
+У слияния рек Фиддик и Спей
+
+Craigellachie
+https://www.youtube.com/watch?v=EKAi4roH8Vs
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.48861%2C-3.18472</description>
+      <styleUrl>#r2</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Спейсайд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-3.18472,57.48861,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Benromach</name>
+      <description>Спейсайд
+Северная окраина Форреса
+
+Benromach 10
+https://www.youtube.com/watch?v=rd3JLIrQHKE
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.61413%2C-3.62004</description>
+      <styleUrl>#r2</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Спейсайд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-3.62004,57.61413,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Bruichladdich</name>
+      <description>Айла
+Западный берег залива Лох-Индаал
+
+Port Charlotte 10
+https://www.youtube.com/watch?v=189mq-VmPzs
+Bruichladdich The Classic Laddie Scottish Barley
+https://www.youtube.com/watch?v=ScidYYriFpY
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.76636%2C-6.3625</description>
+      <styleUrl>#r0</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Айла</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-6.3625,55.76636,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Macduff</name>
+      <description>Хайленд
+Устье реки Деверон у Банфа
+
+Glen Deveron 16
+https://www.youtube.com/watch?v=QX1e9Sv9C7M
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.65788%2C-2.51275</description>
+      <styleUrl>#r1</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Хайленд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-2.51275,57.65788,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Kemlya</name>
+      <description>Мордовия
+Село Кемля, ул. Октябрьская. Метка приблизительная.
+
+Kemlya
+https://www.youtube.com/watch?v=Tuf-xLQn14M
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=54.70185%2C45.2434</description>
+      <styleUrl>#r20</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Мордовия</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>45.2434,54.70185,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Penderyn</name>
+      <description>Ронта-Кинон-Тав
+Деревня Пендерин, южная окраина Баннай-Брихейниог
+
+Penderyn Myth
+https://www.youtube.com/watch?v=e5tpqx63h7M
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=51.76417%2C-3.52111</description>
+      <styleUrl>#r21</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Ронта-Кинон-Тав</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-3.52111,51.76417,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Tullibardine</name>
+      <description>Хайленд
+Блэкфорд, у подножия холмов Охил
+
+Tullibardine 500 Sherry Finish
+https://www.youtube.com/watch?v=Z-NEi21YLJw
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=56.25778%2C-3.78556</description>
+      <styleUrl>#r1</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Хайленд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-3.78556,56.25778,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Inchgower</name>
+      <description>Спейсайд
+Бакки, побережье залива Мори-Ферт
+
+Inchgower 14
+https://www.youtube.com/watch?v=qKwW8iqhLsU
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.66239%2C-2.96425</description>
+      <styleUrl>#r2</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Спейсайд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-2.96425,57.66239,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Kaikyo</name>
+      <description>Хёго
+Акаси, площадка производителя Hatozaki. В купаже могут быть импортные спирты.
+
+Hatozaki
+https://www.youtube.com/watch?v=cSM4lXaqqxE
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=34.64478%2C135.01212</description>
+      <styleUrl>#r22</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Хёго</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>135.01212,34.64478,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Ailsa Bay</name>
+      <description>Лоуленд
+Комплекс Girvan на побережье Эршира. Здесь же производят зерновой виски для Grant’s.
+
+Aerstone Sea Cask 10
+https://www.youtube.com/watch?v=TsZ6FMyPtxA
+Grant’s 25
+https://www.youtube.com/watch?v=b4OE5lzi_ok
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.2618%2C-4.8335</description>
+      <styleUrl>#r3</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Лоуленд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-4.8335,55.2618,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Balblair</name>
+      <description>Хайленд
+Эддертон, берег залива Дорнох-Ферт
+
+Balblair
+https://www.youtube.com/watch?v=crd2O9HX4Ts
+https://www.youtube.com/watch?v=nhMAvzgkA4M
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.84047%2C-4.18042</description>
+      <styleUrl>#r1</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Хайленд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-4.18042,57.84047,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Dalwhinnie</name>
+      <description>Хайленд
+Перевал Драмохтер, у озера Лох-Эрихт
+
+Dalwhinnie 15
+https://www.youtube.com/watch?v=fBJ3-pr12qE
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=56.94013%2C-4.23806</description>
+      <styleUrl>#r1</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Хайленд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-4.23806,56.94013,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Bunnahabhain</name>
+      <description>Айла
+Северо-восток Айлы, напротив острова Джура
+
+Bunnahabhain Stiùireadair
+https://www.youtube.com/watch?v=XoDz6WUjnLg
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.88323%2C-6.12626</description>
+      <styleUrl>#r0</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Айла</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-6.12626,55.88323,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Knockdhu</name>
+      <description>Хайленд
+Деревня Нок, у подножия Нок-Хилл
+
+anCnoc Peatheart
+https://www.youtube.com/watch?v=vBpZNawB4tA
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.56333%2C-2.75917</description>
+      <styleUrl>#r1</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Хайленд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-2.75917,57.56333,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Yoichi</name>
+      <description>Хоккайдо
+Город Йоити, первая вискикурня Nikka. Для купажей отмечена историческая площадка марки.
+
+Nikka From the Barrel
+https://www.youtube.com/watch?v=CW5ltODjj38
+Super Nikka Rare Old
+https://www.youtube.com/watch?v=zjnHaYrRZws
+Nikka Taketsuru
+https://www.youtube.com/watch?v=JB_n-BIQ_tc
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=43.18722%2C140.79167</description>
+      <styleUrl>#r23</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Хоккайдо</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>140.79167,43.18722,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Cardhu</name>
+      <description>Спейсайд
+Нокандо. Одна из ключевых вискикурен марки Johnnie Walker, состав купажей различается.
+
+Johnnie Walker Red Label
+https://www.youtube.com/watch?v=TDyicPKBPGA
+Johnnie Walker Black Label
+https://www.youtube.com/watch?v=TDyicPKBPGA
+Johnnie Walker Green Label
+https://www.youtube.com/watch?v=TDyicPKBPGA
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.47047%2C-3.35006</description>
+      <styleUrl>#r2</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Спейсайд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-3.35006,57.47047,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Gortinore</name>
+      <description>Уотерфорд
+Килмактомас, город проекта Gortinore. Отмечен населённый пункт, место дистилляции спиртов не подтверждено.
+
+Natterjack Irish Whiskey
+https://www.youtube.com/watch?v=DEXdrBIaIgI
+Natterjack The Mistake
+https://www.youtube.com/watch?v=Agu-SY1ddBA
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=52.2068%2C-7.4225</description>
+      <styleUrl>#r24</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Уотерфорд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-7.4225,52.2068,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Glenrothes</name>
+      <description>Спейсайд
+Ротс, историческая связь с купажем Cutty Sark
+
+Cutty Sark 12
+https://www.youtube.com/watch?v=q0SAwFBiq0Q
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.52643%2C-3.21528</description>
+      <styleUrl>#r2</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Спейсайд</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>-3.21528,57.52643,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Narach</name>
+      <description>Минская область
+Агрогородок Нарочь, Заводская, 58. Метка указывает на населённый пункт.
+
+Narach
+https://www.youtube.com/watch?v=vhTIiO4OFp4
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=54.93361%2C26.68861</description>
+      <styleUrl>#r25</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Минская область</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>26.68861,54.93361,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Noy</name>
+      <description>Ереван
+Ереванский комбинат «Арарат», производитель Old Clark
+
+Old Clark
+https://www.youtube.com/watch?v=lF-uyKgnOTQ
+
+Ближайшая панорама Street View
+https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=40.17363%2C44.50118</description>
+      <styleUrl>#r26</styleUrl>
+      <ExtendedData>
+        <Data name="Регион">
+          <value>Ереван</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>44.50118,40.17363,0</coordinates>
       </Point>
     </Placemark>
   </Document>
