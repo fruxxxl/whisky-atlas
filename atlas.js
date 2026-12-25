@@ -138,6 +138,22 @@ query.oninput=()=>{
  filter()
 };
 query.onkeydown=e=>{if(e.key==='Enter'&&active>=0)select(active,true)};
+// Клавиатура: стрелки листают вискикурни текущего списка, / ведёт в поиск, Esc очищает поиск
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ const t=e.target,field=t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable);
+ if(e.key==='Escape'){if(query.value){query.value='';filter()}return}
+ if(field)return;
+ if(e.key==='/'){e.preventDefault();query.focus();query.select();return}
+ if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'||t&&t.tagName==='SELECT'||!view.length)return;
+ e.preventDefault();
+ const k=view.findIndex(d=>d.i===active),d=view[(k<0?0:k+(e.key==='ArrowRight'?1:-1)+view.length)%view.length];
+ const fromList=t&&t.closest&&t.closest('#list'),fromMarker=t&&t.closest&&t.closest('#markers');
+ select(d.i,true);
+ // фокус остаётся на том же виде управления: на кнопке списка или на маркере
+ if(fromList)[...document.querySelectorAll('#list button')].find(b=>b.getAttribute('aria-current')==='true')?.focus();
+ else if(fromMarker)document.querySelector('#markers .point[aria-label="'+CSS.escape(d.n)+'"]')?.focus();
+});
 reg.onchange=budget.onchange=filter;
 $('#filterToggle').onclick=()=>{const open=$('#filters').classList.toggle('open');$('#filterToggle').setAttribute('aria-expanded',String(open))};
 // Карточка на телефоне: свёрнутая строка под картой раскрывается и занимает экран, повторное нажатие возвращает к карте
