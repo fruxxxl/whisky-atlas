@@ -500,7 +500,7 @@ function googleLinks(d){
 size();ready=true;changeArea(0);filter();clearTimeout(fitTimer);homeMap(0);
 // Края встроенного растра растворяются: на карте нет прямоугольной границы
 relief.onload=()=>{
- const c=document.createElement('canvas'),soft=56,bottom=24;c.width=relief.naturalWidth;c.height=relief.naturalHeight;
+ const c=document.createElement('canvas'),soft=64,bottom=56;c.width=relief.naturalWidth;c.height=relief.naturalHeight;
  const x=c.getContext('2d');x.drawImage(relief,0,0);x.globalCompositeOperation='destination-in';
  // Градиент накрывает весь холст: за пределами градиента продолжается непрозрачный край, а destination-in вне заливки всё стирает
  for(const [x0,y0,x1,y1] of [[0,0,soft,0],[c.width,0,c.width-soft,0],[0,0,0,soft],[0,c.height,0,c.height-bottom]]){
