@@ -242,7 +242,7 @@ function drawMarkers(host=$('#markers'),mapView=map){
  // Узлы переиспользуются по ключу маркера: создаются только новые, удаляются исчезнувшие, порядок — перемещением тех же узлов, фокус сохраняется
  const seen=new Set(candidates.map(a=>a.key));
  for(const [key,m] of markers)if(!seen.has(key)){m.point.remove();m.label.remove();markers.delete(key)}
- let prev=null;
+ // Узлы не переставляются: insertBefore уже существующего узла сбрасывает с него фокус, а выбранный маркер и так выше по z-index
  // Сначала все точки занимают место: ни одна подпись не закроет чужой маркер
  for(const a of candidates){
  let m=markers.get(a.key);
@@ -252,8 +252,6 @@ function drawMarkers(host=$('#markers'),mapView=map){
  m={point:document.createElement('button'),label};
  markers.set(a.key,m);host.append(m.point,m.label)
  }
- if(prev?prev.label.nextSibling!==m.point:host.firstChild!==m.point){host.insertBefore(m.point,prev?prev.label.nextSibling:host.firstChild);host.insertBefore(m.label,m.point.nextSibling)}
- prev=m;
  const pt=m.point;
  pt.className='point'+(a.peak?' peak':'')+(a.selected?' selected':'');pt.style.setProperty('--c',a.c);pt.style.setProperty('--x',a.x+'px');pt.style.setProperty('--y',a.y+'px');if(pt.title!==a.n)pt.title=a.n;pt.setAttribute('aria-label',a.n);pt.onclick=a.click;
  layout.push([a.x-9,a.y-9,a.x+9,a.y+9,a.key]);
