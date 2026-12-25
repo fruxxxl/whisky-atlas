@@ -10,7 +10,7 @@
 <title>Атлас виски · Вискикурни мира</title>
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="vendor/MarkerCluster.css">
-<link rel="stylesheet" href="atlas.css?v=20261226-2">
+<link rel="stylesheet" href="atlas.css?v=20261226-3">
 </head>
 <body>
 <header>
@@ -25,9 +25,14 @@
    <input id="region" role="combobox" aria-label="Страна или регион" aria-expanded="false" aria-autocomplete="list" aria-controls="regions" autocomplete="off" placeholder="Весь мир">
    <div id="regions" role="listbox" aria-label="Страны и регионы" hidden></div>
   </div>
-  <select id="budget" aria-label="Цена в России, плюс-минус 20%">
-   <option value="">Любая цена</option>
-  </select>
+  <details id="budget">
+   <summary>Любая цена</summary>
+   <div>
+    <div id="ranges" role="group" aria-label="Цена за бутылку в России"></div>
+    <small>Можно выбрать несколько диапазонов. Считаем по самой низкой цене за бутылку. Верхняя граница входит в следующий диапазон.</small>
+    <button id="clearBudget">Сбросить цену</button>
+   </div>
+  </details>
   <details id="taste">
    <summary>Вкус и аромат</summary>
    <div>
@@ -68,8 +73,8 @@
 </main>
 <script src="vendor/leaflet.js"></script>
 <script src="vendor/leaflet.markercluster.js"></script>
-<script src="catalog.js"></script>
+<script src="catalog.js?v=20261226-3"></script>
 <script src="assets.js"></script>
-<script src="atlas.js?v=20261226-2"></script>
+<script src="atlas.js?v=20261226-3"></script>
 </body>
 </html>

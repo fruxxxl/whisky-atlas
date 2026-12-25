@@ -26,7 +26,7 @@ export function buildKml() {
         ...(p.offers || []).map(o => o.price + ' RUB' + (o.status === 'OutOfStock' ? ' · нет в наличии' : o.status === 'InStoreOnly' ? ' · только в магазине' : '') + ' · ' + o.url),
         p.note, p.noteUrl,
         ...(p.videos || []).map(id => 'alcorithm · https://www.youtube.com/watch?v=' + id),
-        p.review && p.review.author + ' · https://www.youtube.com/watch?v=' + p.review.id
+        ...[p.review, ...(p.moreReviews || [])].filter(Boolean).map(r => r.author + ' · https://www.youtube.com/watch?v=' + r.id)
       ].filter(Boolean).join('\n');
     }).join('\n\n');
     const pano = 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' + encodeURIComponent(d.a + ',' + d.b);

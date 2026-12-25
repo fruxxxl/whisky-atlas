@@ -14,17 +14,16 @@ button:hover,a:hover{filter:brightness(.93)}
 :focus-visible{outline:3px solid #df9e3e;outline-offset:2px}
 #filters,.row,.actions,#layers{display:flex;align-items:center;gap:7px}
 #filters{min-width:0}
-#taste{position:relative}
-#taste summary{background:#fffdf8;color:#193e37;padding:10px 12px;border-radius:9px;white-space:nowrap}
-#taste>div{position:absolute;right:0;top:calc(100% + 6px);background:#fffdf8;color:#193e37;border-radius:12px;box-shadow:0 6px 28px #102c3e45;width:min(285px,92vw);max-height:60dvh;overflow:auto;padding:12px}
-#taste label{display:flex;align-items:center;gap:6px;padding:6px;border-radius:6px}
-#taste input{accent-color:#19483e;width:17px;height:17px}
-#taste label:has(:checked){background:#deece3}
-#taste small{display:block;margin:9px 4px}
-#clearTaste{width:100%;font-size:14px}
+#filters details{position:relative}
+#filters details summary{background:#fffdf8;color:#193e37;padding:10px 12px;border-radius:9px;white-space:nowrap}
+#filters details>div{position:absolute;right:0;top:calc(100% + 6px);background:#fffdf8;color:#193e37;border-radius:12px;box-shadow:0 6px 28px #102c3e45;width:min(285px,92vw);max-height:60dvh;overflow:auto;padding:12px}
+#filters details label{display:flex;align-items:center;gap:6px;padding:6px;border-radius:6px}
+#filters details input{accent-color:#19483e;width:17px;height:17px}
+#filters details label:has(:checked){background:#deece3}
+#filters details small{display:block;margin:9px 4px}
+#clearBudget,#clearTaste{width:100%;font-size:14px}
 .profile{font-size:13px;color:#795122}
 .profile a{color:inherit;text-decoration-style:dotted}
-#filters select{max-width:19vw}
 #geo{position:relative;width:205px;min-width:0}
 #region{width:100%;font-size:16px;padding-right:26px}
 #geo::after{content:'▾';position:absolute;right:10px;top:9px;color:#35645a;pointer-events:none}
@@ -103,7 +102,15 @@ article summary{padding:12px 0;flex-wrap:wrap}
 article strong{margin-left:auto;font:20px Georgia;color:#173d37}
 article summary small{flex-basis:100%;text-align:right;font:13px system-ui;color:#526860}
 .rank{margin-top:8px}
-article .review{margin-top:8px}
+.review a{display:flex;align-items:flex-start;gap:8px;padding:6px 0}
+.review a::before{content:"";flex:none;width:23px;height:17px;margin-top:2px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 20'%3E%3Crect fill='red' width='28' height='20' rx='5'/%3E%3Cpath fill='white' d='M11 5.5v9l8-4.5z'/%3E%3C/svg%3E")}
+.refresh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+.refresh button{padding:6px 9px;font-size:13px}
+.refresh span{flex:1;min-width:120px;font-size:12px;color:#526860}
+.refresh button:disabled{cursor:progress}
+.refresh button:disabled::before{content:'';display:inline-block;width:10px;height:10px;margin-right:6px;border:2px solid #cbd7ce;border-top-color:#16675a;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.refresh button:disabled::before{animation:none}}
 article.highlight{border-color:#cf9439;box-shadow:inset 3px 0 #cf9439}
 #list{display:grid;gap:5px}
 #list button{display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left}
@@ -114,7 +121,7 @@ summary{cursor:pointer;font-size:14px;font-weight:600}
 @media(max-width:1100px){
  header{flex-wrap:wrap;gap:9px}
  #filters{width:100%}
- #filters select,#geo{flex:1;max-width:none}
+ #geo{flex:1;max-width:none}
  #geo #regions{left:0;right:auto}
 }
 @media(max-width:850px){
@@ -125,11 +132,11 @@ summary{cursor:pointer;font-size:14px;font-weight:600}
  #search{order:2;flex-basis:100%}
  #filters{order:3;display:none;flex-wrap:wrap}
  #filters.open{display:flex}
- #taste{width:100%}
- #taste>div{position:static;width:100%;box-shadow:none;margin-top:5px}
+ #filters details{width:100%}
+ #filters details>div{position:static;width:100%;box-shadow:none;margin-top:5px}
  #notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));font-size:14px}
- #filters select{font-size:14px;padding:6px}
- #geo,#filters select{flex-basis:180px}
+ #geo{flex-basis:100%}
+ #ranges{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));font-size:14px}
  #geo #regions{max-width:calc(100vw - 24px)}
  main{display:block}
  #mapPane{height:clamp(310px,56dvh,620px)}

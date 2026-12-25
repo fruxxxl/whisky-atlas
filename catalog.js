@@ -1254,7 +1254,14 @@ const P=[
       }
     ],
     "taste": ["smoke", "sweet", "fruit", "spice", "vanilla"],
-    "guide": "https://distiller.com/spirits/ardbeg-10-year-old"
+    "guide": "https://distiller.com/spirits/ardbeg-10-year-old",
+    "moreReviews": [
+      {
+        "id": "NLXE2p9TWRI",
+        "author": "Погребок Потапыча",
+        "title": "Шотландский виски Ardbeg 10 с острова Айла. Дымная классика"
+      }
+    ]
   },
   {
     "n": "Lagavulin 16",
@@ -1287,7 +1294,14 @@ const P=[
       }
     ],
     "taste": ["smoke", "sweet", "wood", "sea"],
-    "guide": "https://distiller.com/spirits/lagavulin-16"
+    "guide": "https://distiller.com/spirits/lagavulin-16",
+    "moreReviews": [
+      {
+        "id": "iZ8ZiEZ7cNI",
+        "author": "WHISKY HOLIDAYS",
+        "title": "LAGAVULIN 16 43% abv. / Один из лучших , за свои деньги !!!"
+      }
+    ]
   },
   {
     "n": "Laphroaig 10",
@@ -1314,7 +1328,14 @@ const P=[
       }
     ],
     "taste": ["smoke", "sweet", "sea"],
-    "guide": "https://distiller.com/spirits/laphroaig-10"
+    "guide": "https://distiller.com/spirits/laphroaig-10",
+    "moreReviews": [
+      {
+        "id": "TuLqqbe594E",
+        "author": "АЛКОБАРД",
+        "title": "Виски Laphroaig 10. Торф, йод, креозот :)"
+      }
+    ]
   },
   {
     "n": "Bowmore 12",
@@ -1338,7 +1359,14 @@ const P=[
       }
     ],
     "taste": ["smoke", "sweet", "fruit"],
-    "guide": "https://distiller.com/spirits/bowmore-12"
+    "guide": "https://distiller.com/spirits/bowmore-12",
+    "moreReviews": [
+      {
+        "id": "k_JBP9JiATM",
+        "author": "Мир Качественного Алкоголя",
+        "title": "BOWMORE 12 - Входной Билет в мир Айлы"
+      }
+    ]
   },
   {
     "n": "Talisker 10",
@@ -1365,7 +1393,14 @@ const P=[
       }
     ],
     "taste": ["smoke", "sweet", "fruit", "spice", "sea"],
-    "guide": "https://distiller.com/spirits/talisker-10"
+    "guide": "https://distiller.com/spirits/talisker-10",
+    "moreReviews": [
+      {
+        "id": "ExabCfZlEGc",
+        "author": "Марс Клуб. Обзоры на алкоголь",
+        "title": "Шотландский виски Талискер 10. Виски Talisker 10 Year Old Single Malt"
+      }
+    ]
   },
   {
     "n": "Highland Park 12",
@@ -1380,7 +1415,14 @@ const P=[
     },
     "pron": "Ха́йленд Парк твэлв",
     "taste": ["smoke", "sweet"],
-    "guide": "https://distiller.com/spirits/highland-park-12"
+    "guide": "https://distiller.com/spirits/highland-park-12",
+    "moreReviews": [
+      {
+        "id": "YriHW5FIJdk",
+        "author": "Желудок и Печень",
+        "title": "Highland Park 12 Новогодняя дегустация Шотландского островного виски"
+      }
+    ]
   },
   {
     "n": "Glenmorangie Original 12",
@@ -1402,7 +1444,14 @@ const P=[
       }
     ],
     "taste": ["sweet", "fruit", "vanilla"],
-    "guide": "https://distiller.com/spirits/glenmorangie-the-original-12"
+    "guide": "https://distiller.com/spirits/glenmorangie-the-original-12",
+    "moreReviews": [
+      {
+        "id": "lzfGvWKc_r4",
+        "author": "Scotch 4 Dummies",
+        "title": "Glenmorangie 12 Year Old: The New Original?"
+      }
+    ]
   },
   {
     "n": "Dalmore 12",
@@ -1435,7 +1484,14 @@ const P=[
       }
     ],
     "taste": ["fruit", "spice"],
-    "guide": "https://distiller.com/spirits/dalmore-12"
+    "guide": "https://distiller.com/spirits/dalmore-12",
+    "moreReviews": [
+      {
+        "id": "w4Z56yUwiIo",
+        "author": "Марс Клуб. Обзоры на алкоголь",
+        "title": "Шотландский виски Dalmore 12 и сигара. Что лучше?"
+      }
+    ]
   },
   {
     "n": "Oban 14",
@@ -1457,7 +1513,14 @@ const P=[
       }
     ],
     "taste": ["smoke", "sweet", "fruit", "sea"],
-    "guide": "https://distiller.com/spirits/oban-14"
+    "guide": "https://distiller.com/spirits/oban-14",
+    "moreReviews": [
+      {
+        "id": "P_TITqIU3DQ",
+        "author": "Whisky Dram",
+        "title": "Виски обзор OBAN-14 years"
+      }
+    ]
   },
   {
     "n": "Glenfiddich 12",
@@ -1488,10 +1551,23 @@ const P=[
         "price": 5399.99,
         "date": "2026-12-26",
         "until": "2027-01-02T00:00:00+03:00"
+      },
+      {
+        "url": "https://vinoteki.ru/product/viski-glenfiddich-12-years-old-single-malt-speyside-in-tube-07l/",
+        "price": 5766,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["sweet", "fruit", "wood"],
-    "guide": "https://distiller.com/spirits/glenfiddich-12"
+    "guide": "https://distiller.com/spirits/glenfiddich-12",
+    "moreReviews": [
+      {
+        "id": "NzAsifgcI1k",
+        "author": "АЛКОБАРД",
+        "title": "Дешёвки. Виски Glenfiddich 12 years old"
+      }
+    ]
   },
   {
     "n": "Glenlivet 12",
@@ -1512,7 +1588,14 @@ const P=[
     "variant": "Double Oak",
     "pron": "Гленли́вет твэлв",
     "taste": ["sweet", "fruit", "spice", "vanilla", "wood"],
-    "guide": "https://distiller.com/spirits/the-glenlivet-12-year"
+    "guide": "https://distiller.com/spirits/the-glenlivet-12-year",
+    "moreReviews": [
+      {
+        "id": "xJoFZ2A_Jqk",
+        "author": "Виски и его друзья",
+        "title": "Cтоит ли покупать виски Гленливет(Glenlivet) 12, 15,18 лет?"
+      }
+    ]
   },
   {
     "n": "Macallan Double Cask 12",
@@ -1543,7 +1626,14 @@ const P=[
       }
     ],
     "taste": ["sweet", "fruit", "spice", "vanilla", "wood"],
-    "guide": "https://distiller.com/spirits/the-macallan-double-cask-12-year"
+    "guide": "https://distiller.com/spirits/the-macallan-double-cask-12-year",
+    "moreReviews": [
+      {
+        "id": "7pvlp7jppEY",
+        "author": "АЛКОПАРФЮМЕР",
+        "title": "MACALLAN 12 DOUBLE CASK vs MACALLAN 12 TRIPLE CASK"
+      }
+    ]
   },
   {
     "n": "Aberlour 12",
@@ -1560,7 +1650,14 @@ const P=[
       "title": "How to Drink Whisky - Aberlour 12"
     },
     "pron": "Аберла́уэр твэлв",
-    "taste": ["smoke", "fruit", "spice"]
+    "taste": ["smoke", "fruit", "spice"],
+    "moreReviews": [
+      {
+        "id": "t0kVVTVT6PY",
+        "author": "Графин",
+        "title": "Виски Aberlour 12 Years Old,  обзор и дегустация."
+      }
+    ]
   },
   {
     "n": "Balvenie Doublewood 12",
@@ -1582,7 +1679,14 @@ const P=[
       }
     ],
     "taste": ["sweet", "spice", "vanilla"],
-    "guide": "https://distiller.com/spirits/the-balvenie-doublewood-12-year"
+    "guide": "https://distiller.com/spirits/the-balvenie-doublewood-12-year",
+    "moreReviews": [
+      {
+        "id": "8Sf09Y5kIs8",
+        "author": "АлкоКот Дегустационный Канал",
+        "title": "Balvenie DoubleWood 12, односолодовый шотландский виски"
+      }
+    ]
   },
   {
     "n": "Auchentoshan American Oak",
@@ -1609,7 +1713,14 @@ const P=[
       }
     ],
     "taste": ["sweet", "fruit", "spice", "vanilla"],
-    "guide": "https://distiller.com/spirits/auchentoshan-american-oak"
+    "guide": "https://distiller.com/spirits/auchentoshan-american-oak",
+    "moreReviews": [
+      {
+        "id": "_b5Ze6bxHFc",
+        "author": "Марс Клуб. Обзоры на алкоголь",
+        "title": "Виски Auchentoshan American Oak. Окентошен Американ Оак"
+      }
+    ]
   },
   {
     "n": "Glenkinchie 12",
@@ -1628,7 +1739,14 @@ const P=[
     "status": "BackOrder",
     "pron": "Гленки́нчи твэлв",
     "taste": ["sweet", "fruit", "spice"],
-    "guide": "https://distiller.com/spirits/glenkinchie-12"
+    "guide": "https://distiller.com/spirits/glenkinchie-12",
+    "moreReviews": [
+      {
+        "id": "OTWoUCfOKxI",
+        "author": "WHISKY HOLIDAYS",
+        "title": "GLENKINCHIE 12 43% abv. / Легче лёгкого..."
+      }
+    ]
   },
   {
     "n": "Springbank 10",
@@ -1646,7 +1764,14 @@ const P=[
     "pron": "Спри́нгбэнк тен",
     "taste": ["smoke", "fruit", "spice"],
     "tasteUrl": "https://www.whiskynotes.be/2022/springbank/springbank-10-12-15-18-years-2021/",
-    "guide": "https://distiller.com/spirits/springbank-10"
+    "guide": "https://distiller.com/spirits/springbank-10",
+    "moreReviews": [
+      {
+        "id": "IPn9MQfx5xQ",
+        "author": "Виски и его друзья",
+        "title": "Разочарование года - дымный виски Springbank 10. Дегустация дыма: 11"
+      }
+    ]
   },
   {
     "n": "Glen Scotia Double Cask",
@@ -1668,7 +1793,14 @@ const P=[
       }
     ],
     "taste": ["sweet"],
-    "guide": "https://distiller.com/spirits/glen-scotia-double-cask-single-malt"
+    "guide": "https://distiller.com/spirits/glen-scotia-double-cask-single-malt",
+    "moreReviews": [
+      {
+        "id": "A_Pov109leI",
+        "author": "Эликсир жизни / Elixir of life",
+        "title": "#30. Glen Scotia Double Cask - Кемпбелтаун виски, но не для меня"
+      }
+    ]
   },
   {
     "n": "Arran 10",
@@ -1695,7 +1827,14 @@ const P=[
       }
     ],
     "taste": ["fruit", "vanilla", "wood"],
-    "guide": "https://distiller.com/spirits/arran-10-year"
+    "guide": "https://distiller.com/spirits/arran-10-year",
+    "moreReviews": [
+      {
+        "id": "KPaFEq0F3DM",
+        "author": "Виски и его друзья",
+        "title": "Островной виски Arran 10"
+      }
+    ]
   },
   {
     "n": "Old Pulteney 12",
@@ -1722,7 +1861,14 @@ const P=[
       }
     ],
     "taste": ["sweet", "fruit", "wood", "sea"],
-    "guide": "https://distiller.com/spirits/old-pulteney-single-malt-12"
+    "guide": "https://distiller.com/spirits/old-pulteney-single-malt-12",
+    "moreReviews": [
+      {
+        "id": "4sQAhE2hX5w",
+        "author": "Собрание бутылок",
+        "title": "Не может быть! Old Pulteney 12 - давно обходил стороной"
+      }
+    ]
   },
   {
     "n": "Glenfiddich 15",
@@ -1744,7 +1890,14 @@ const P=[
       }
     ],
     "taste": ["sweet", "fruit", "spice", "vanilla"],
-    "guide": "https://distiller.com/spirits/glenfiddich-our-solera-fifteen"
+    "guide": "https://distiller.com/spirits/glenfiddich-our-solera-fifteen",
+    "moreReviews": [
+      {
+        "id": "T0TcD0CPpQE",
+        "author": "Виски и его друзья",
+        "title": "glenfiddich 15 solera"
+      }
+    ]
   },
   {
     "n": "Ardbeg Uigeadail",
@@ -1772,7 +1925,14 @@ const P=[
       }
     ],
     "taste": ["smoke", "sweet", "fruit"],
-    "guide": "https://distiller.com/spirits/ardbeg-uigeadail"
+    "guide": "https://distiller.com/spirits/ardbeg-uigeadail",
+    "moreReviews": [
+      {
+        "id": "rwJhf367Osg",
+        "author": "Погребок Потапыча",
+        "title": "Виски Ardbeg Uigeadail – выпил и не прогадал! Торфяной дымный Ардбег с острова Айла"
+      }
+    ]
   },
   {
     "n": "Talisker Skye",
@@ -1787,7 +1947,22 @@ const P=[
     },
     "pron": "Та́лискер Скай",
     "taste": ["smoke", "sweet", "fruit", "spice", "wood", "sea"],
-    "guide": "https://distiller.com/spirits/talisker-skye"
+    "guide": "https://distiller.com/spirits/talisker-skye",
+    "moreReviews": [
+      {
+        "id": "OVX9U14C8kc",
+        "author": "Мир Качественного Алкоголя",
+        "title": "Talisker Skye vs Talisker 10 - Обзор и сравнение"
+      }
+    ],
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-talisker-skye-single-malt-skye-in-gift-box-07l/",
+        "price": 5347,
+        "status": "InStock",
+        "date": "2026-12-26"
+      }
+    ]
   },
   {
     "n": "Glenmorangie Lasanta 12",
@@ -1810,7 +1985,14 @@ const P=[
       }
     ],
     "taste": ["sweet", "fruit", "spice"],
-    "guide": "https://distiller.com/spirits/glenmorangie-lasanta"
+    "guide": "https://distiller.com/spirits/glenmorangie-lasanta",
+    "moreReviews": [
+      {
+        "id": "bYNYxyr8sc4",
+        "author": "КОКТЕЙЛЬ ТВ Напитки всего мира",
+        "title": "Виски Glenmorangie 12 The Lasanta.  Обзор и дегустация"
+      }
+    ]
   },
   {
     "n": "Bushmills 10",
@@ -1832,7 +2014,14 @@ const P=[
       }
     ],
     "taste": ["sweet", "fruit", "vanilla", "wood"],
-    "guide": "https://distiller.com/spirits/bushmills-10-year-old"
+    "guide": "https://distiller.com/spirits/bushmills-10-year-old",
+    "moreReviews": [
+      {
+        "id": "SBh1y4Z48Dw",
+        "author": "Виски Виски",
+        "title": "Whisky Bushmills 10 Y.О. Виски Бушмилс 10 лет"
+      }
+    ]
   },
   {
     "n": "Redbreast 12",
@@ -1857,7 +2046,14 @@ const P=[
       }
     ],
     "taste": ["sweet", "fruit", "spice", "wood"],
-    "guide": "https://distiller.com/spirits/redbreast-12"
+    "guide": "https://distiller.com/spirits/redbreast-12",
+    "moreReviews": [
+      {
+        "id": "vN1irF76PUs",
+        "author": "Погребок Потапыча",
+        "title": "Redbreast 12 лет – базовый ирландский виски. Классический Single Pot Still Whiskey"
+      }
+    ]
   },
   {
     "n": "Wild Turkey 101",
@@ -1874,7 +2070,14 @@ const P=[
     "status": "BackOrder",
     "pron": "Уайлд Тёрки уан оу уан",
     "taste": ["sweet", "fruit", "vanilla", "wood"],
-    "guide": "https://distiller.com/spirits/wild-turkey-101"
+    "guide": "https://distiller.com/spirits/wild-turkey-101",
+    "moreReviews": [
+      {
+        "id": "NXfVe7nIFf8",
+        "author": "БухлоВед",
+        "title": "Обзор бурбона Wild Turkey 101(Уайлд туркей 101)!Чем хорош этот бурбон и в чем отличие от виски!"
+      }
+    ]
   },
   {
     "n": "Maker’s Mark",
@@ -1900,7 +2103,14 @@ const P=[
       }
     ],
     "taste": ["sweet", "fruit", "wood"],
-    "guide": "https://distiller.com/spirits/maker-s-mark"
+    "guide": "https://distiller.com/spirits/maker-s-mark",
+    "moreReviews": [
+      {
+        "id": "wS4WTPKOwho",
+        "author": "Желудок и Печень",
+        "title": "Maker’s Mark обзор, дегустация Американского бурбона"
+      }
+    ]
   },
   {
     "n": "Yamazaki 12",
@@ -1922,7 +2132,14 @@ const P=[
       }
     ],
     "taste": ["sweet", "fruit", "spice", "wood"],
-    "guide": "https://distiller.com/spirits/yamazaki-12"
+    "guide": "https://distiller.com/spirits/yamazaki-12",
+    "moreReviews": [
+      {
+        "id": "_TeBDxzgR30",
+        "author": "Виски Виски",
+        "title": "Виски обзор #1 - Yamazaki 12 years"
+      }
+    ]
   },
   {
     "n": "Suntory Hakushu 12",
@@ -1950,7 +2167,14 @@ const P=[
     ],
     "taste": ["smoke", "fruit"],
     "tasteUrl": "https://house.suntory.com/hakushu-whisky/hakushu-12-years-old",
-    "guide": "https://distiller.com/spirits/hakushu-12"
+    "guide": "https://distiller.com/spirits/hakushu-12",
+    "moreReviews": [
+      {
+        "id": "Gse31L2PLFs",
+        "author": "Eldar Urazaliev",
+        "title": "Hakushu 12 лет,  японский премиум"
+      }
+    ]
   },
   {
     "n": "Connemara Peated Single Malt",
@@ -1976,7 +2200,14 @@ const P=[
       }
     ],
     "taste": ["smoke", "sweet", "fruit", "vanilla", "wood"],
-    "guide": "https://distiller.com/spirits/connemara-peat-single-malt"
+    "guide": "https://distiller.com/spirits/connemara-peat-single-malt",
+    "moreReviews": [
+      {
+        "id": "1mxsaynqp_U",
+        "author": "No Nonsense Whisky",
+        "title": "Connemara Peated Single Malt | No Nonsense Whisky #208"
+      }
+    ]
   },
   {
     "n": "Cragganmore 12",
@@ -2003,7 +2234,14 @@ const P=[
       }
     ],
     "taste": ["smoke", "sweet", "fruit", "vanilla", "wood"],
-    "guide": "https://distiller.com/spirits/cragganmore-12-year-old"
+    "guide": "https://distiller.com/spirits/cragganmore-12-year-old",
+    "moreReviews": [
+      {
+        "id": "JvWNRJWpKAA",
+        "author": "Whisky Dram",
+        "title": "Виски обзор CRAGGANMORE-12 years"
+      }
+    ]
   },
   {
     "n": "Jack Daniel’s",
@@ -2035,7 +2273,14 @@ const P=[
       }
     ],
     "taste": ["smoke", "sweet", "spice", "vanilla", "wood"],
-    "guide": "https://distiller.com/spirits/jack-daniel-s-old-no-7"
+    "guide": "https://distiller.com/spirits/jack-daniel-s-old-no-7",
+    "moreReviews": [
+      {
+        "id": "BfoPkJtEveM",
+        "author": "Белгородский винокур II",
+        "title": "Дегустация: Jack Daniel’s №7, Ballantine’s Finest, Chivas Regal"
+      }
+    ]
   },
   {
     "n": "Jack Daniel’s Single Barrel",
@@ -2052,7 +2297,14 @@ const P=[
     },
     "pron": "Джэк Дэ́ниэлз Си́нгл Бэ́рэл",
     "taste": ["sweet", "vanilla", "wood"],
-    "guide": "https://distiller.com/spirits/jack-daniel-s-single-barrel"
+    "guide": "https://distiller.com/spirits/jack-daniel-s-single-barrel",
+    "moreReviews": [
+      {
+        "id": "kPXyjt3tv-w",
+        "author": "No Nonsense Whisky",
+        "title": "Jack Daniel's Single Barrel Select | No Nonsense Whisky #248"
+      }
+    ]
   },
   {
     "n": "Tullamore D.E.W. 18",
@@ -2077,7 +2329,14 @@ const P=[
     ],
     "tasteUrl": "https://decanter.ru/product/tullamore-dew-18-years-old-id82401",
     "taste": ["sweet", "fruit", "spice", "vanilla", "wood"],
-    "guide": "https://distiller.com/spirits/tullamore-d-e-w-18-year-single-malt"
+    "guide": "https://distiller.com/spirits/tullamore-d-e-w-18-year-single-malt",
+    "moreReviews": [
+      {
+        "id": "P-qtUUVyXdI",
+        "author": "Whiskey Vault",
+        "title": "Whiskey Review: Tullamore D.E.W. 18 Year Old Single Malt Whiskey + Bushmills Black Bush Comparison"
+      }
+    ]
   },
   {
     "n": "Tullamore D.E.W. 10 Single Malt",
@@ -2090,7 +2349,12 @@ const P=[
     "status": "OutOfStock",
     "pron": "Та́ламор Дью тен Си́нгл Молт",
     "taste": ["fruit"],
-    "tasteUrl": "https://distiller.com/spirits/tullamore-dew-10-year-single-malt"
+    "tasteUrl": "https://distiller.com/spirits/tullamore-dew-10-year-single-malt",
+    "review": {
+      "id": "d_dF0QXLGow",
+      "author": "Straight Talk Whiskey",
+      "title": "Whiskey Review 7 - Tullamore Dew 10 Year Single Malt"
+    }
   },
   {
     "n": "Torabhaig",
@@ -2107,7 +2371,14 @@ const P=[
       "title": "Torabhaig Single Malt Review"
     },
     "pron": "Торава́йг",
-    "taste": ["smoke", "sweet", "fruit", "spice", "vanilla", "wood", "sea"]
+    "taste": ["smoke", "sweet", "fruit", "spice", "vanilla", "wood", "sea"],
+    "moreReviews": [
+      {
+        "id": "3D4yczxsU6o",
+        "author": "No Nonsense Whisky",
+        "title": "Torabhaig Allt Gleann Batch Strength"
+      }
+    ]
   },
   {
     "n": "Laizhou Single Malt",
@@ -2126,7 +2397,14 @@ const P=[
       "title": "China’s Laizhou Distillery – Single Malts That Shocked Me!"
     },
     "pron": "Лайчжо́у Си́нгл Молт",
-    "taste": ["sweet", "fruit", "spice"]
+    "taste": ["sweet", "fruit", "spice"],
+    "moreReviews": [
+      {
+        "id": "-msp5iEky7E",
+        "author": "Back for the Whisky",
+        "title": "Lazhiou Chinese Single Malt Whisky Online Tasting Review"
+      }
+    ]
   },
   {
     "n": "Royal Ranthambore",
@@ -2144,7 +2422,14 @@ const P=[
     },
     "pron": "Ро́йал Рантхамбо́р",
     "taste": ["smoke", "sweet", "fruit", "spice", "vanilla"],
-    "guide": "https://www.whiskybase.com/whiskies/whisky/254991/royal-ranthambore-heritage-collection"
+    "guide": "https://www.whiskybase.com/whiskies/whisky/254991/royal-ranthambore-heritage-collection",
+    "moreReviews": [
+      {
+        "id": "NGJB9bdDY8U",
+        "author": "Canuck Whisky",
+        "title": "Royal Ranthambore Whisky | Hindi Review | India’s Regal Blend? 🥃 | From the makers of Rampur"
+      }
+    ]
   },
   {
     "n": "Chivas Regal 12",
@@ -2180,7 +2465,14 @@ const P=[
       }
     ],
     "taste": ["sweet", "fruit", "vanilla"],
-    "guide": "https://distiller.com/spirits/chivas-regal-12-year-old"
+    "guide": "https://distiller.com/spirits/chivas-regal-12-year-old",
+    "moreReviews": [
+      {
+        "id": "3sfLZ2catsc",
+        "author": "Whisky.com",
+        "title": "Whisky Review/Tasting: Chivas 12 years"
+      }
+    ]
   },
   {
     "n": "Teeling Whiskey",
@@ -2198,7 +2490,14 @@ const P=[
       "title": "Whiskey Review/Tasting: Teeling - The Spirit of Dublin"
     },
     "pron": "Ти́линг Уи́ски",
-    "taste": ["sweet", "fruit", "spice", "vanilla", "wood"]
+    "taste": ["sweet", "fruit", "spice", "vanilla", "wood"],
+    "moreReviews": [
+      {
+        "id": "TBawnEOZUd0",
+        "author": "Whiskey4Breakfast with Ronan",
+        "title": "Teeling Small Batch | Irish Whiskey Reviews"
+      }
+    ]
   },
   {
     "n": "Jim Beam",
@@ -2217,7 +2516,14 @@ const P=[
     },
     "pron": "Джим Бим",
     "taste": ["spice", "wood"],
-    "guide": "https://distiller.com/spirits/jim-beam-white-label"
+    "guide": "https://distiller.com/spirits/jim-beam-white-label",
+    "moreReviews": [
+      {
+        "id": "6CQUu6_VOl4",
+        "author": "Whisky reviews English",
+        "title": "Jim Beam Bourbon Whiskey review"
+      }
+    ]
   },
   {
     "n": "Jim Beam Double Oak",
@@ -2234,7 +2540,22 @@ const P=[
     },
     "pron": "Джим Бим Да́бл Оук",
     "taste": ["sweet", "spice", "vanilla", "wood"],
-    "guide": "https://distiller.com/spirits/jim-beam-double-oak"
+    "guide": "https://distiller.com/spirits/jim-beam-double-oak",
+    "moreReviews": [
+      {
+        "id": "kvPtcM5Yk4Y",
+        "author": "No Nonsense Whisky",
+        "title": "Jim Beam Double Oak | No Nonsense Whisky #130"
+      }
+    ],
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-jim-beam-double-oak-kentucky-straight-bourbon-07l/",
+        "price": 4412,
+        "status": "InStock",
+        "date": "2026-12-26"
+      }
+    ]
   },
   {
     "n": "Jim Beam Black Triple Aged",
@@ -2246,7 +2567,12 @@ const P=[
     "price": 4260,
     "status": "BackOrder",
     "pron": "Джим Бим Блэк Три́пл Эйджд",
-    "taste": ["sweet", "fruit", "spice", "vanilla", "wood"]
+    "taste": ["sweet", "fruit", "spice", "vanilla", "wood"],
+    "review": {
+      "id": "qKZAWvb5OpU",
+      "author": "КОКТЕЙЛЬ ТВ Напитки всего мира",
+      "title": "Виски Jim Beam Black Triple Aged"
+    }
   },
   {
     "n": "The Singleton 12",
@@ -2263,7 +2589,14 @@ const P=[
       "title": "Шотландский виски Singleton 12 Dufftown, вы рыбов продаете? Обзор 18+"
     },
     "pron": "Зэ Си́нглтон твэлв",
-    "taste": ["sweet", "fruit", "wood"]
+    "taste": ["sweet", "fruit", "wood"],
+    "moreReviews": [
+      {
+        "id": "YlcnWqks0mY",
+        "author": "АлкоТренер",
+        "title": "Чи актуальний Singleton of Dufftown 12 в 2026 році?"
+      }
+    ]
   },
   {
     "n": "The Singleton of Dufftown 17 Special Release",
@@ -2280,7 +2613,14 @@ const P=[
     },
     "pron": "Зэ Си́нглтон ов Да́фтаун сэвэнти́н Спэ́шэл Рили́с",
     "taste": ["sweet", "fruit", "spice"],
-    "guide": "https://distiller.com/spirits/the-singleton-of-dufftown-17-year-2020-special-release"
+    "guide": "https://distiller.com/spirits/the-singleton-of-dufftown-17-year-2020-special-release",
+    "moreReviews": [
+      {
+        "id": "kaWH0S4q5ew",
+        "author": "WhiskyJason",
+        "title": "The Singleton of Dufftown aged 17 years Diageo Special Release 2020 Whisky Review from WhiskyJason"
+      }
+    ]
   },
   {
     "n": "Glen Moray 12",
@@ -2304,7 +2644,14 @@ const P=[
       }
     ],
     "taste": ["sweet", "fruit"],
-    "guide": "https://distiller.com/spirits/glen-moray-12-year-elgin-heritage"
+    "guide": "https://distiller.com/spirits/glen-moray-12-year-elgin-heritage",
+    "moreReviews": [
+      {
+        "id": "oObGZ9tQPSU",
+        "author": "McIntyre's Malts",
+        "title": "Glen Moray 12 | Whisky Tasting & Review"
+      }
+    ]
   },
   {
     "n": "Glenfarclas 16",
@@ -2320,7 +2667,14 @@ const P=[
       "title": "Glenfarclas 16 Years | Whisky Review"
     },
     "pron": "Гленфа́рклас сиксти́н",
-    "taste": ["sweet", "fruit", "spice", "wood"]
+    "taste": ["sweet", "fruit", "spice", "wood"],
+    "moreReviews": [
+      {
+        "id": "-IV3YpmnQkY",
+        "author": "The Cask Connoisseur",
+        "title": "Glenfarclas 16-Year-Old Whisky Review: Dark, Rich & Spicy!"
+      }
+    ]
   },
   {
     "n": "Benriach The Original Ten",
@@ -2345,7 +2699,14 @@ const P=[
       }
     ],
     "taste": ["sweet", "fruit", "spice", "wood"],
-    "guide": "https://distiller.com/spirits/benriach-the-original-ten"
+    "guide": "https://distiller.com/spirits/benriach-the-original-ten",
+    "moreReviews": [
+      {
+        "id": "8xhPNZBQHeQ",
+        "author": "Марс Клуб. Обзоры на алкоголь",
+        "title": "Шотландский Виски BenRiach  10 YO"
+      }
+    ]
   },
   {
     "n": "Auchroisk Octave",
@@ -2389,7 +2750,14 @@ const P=[
     },
     "pron": "Кавала́н Со́лист Фи́но Шэ́ри Каск",
     "taste": ["sweet", "fruit", "spice", "sea"],
-    "guide": "https://distiller.com/spirits/kavalan-solist-fino-cask-strength"
+    "guide": "https://distiller.com/spirits/kavalan-solist-fino-cask-strength",
+    "moreReviews": [
+      {
+        "id": "FyfAQB6G7nE",
+        "author": "Top Shelf Whisky",
+        "title": "Kavalan Fino Sherry: # 668"
+      }
+    ]
   },
   {
     "n": "Kavalan Solist Port Cask 58,6%",
@@ -2409,7 +2777,14 @@ const P=[
     "pron": "Кавала́н Со́лист Порт Каск",
     "tasteUrl": "https://decanter.ru/product/kavalan-solist-port-cask-single-cask-strength-58-6-id192346",
     "taste": ["fruit", "spice"],
-    "guide": "https://distiller.com/spirits/kavalan-solist-port-single-cask-strength"
+    "guide": "https://distiller.com/spirits/kavalan-solist-port-single-cask-strength",
+    "moreReviews": [
+      {
+        "id": "GgHr62uGQdA",
+        "author": "JasonWhiskyWise",
+        "title": "Kavalan Solist Port Cask Review #36"
+      }
+    ]
   },
   {
     "n": "Ballantine’s",
@@ -2434,9 +2809,22 @@ const P=[
         "was": 1949.99,
         "date": "2026-12-26",
         "until": "2027-01-02T00:00:00+03:00"
+      },
+      {
+        "url": "https://vinoteki.ru/product/viski-ballantines-finest-07l/",
+        "price": 2125,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
-    "guide": "https://distiller.com/spirits/ballantines-finest"
+    "guide": "https://distiller.com/spirits/ballantines-finest",
+    "moreReviews": [
+      {
+        "id": "v4Z5LVsHvVs",
+        "author": "Whisky Lock",
+        "title": "Ballantine's Finest Re review - Whisky Review 257"
+      }
+    ]
   },
   {
     "n": "Ballantine’s Shawna X",
@@ -2448,7 +2836,12 @@ const P=[
     "price": 2910,
     "status": "OutOfStock",
     "pron": "Бэ́лэнтайнз Шо́на Экс",
-    "taste": ["sweet", "fruit", "spice", "vanilla"]
+    "taste": ["sweet", "fruit", "spice", "vanilla"],
+    "review": {
+      "id": "gzkmIPCG9jY",
+      "author": "Douglas Bessa na Companhia da Bebida",
+      "title": "87-1 Review - Whisky Diversos 10 – Ballantine’s Finest - Shawna X - Companhia da Bebida"
+    }
   },
   {
     "n": "Nikka Coffey Grain",
@@ -2467,7 +2860,14 @@ const P=[
     "pron": "Ни́кка Ко́фи Грэйн",
     "tasteUrl": "https://decanter.ru/product/nikka-coffey-grain-id13015",
     "taste": ["sweet", "fruit", "spice", "wood"],
-    "guide": "https://distiller.com/spirits/nikka-coffey-grain-whisky"
+    "guide": "https://distiller.com/spirits/nikka-coffey-grain-whisky",
+    "moreReviews": [
+      {
+        "id": "ePZ5pocBGq4",
+        "author": "Kanpai Planet",
+        "title": "Nikka Coffey Grain vs Nikka Coffey Malt REVIEW"
+      }
+    ]
   },
   {
     "n": "Stairsneach 5",
@@ -2479,7 +2879,12 @@ const P=[
     "price": 3999.99,
     "pron": "Ста́ршнях файв",
     "tasteUrl": "https://krd.vinotheque.ru/catalog/krepkiy_alkogol/viski/viski_islay_stairsneach_5_let_0_7_l/",
-    "taste": ["smoke", "sea"]
+    "taste": ["smoke", "sea"],
+    "review": {
+      "id": "et9d-OXWYvg",
+      "author": "Собрание бутылок",
+      "title": "Stairsneach - Caol Ila. Когда все хорошо \"проклеено\" (и вкусно!)"
+    }
   },
   {
     "n": "Caol Ila 12",
@@ -2505,7 +2910,14 @@ const P=[
       }
     ],
     "taste": ["smoke", "sweet", "fruit", "sea"],
-    "guide": "https://distiller.com/spirits/caol-ila-12-year-old"
+    "guide": "https://distiller.com/spirits/caol-ila-12-year-old",
+    "moreReviews": [
+      {
+        "id": "7PofPbCQ_jI",
+        "author": "Whiskey Vault",
+        "title": "The Whisk(e)y Vault - Episode 31 -  Caol Ila 12 Year Old"
+      }
+    ]
   },
   {
     "n": "Jura Winter Edition",
@@ -2529,7 +2941,14 @@ const P=[
       }
     ],
     "taste": ["sweet", "fruit", "spice", "vanilla"],
-    "guide": "https://distiller.com/spirits/jura-winter-edition"
+    "guide": "https://distiller.com/spirits/jura-winter-edition",
+    "moreReviews": [
+      {
+        "id": "KKUiXExVHsw",
+        "author": "Scotch Sunday Whisky Reviews",
+        "title": "Jura Winter Edition"
+      }
+    ]
   },
   {
     "n": "Jura Journey",
@@ -2554,7 +2973,14 @@ const P=[
       }
     ],
     "taste": ["smoke", "sweet", "fruit"],
-    "guide": "https://distiller.com/spirits/jura-journey"
+    "guide": "https://distiller.com/spirits/jura-journey",
+    "moreReviews": [
+      {
+        "id": "5HQIBldeZso",
+        "author": "No Nonsense Whisky",
+        "title": "Jura Journey | No Nonsense Whisky #306"
+      }
+    ]
   },
   {
     "n": "Jura Gagarin",
@@ -2589,7 +3015,14 @@ const P=[
       }
     ],
     "taste": ["sweet", "fruit", "spice", "wood"],
-    "guide": "https://distiller.com/spirits/tomintoul-10-year"
+    "guide": "https://distiller.com/spirits/tomintoul-10-year",
+    "moreReviews": [
+      {
+        "id": "jSWf21432-Q",
+        "author": "Whisky Bloke",
+        "title": "Tomintoul 10 Whisky Review"
+      }
+    ]
   },
   {
     "n": "Edradour 10",
@@ -2618,7 +3051,14 @@ const P=[
       }
     ],
     "taste": ["sweet", "fruit", "spice", "vanilla"],
-    "guide": "https://distiller.com/spirits/edradour-10"
+    "guide": "https://distiller.com/spirits/edradour-10",
+    "moreReviews": [
+      {
+        "id": "8aBlXYWHnmw",
+        "author": "Scotch 4 Dummies",
+        "title": "Edradour 10 Year Highland Single Malt Scotch Whisky Review #104"
+      }
+    ]
   },
   {
     "n": "M&H",
@@ -2636,7 +3076,14 @@ const P=[
     },
     "pron": "Эм энд Эйч",
     "taste": ["sweet", "fruit", "spice", "vanilla", "wood"],
-    "guide": "https://distiller.com/spirits/milk-honey-classic-single-malt"
+    "guide": "https://distiller.com/spirits/milk-honey-classic-single-malt",
+    "moreReviews": [
+      {
+        "id": "G84d-2TTkbU",
+        "author": "Whisky.com",
+        "title": "M&H Classic"
+      }
+    ]
   },
   {
     "n": "Bell’s",
@@ -2654,7 +3101,14 @@ const P=[
     },
     "pron": "Бэлз",
     "taste": ["smoke", "fruit", "spice", "wood"],
-    "guide": "https://distiller.com/spirits/bell-s-original"
+    "guide": "https://distiller.com/spirits/bell-s-original",
+    "moreReviews": [
+      {
+        "id": "WscnwLJ3OTg",
+        "author": "Мир Качественного Алкоголя",
+        "title": "Виски Bells Original Обзор. Лучший виски к Новому Году!"
+      }
+    ]
   },
   {
     "n": "Hudson Baby Bourbon",
@@ -2673,7 +3127,14 @@ const P=[
     "pron": "Ха́дсон Бэ́йби Бёрбон",
     "tasteUrl": "https://decanter.ru/product/hudson-baby-bourbon-id135757",
     "taste": ["smoke", "sweet", "wood"],
-    "guide": "https://distiller.com/spirits/hudson-baby-bourbon"
+    "guide": "https://distiller.com/spirits/hudson-baby-bourbon",
+    "moreReviews": [
+      {
+        "id": "JpbHaNGV3fk",
+        "author": "Whisky Lock",
+        "title": "Hudson Baby Bourbon - Whisky Review 115"
+      }
+    ]
   },
   {
     "n": "Hudson Manhattan Rye",
@@ -2692,7 +3153,14 @@ const P=[
     "pron": "Ха́дсон Манхэ́тэн Рай",
     "tasteUrl": "https://decanter.ru/product/hudson-manhattan-rye-id135756",
     "taste": ["spice"],
-    "guide": "https://distiller.com/spirits/hudson-manhattan-rye-2"
+    "guide": "https://distiller.com/spirits/hudson-manhattan-rye-2",
+    "moreReviews": [
+      {
+        "id": "36hdwnOd8as",
+        "author": "Everything Whiskey",
+        "title": "Hudson Manhattan Rye Review: Everything Whiskey"
+      }
+    ]
   },
   {
     "n": "Wolfburn Morven",
@@ -2710,7 +3178,22 @@ const P=[
     "pron": "Ву́лфбёрн Мо́рвэн",
     "taste": ["smoke", "sweet", "fruit", "spice", "vanilla", "wood", "sea"],
     "tasteUrl": "https://wolfburn.com/pages/frequently-asked-questions",
-    "guide": "https://distiller.com/spirits/wolfburn-morven"
+    "guide": "https://distiller.com/spirits/wolfburn-morven",
+    "moreReviews": [
+      {
+        "id": "dT4OIhVDGOg",
+        "author": "Scotch 4 Dummies",
+        "title": "🥃 Wolfburn Morven  -  Highland Single Malt Scotch Whisky Review #154"
+      }
+    ],
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-wolfburn-morven-lightly-peated-single-malt-highland-in-gift-box-07l/",
+        "price": 6588,
+        "status": "InStock",
+        "date": "2026-12-26"
+      }
+    ]
   },
   {
     "n": "Wolfburn Langskip",
@@ -2735,7 +3218,14 @@ const P=[
       }
     ],
     "taste": ["fruit"],
-    "guide": "https://distiller.com/spirits/wolfburn-langskip"
+    "guide": "https://distiller.com/spirits/wolfburn-langskip",
+    "moreReviews": [
+      {
+        "id": "OCzCndZMz5E",
+        "author": "No Nonsense Whisky",
+        "title": "Wolfburn Langskip | No Nonsense Whisky #316"
+      }
+    ]
   },
   {
     "n": "Tomatin 14 Port Cask",
@@ -2753,7 +3243,14 @@ const P=[
     },
     "pron": "Тома́тин форти́н Порт Каск",
     "taste": ["fruit"],
-    "guide": "https://distiller.com/spirits/tomatin-14-year"
+    "guide": "https://distiller.com/spirits/tomatin-14-year",
+    "moreReviews": [
+      {
+        "id": "TIadMyEI18U",
+        "author": "Whiskey Vault",
+        "title": "Tomatin 14yr Port Wood Single Malt"
+      }
+    ]
   },
   {
     "n": "Tomatin 12",
@@ -2782,7 +3279,14 @@ const P=[
       }
     ],
     "taste": ["fruit"],
-    "guide": "https://distiller.com/spirits/tomatin-12-year"
+    "guide": "https://distiller.com/spirits/tomatin-12-year",
+    "moreReviews": [
+      {
+        "id": "osZYwxysHF8",
+        "author": "Whisky Lock",
+        "title": "Tomatin 12 - Whisky Review 262"
+      }
+    ]
   },
   {
     "n": "Bladnoch Samsara",
@@ -2806,7 +3310,14 @@ const P=[
       }
     ],
     "taste": ["sweet", "fruit", "vanilla"],
-    "guide": "https://distiller.com/spirits/bladnoch-samsara"
+    "guide": "https://distiller.com/spirits/bladnoch-samsara",
+    "moreReviews": [
+      {
+        "id": "x216ygVABnY",
+        "author": "Whiskey Colin",
+        "title": "Bladnoch Scotch Samsara Tasting!"
+      }
+    ]
   },
   {
     "n": "Craigellachie",
@@ -2831,7 +3342,14 @@ const P=[
       }
     ],
     "taste": ["smoke", "sweet", "fruit", "spice", "vanilla", "sea"],
-    "guide": "https://distiller.com/spirits/craigellachie-13"
+    "guide": "https://distiller.com/spirits/craigellachie-13",
+    "moreReviews": [
+      {
+        "id": "sIiOrt3OOeQ",
+        "author": "Whiskey is a Journey",
+        "title": "Sip It or Skip It: Craigellachie 13 Single Malt Scotch Whisky"
+      }
+    ]
   },
   {
     "n": "Benromach 10",
@@ -2849,7 +3367,14 @@ const P=[
     },
     "pron": "Бенро́мах тен",
     "taste": ["smoke", "sweet", "fruit", "spice", "wood"],
-    "guide": "https://distiller.com/spirits/benromach-10-years-old"
+    "guide": "https://distiller.com/spirits/benromach-10-years-old",
+    "moreReviews": [
+      {
+        "id": "AG4N7oL21Gw",
+        "author": "McIntyre's Malts",
+        "title": "Is BENROMACH 10 a SUBSTITUTE for SPRINGBANK?"
+      }
+    ]
   },
   {
     "n": "Port Charlotte 10",
@@ -2875,7 +3400,14 @@ const P=[
       }
     ],
     "taste": ["smoke", "sweet", "fruit", "spice", "vanilla", "sea"],
-    "guide": "https://distiller.com/spirits/port-charlotte-10-year"
+    "guide": "https://distiller.com/spirits/port-charlotte-10-year",
+    "moreReviews": [
+      {
+        "id": "lROJd_-kP-c",
+        "author": "Whisky.com",
+        "title": "Port Charlotte 10 years"
+      }
+    ]
   },
   {
     "n": "Bruichladdich The Classic Laddie Scottish Barley",
@@ -2900,7 +3432,14 @@ const P=[
       }
     ],
     "taste": ["sweet", "fruit", "spice", "wood", "sea"],
-    "guide": "https://distiller.com/spirits/bruichladdich-the-classic-laddie"
+    "guide": "https://distiller.com/spirits/bruichladdich-the-classic-laddie",
+    "moreReviews": [
+      {
+        "id": "UV5AG4uU304",
+        "author": "Whisky.com",
+        "title": "Bruichladdich The Classic Laddie | Whisky Review"
+      }
+    ]
   },
   {
     "n": "Glen Deveron 16",
@@ -2918,7 +3457,14 @@ const P=[
     "pron": "Глен Дэ́вэрон сиксти́н",
     "taste": ["smoke", "fruit", "spice", "wood"],
     "tasteUrl": "https://distiller.com/spirits/glen-deveron-16-year",
-    "guide": "https://distiller.com/spirits/glen-deveron-16-year"
+    "guide": "https://distiller.com/spirits/glen-deveron-16-year",
+    "moreReviews": [
+      {
+        "id": "z6G_aQNv1hg",
+        "author": "JasonWhiskyWise",
+        "title": "Glen Deveron 16 Year Old Review #4"
+      }
+    ]
   },
   {
     "n": "Kemlya",
@@ -2942,7 +3488,14 @@ const P=[
         "status": "InStock"
       }
     ],
-    "taste": ["fruit", "spice", "wood"]
+    "taste": ["fruit", "spice", "wood"],
+    "moreReviews": [
+      {
+        "id": "bnmzKSLzYoY",
+        "author": "Гос с Юга",
+        "title": "Виски \"Кемля\". А за чем?"
+      }
+    ]
   },
   {
     "n": "Penderyn Myth",
@@ -2959,7 +3512,14 @@ const P=[
     },
     "pron": "Пенде́рин Миф",
     "taste": ["sweet", "fruit", "wood"],
-    "guide": "https://distiller.com/spirits/penderyn-myth"
+    "guide": "https://distiller.com/spirits/penderyn-myth",
+    "moreReviews": [
+      {
+        "id": "mFw7lBCQC5Q",
+        "author": "The Single Malt Review",
+        "title": "Penderyn 'Myth': The Single Malt Review Episode 84"
+      }
+    ]
   },
   {
     "n": "Tullibardine 500 Sherry Finish",
@@ -2990,7 +3550,14 @@ const P=[
       }
     ],
     "taste": ["sweet", "fruit", "spice"],
-    "guide": "https://distiller.com/spirits/tullibardine-500-sherry-finish"
+    "guide": "https://distiller.com/spirits/tullibardine-500-sherry-finish",
+    "moreReviews": [
+      {
+        "id": "K4VHNb95EBI",
+        "author": "Whisky.com",
+        "title": "Tullibardine 500 Sherry Cask Finish | Whisky Review"
+      }
+    ]
   },
   {
     "n": "Inchgower 14",
@@ -3007,7 +3574,14 @@ const P=[
     },
     "pron": "Инчга́уэр форти́н",
     "taste": ["sweet", "fruit", "spice"],
-    "guide": "https://distiller.com/spirits/inchgower-14-year-flora-fauna"
+    "guide": "https://distiller.com/spirits/inchgower-14-year-flora-fauna",
+    "moreReviews": [
+      {
+        "id": "V21hsdt_CiI",
+        "author": "Whiskey Novice",
+        "title": "Inchgower 14 review #284 with The Whiskey Novice"
+      }
+    ]
   },
   {
     "n": "Hatozaki",
@@ -3024,7 +3598,22 @@ const P=[
     },
     "pron": "Хатодза́ки",
     "taste": ["smoke", "sweet", "fruit", "spice", "wood"],
-    "guide": "https://distiller.com/spirits/hatozaki-japanese-blended-whisky"
+    "guide": "https://distiller.com/spirits/hatozaki-japanese-blended-whisky",
+    "moreReviews": [
+      {
+        "id": "zvpkT_MUM-k",
+        "author": "Top Shelfs Reviews",
+        "title": "Reviewing Hatozaki Japanese Whisky"
+      }
+    ],
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-hatozaki-07l/",
+        "price": 3973,
+        "status": "InStock",
+        "date": "2026-12-26"
+      }
+    ]
   },
   {
     "n": "Aerstone Sea Cask 10",
@@ -3042,7 +3631,14 @@ const P=[
     },
     "pron": "Э́рстоун Си Каск тен",
     "taste": ["sweet", "vanilla", "wood", "sea"],
-    "guide": "https://distiller.com/spirits/aerstone-sea-cask"
+    "guide": "https://distiller.com/spirits/aerstone-sea-cask",
+    "moreReviews": [
+      {
+        "id": "H3724IspWJI",
+        "author": "Nivla's Nightcap Notes",
+        "title": "No. 73 - Aerstone 10 Sea Cask"
+      }
+    ]
   },
   {
     "n": "Grant’s 25",
@@ -3055,7 +3651,12 @@ const P=[
     "status": "OutOfStock",
     "pron": "Грэнтс твэ́нти файв",
     "taste": ["smoke", "spice"],
-    "tasteUrl": "https://www.diffordsguide.com/beer-wine-spirits/3783/william-grants-25-year-old"
+    "tasteUrl": "https://www.diffordsguide.com/beer-wine-spirits/3783/william-grants-25-year-old",
+    "review": {
+      "id": "ix0hfzfPCRQ",
+      "author": "TheBlendedDram",
+      "title": "Whisky Verkostung des \"Grant's 25 Jahre\""
+    }
   },
   {
     "n": "Balblair",
@@ -3081,7 +3682,14 @@ const P=[
       }
     ],
     "taste": ["sweet", "fruit", "spice", "vanilla"],
-    "guide": "https://distiller.com/spirits/balblair-12-year"
+    "guide": "https://distiller.com/spirits/balblair-12-year",
+    "moreReviews": [
+      {
+        "id": "0SAvLunS3xo",
+        "author": "Gwhisky",
+        "title": "Best in Class? | Balblair 12 REVIEW"
+      }
+    ]
   },
   {
     "n": "Dalwhinnie 15",
@@ -3105,7 +3713,14 @@ const P=[
       }
     ],
     "taste": ["sweet", "fruit", "spice"],
-    "guide": "https://distiller.com/spirits/dalwhinnie-15-year"
+    "guide": "https://distiller.com/spirits/dalwhinnie-15-year",
+    "moreReviews": [
+      {
+        "id": "MgeMZOP1Bos",
+        "author": "Whisky.com",
+        "title": "Dalwhinnie 15 Years | Whisky Review"
+      }
+    ]
   },
   {
     "n": "Bunnahabhain Stiùireadair",
@@ -3129,7 +3744,14 @@ const P=[
       }
     ],
     "taste": ["sweet", "fruit", "spice", "vanilla", "sea"],
-    "guide": "https://distiller.com/spirits/bunnahabhain-stiuireadair"
+    "guide": "https://distiller.com/spirits/bunnahabhain-stiuireadair",
+    "moreReviews": [
+      {
+        "id": "mmQgkvmQ_Mg",
+        "author": "Whisky.com",
+        "title": "Whisky Review/Tasting: Bunnahabhain Stiùireadair"
+      }
+    ]
   },
   {
     "n": "anCnoc Peatheart",
@@ -3147,7 +3769,14 @@ const P=[
     },
     "pron": "Ано́к Питха́рт",
     "taste": ["smoke", "sweet", "fruit", "spice", "vanilla"],
-    "guide": "https://distiller.com/spirits/ancnoc-peatheart"
+    "guide": "https://distiller.com/spirits/ancnoc-peatheart",
+    "moreReviews": [
+      {
+        "id": "19e5zor3fDk",
+        "author": "Erik Wait Whisky Studies",
+        "title": "AnCnoc Peatheart Highland Single Malt Scotch Whisky VS Octomore 8.1 Islay Single Malt Scotch Whisky"
+      }
+    ]
   },
   {
     "n": "Nikka From the Barrel",
@@ -3164,7 +3793,22 @@ const P=[
     },
     "pron": "Ни́кка Фром зэ Бэ́рэл",
     "taste": ["smoke", "sweet", "fruit", "spice", "vanilla", "wood"],
-    "guide": "https://distiller.com/spirits/nikka-whisky-from-the-barrel"
+    "guide": "https://distiller.com/spirits/nikka-whisky-from-the-barrel",
+    "moreReviews": [
+      {
+        "id": "HG8WUFzcvjI",
+        "author": "thewhiskybothy",
+        "title": "ralfy review 961 - Nikka From The Barrel @51.4%vol (OSWA winner 2022)"
+      }
+    ],
+    "offers": [
+      {
+        "url": "https://vinoteki.ru/product/viski-nikka-from-the-barrel-in-gift-box-05l/",
+        "price": 5653,
+        "status": "InStock",
+        "date": "2026-12-26"
+      }
+    ]
   },
   {
     "n": "Super Nikka Rare Old",
@@ -3181,7 +3825,14 @@ const P=[
     },
     "pron": "Су́пэр Ни́кка Рэр Оулд",
     "taste": ["smoke", "sweet", "fruit", "spice", "wood"],
-    "guide": "https://distiller.com/spirits/nikka-super-rare-old"
+    "guide": "https://distiller.com/spirits/nikka-super-rare-old",
+    "moreReviews": [
+      {
+        "id": "o8BCZd_FL50",
+        "author": "The Single Malt Review",
+        "title": "Super Nikka Rare Old"
+      }
+    ]
   },
   {
     "n": "Nikka Taketsuru",
@@ -3207,7 +3858,14 @@ const P=[
       }
     ],
     "taste": ["sweet", "fruit", "spice"],
-    "guide": "https://distiller.com/spirits/nikka-taketsuru-pure-malt"
+    "guide": "https://distiller.com/spirits/nikka-taketsuru-pure-malt",
+    "moreReviews": [
+      {
+        "id": "Ly4RlVdddNk",
+        "author": "Primewhisky",
+        "title": "Nikka Taketsuru pure malt - review"
+      }
+    ]
   },
   {
     "n": "Johnnie Walker Red Label",
@@ -3243,7 +3901,14 @@ const P=[
       }
     ],
     "taste": ["smoke", "sweet", "spice", "vanilla"],
-    "guide": "https://distiller.com/spirits/johnnie-walker-red-label"
+    "guide": "https://distiller.com/spirits/johnnie-walker-red-label",
+    "moreReviews": [
+      {
+        "id": "0ASu0lSBX5M",
+        "author": "Liquid X",
+        "title": "Johnnie Walker Red Label reviewed by a mixologist. The most popular Scotch whisky."
+      }
+    ]
   },
   {
     "n": "Johnnie Walker Black Label",
@@ -3274,7 +3939,14 @@ const P=[
     ],
     "taste": ["smoke", "sweet", "fruit", "spice", "vanilla", "wood"],
     "tasteUrl": "https://www.johnniewalker.com/en/our-whisky/core-range/johnnie-walker-black-label",
-    "guide": "https://distiller.com/spirits/johnnie-walker-black"
+    "guide": "https://distiller.com/spirits/johnnie-walker-black",
+    "moreReviews": [
+      {
+        "id": "NeFvDSiGfI8",
+        "author": "Whisky Whereabouts",
+        "title": "Johnnie Walker Black Label Review - Is This Ubiquitous 12 Year Blended Scotch Worth Our Attention?"
+      }
+    ]
   },
   {
     "n": "Johnnie Walker Green Label",
@@ -3293,7 +3965,14 @@ const P=[
     "pron": "Джо́ни Уо́кер Грин Лэ́йбл",
     "taste": ["smoke", "wood"],
     "tasteUrl": "https://www.johnniewalker.com/en-hk/our-whisky/core-range/johnnie-walker-green-label",
-    "guide": "https://distiller.com/spirits/johnnie-walker-green-label-15-year"
+    "guide": "https://distiller.com/spirits/johnnie-walker-green-label-15-year",
+    "moreReviews": [
+      {
+        "id": "EswZp5cvi3I",
+        "author": "McIntyre's Malts",
+        "title": "Single Malt NERD tries JOHNNIE WALKER GREEN for the FIRST TIME"
+      }
+    ]
   },
   {
     "n": "Natterjack Irish Whiskey",
@@ -3318,7 +3997,14 @@ const P=[
       }
     ],
     "taste": ["sweet", "fruit", "spice", "vanilla", "wood"],
-    "guide": "https://distiller.com/spirits/natterjack-irish-whiskey"
+    "guide": "https://distiller.com/spirits/natterjack-irish-whiskey",
+    "moreReviews": [
+      {
+        "id": "9H7ybSodqGw",
+        "author": "Whiskey Pop",
+        "title": "NEW IRISH WHISKEY Done Differently - NatterJack Review"
+      }
+    ]
   },
   {
     "n": "Natterjack The Mistake",
@@ -3336,7 +4022,14 @@ const P=[
     },
     "pron": "Нэ́тэрджэк Зэ Мистэ́йк",
     "taste": ["sweet", "wood"],
-    "tasteUrl": "https://www.natterjack.com/whiskey"
+    "tasteUrl": "https://www.natterjack.com/whiskey",
+    "moreReviews": [
+      {
+        "id": "DSPCX94tGLU",
+        "author": "Caldo Whisky Bar",
+        "title": "Natterjack Irish Whiskey The Mistake - 🥃 „Грешката“, която стана легенда?"
+      }
+    ]
   },
   {
     "n": "Cutty Sark 12",
@@ -3360,7 +4053,14 @@ const P=[
       }
     ],
     "taste": ["smoke", "sweet", "vanilla"],
-    "guide": "https://distiller.com/spirits/cutty-sark-12-year"
+    "guide": "https://distiller.com/spirits/cutty-sark-12-year",
+    "moreReviews": [
+      {
+        "id": "bybLxusN-IY",
+        "author": "Mr.Randy's Wine & Spirits",
+        "title": "Revisited Cutty Sark 12 year Blended Scotch Final Pour"
+      }
+    ]
   },
   {
     "n": "Narach",
@@ -3377,7 +4077,14 @@ const P=[
     },
     "pron": "На́рач",
     "tasteUrl": "https://www.narochdistillery.by/produkciya/viski/90-narach-odnosolodovyj/",
-    "taste": ["fruit", "spice"]
+    "taste": ["fruit", "spice"],
+    "moreReviews": [
+      {
+        "id": "ENog5SYHFYE",
+        "author": "Alcopanorama",
+        "title": "NARACH SINGLE MALT FROM BELARUS"
+      }
+    ]
   },
   {
     "n": "Old Clark",
@@ -3403,7 +4110,14 @@ const P=[
     },
     "pron": "Ардбе́г Кори́врэкан",
     "taste": ["smoke", "sweet", "fruit", "spice", "sea"],
-    "guide": "https://distiller.com/spirits/ardbeg-corryvreckan"
+    "guide": "https://distiller.com/spirits/ardbeg-corryvreckan",
+    "moreReviews": [
+      {
+        "id": "rT0GFQVfTPc",
+        "author": "Whiskey is a Journey",
+        "title": "Ardbeg Corryvreckan: Single Malt Scotch Whisky"
+      }
+    ]
   },
   {
     "n": "White Horse",
@@ -3420,7 +4134,14 @@ const P=[
     },
     "pron": "Уайт Хорс",
     "taste": ["smoke", "sweet"],
-    "guide": "https://distiller.com/spirits/white-horse"
+    "guide": "https://distiller.com/spirits/white-horse",
+    "moreReviews": [
+      {
+        "id": "h389nxStNsw",
+        "author": "Whisky Lovers Society",
+        "title": "White horse blended scotch whisky budget review"
+      }
+    ]
   },
   {
     "n": "Laphroaig Quarter Cask",
@@ -3444,7 +4165,14 @@ const P=[
       }
     ],
     "taste": ["smoke", "sweet", "fruit", "vanilla"],
-    "guide": "https://distiller.com/spirits/laphroaig-quarter-cask"
+    "guide": "https://distiller.com/spirits/laphroaig-quarter-cask",
+    "moreReviews": [
+      {
+        "id": "vOrVxFYYCAE",
+        "author": "Whisky.com",
+        "title": "Laphroaig Quarter Cask | Whisky Review"
+      }
+    ]
   },
   {
     "n": "Bowmore 15",
@@ -3468,7 +4196,14 @@ const P=[
       }
     ],
     "taste": ["smoke", "sweet", "fruit"],
-    "guide": "https://distiller.com/spirits/bowmore-15"
+    "guide": "https://distiller.com/spirits/bowmore-15",
+    "moreReviews": [
+      {
+        "id": "0jUml7nC6hk",
+        "author": "The Single Malt Review",
+        "title": "Bowmore 15 Years Old Sherry Finished"
+      }
+    ]
   },
   {
     "n": "Talisker Dark Storm",
@@ -3487,7 +4222,14 @@ const P=[
     "pron": "Та́лискер Дарк Сторм",
     "taste": ["smoke", "sweet", "fruit", "spice"],
     "tasteUrl": "https://www.diffordsguide.com/beer-wine-spirits/5329/talisker-dark-storm",
-    "guide": "https://distiller.com/spirits/talisker-dark-storm"
+    "guide": "https://distiller.com/spirits/talisker-dark-storm",
+    "moreReviews": [
+      {
+        "id": "pws6W5xSjrs",
+        "author": "Whisky.com",
+        "title": "Talisker Dark Storm | Whisky Review"
+      }
+    ]
   },
   {
     "n": "Talisker 57° North",
@@ -3507,7 +4249,14 @@ const P=[
     "pron": "Та́лискер фи́фти сэ́вэн дигри́з Норт",
     "taste": ["smoke", "sea"],
     "tasteUrl": "https://www.whiskymag.com/tastings/talisker-57-north/",
-    "guide": "https://distiller.com/spirits/talisker-57-north"
+    "guide": "https://distiller.com/spirits/talisker-57-north",
+    "moreReviews": [
+      {
+        "id": "m9MuaKDxIfk",
+        "author": "The Whisky Diaries",
+        "title": "Talisker 57° North Scotch Whisky review Single malt Scotch whisky tasting"
+      }
+    ]
   },
   {
     "n": "Glenmorangie Quinta Ruban 14",
@@ -3524,7 +4273,14 @@ const P=[
     },
     "pron": "Гленмо́ранджи Ки́нта Ру́бан форти́н",
     "taste": ["fruit", "spice", "wood"],
-    "guide": "https://distiller.com/spirits/glenmorangie-quinta-ruban-port-cask-finish-14-year"
+    "guide": "https://distiller.com/spirits/glenmorangie-quinta-ruban-port-cask-finish-14-year",
+    "moreReviews": [
+      {
+        "id": "2KAkYJrieEo",
+        "author": "Whiskey is a Journey",
+        "title": "Sip It or Skip It: Glenmorangie 14 The Quinta Ruban Single Malt Scotch Whisky"
+      }
+    ]
   },
   {
     "n": "Glenfiddich 21 Reserva Rum Cask Finish",
@@ -3542,7 +4298,14 @@ const P=[
     },
     "pron": "Гленфи́дих твэ́нти уан Резе́рва Рам Каск Фи́ниш",
     "taste": ["smoke", "sweet", "fruit", "spice"],
-    "guide": "https://distiller.com/spirits/glenfiddich-21-gran-reserva"
+    "guide": "https://distiller.com/spirits/glenfiddich-21-gran-reserva",
+    "moreReviews": [
+      {
+        "id": "O6nR_fJVlg0",
+        "author": "Scotch 4 Dummies",
+        "title": "Glenfiddich 21 Year Reserva Rum Cask Finish  -  Speyside Single Malt Scotch Whisky Review #165"
+      }
+    ]
   },
   {
     "n": "Glenfiddich 19",
@@ -3558,7 +4321,14 @@ const P=[
       "author": "Whisky Lovers Society",
       "title": "Glenfiddich Bourbon cask 19 years old | Whisky review"
     },
-    "pron": "Гленфи́дих найнти́н"
+    "pron": "Гленфи́дих найнти́н",
+    "moreReviews": [
+      {
+        "id": "F3vNB70YuvU",
+        "author": "Whiskey Vault",
+        "title": "The Story of Bona Fide - Glenfiddich 19 Bourbon Cask"
+      }
+    ]
   },
   {
     "n": "The Glenlivet 18",
@@ -3582,7 +4352,14 @@ const P=[
       }
     ],
     "taste": ["sweet", "fruit", "spice", "wood"],
-    "guide": "https://distiller.com/spirits/the-glenlivet-18-year"
+    "guide": "https://distiller.com/spirits/the-glenlivet-18-year",
+    "moreReviews": [
+      {
+        "id": "YCqGamtJWp0",
+        "author": "thewhiskybothy",
+        "title": "ralfy review 623 - Glenlivet 18yo @ 43%vol"
+      }
+    ]
   },
   {
     "n": "The Glenlivet 15",
@@ -3599,7 +4376,14 @@ const P=[
     },
     "pron": "Зэ Гленли́вет фифти́н",
     "taste": ["sweet", "fruit", "spice"],
-    "guide": "https://distiller.com/spirits/the-glenlivet-15-french-oak-reserve"
+    "guide": "https://distiller.com/spirits/the-glenlivet-15-french-oak-reserve",
+    "moreReviews": [
+      {
+        "id": "B3O7YIMWV7E",
+        "author": "Whisky.com",
+        "title": "Glenlivet French Oak 15 Years"
+      }
+    ]
   },
   {
     "n": "The Glenlivet Nàdurra",
@@ -3618,7 +4402,14 @@ const P=[
     "pron": "Зэ Гленли́вет Наду́ра",
     "tasteUrl": "https://decanter.ru/product/glenlivet-nadurra-oloroso-matured-id132901",
     "taste": ["fruit", "spice"],
-    "guide": "https://distiller.com/spirits/the-glenlivet-nadurra-oloroso-matured"
+    "guide": "https://distiller.com/spirits/the-glenlivet-nadurra-oloroso-matured",
+    "moreReviews": [
+      {
+        "id": "czorF4UoV60",
+        "author": "The Single Malt Review",
+        "title": "Glenlivet Nadurra Oloroso Cask: The Single Malt Review Episode 166"
+      }
+    ]
   },
   {
     "n": "The Glenlivet Master Distiller’s Reserve",
@@ -3636,7 +4427,14 @@ const P=[
     "currency": "GBP",
     "pron": "Зэ Гленли́вет Ма́стэр Дисти́лерз Ризёрв",
     "tasteUrl": "https://decanter.ru/product/glenlivet-master-distillers-reserve-id105685",
-    "taste": ["sweet", "fruit"]
+    "taste": ["sweet", "fruit"],
+    "moreReviews": [
+      {
+        "id": "ejbYfpoFwq0",
+        "author": "The Daaru TV",
+        "title": "Glenlivet Master Distiller's Reserve Review l Swally Sunday"
+      }
+    ]
   },
   {
     "n": "The Macallan Sherry Oak 12",
@@ -3666,7 +4464,14 @@ const P=[
       }
     ],
     "taste": ["smoke", "sweet", "fruit", "spice", "vanilla", "wood"],
-    "guide": "https://distiller.com/spirits/the-macallan-12"
+    "guide": "https://distiller.com/spirits/the-macallan-12",
+    "moreReviews": [
+      {
+        "id": "8tIpRfNCmMI",
+        "author": "Whisky.com",
+        "title": "Macallan Sherry Oak 40% 12 years"
+      }
+    ]
   },
   {
     "n": "Aberlour 14 Double Cask Matured",
@@ -3690,7 +4495,14 @@ const P=[
       }
     ],
     "taste": ["sweet", "fruit", "spice", "vanilla", "wood"],
-    "guide": "https://distiller.com/spirits/aberlour-14-year-double-cask-matured"
+    "guide": "https://distiller.com/spirits/aberlour-14-year-double-cask-matured",
+    "moreReviews": [
+      {
+        "id": "s2Rg7zf5qOU",
+        "author": "WhiskyJason",
+        "title": "Aberlour aged 14 years Double Cask Matured Speyside Single Malt Review from WhiskyJason"
+      }
+    ]
   },
   {
     "n": "Aberlour 10 Forest Reserve",
@@ -3709,7 +4521,12 @@ const P=[
       }
     ],
     "taste": ["sweet", "fruit", "spice", "vanilla", "wood"],
-    "guide": "https://distiller.com/spirits/aberlour-10-year-forest-reserve"
+    "guide": "https://distiller.com/spirits/aberlour-10-year-forest-reserve",
+    "review": {
+      "id": "0S8k4yIr_54",
+      "author": "Whisky Clan",
+      "title": "Aberlour 10 Forest Reserve Full Review | My Find in France | Whisky Clan"
+    }
   },
   {
     "n": "Aberlour A’bunadh",
@@ -3729,7 +4546,14 @@ const P=[
     },
     "pron": "Аберла́уэр Абу́на",
     "taste": ["fruit", "spice", "wood"],
-    "guide": "https://distiller.com/spirits/aberlour-a-bunadh"
+    "guide": "https://distiller.com/spirits/aberlour-a-bunadh",
+    "moreReviews": [
+      {
+        "id": "I6j_EAZiFEU",
+        "author": "WhiskyBrasil.com",
+        "title": "Aberlour A'bunadh Review"
+      }
+    ]
   },
   {
     "n": "Auchentoshan 12",
@@ -3758,7 +4582,14 @@ const P=[
       }
     ],
     "taste": ["fruit", "spice"],
-    "guide": "https://distiller.com/spirits/auchentoshan-12-year"
+    "guide": "https://distiller.com/spirits/auchentoshan-12-year",
+    "moreReviews": [
+      {
+        "id": "kzmXBJlWBwA",
+        "author": "thewhiskybothy",
+        "title": "ralfy review 702 - Auchentoshan 12yo @40%vol:(Re-reviewed 2017)"
+      }
+    ]
   },
   {
     "n": "Springbank Vintage 1997 Batch 1",
@@ -3773,7 +4604,12 @@ const P=[
     "status": "OutOfStock",
     "pron": "Спри́нгбэнк Ви́нтидж найнти́н на́йнти сэ́вэн Бэтч уан",
     "taste": ["smoke", "fruit", "vanilla", "sea"],
-    "tasteUrl": "https://www.thewhiskyexchange.com/p/6792/springbank-1997-1st-batch"
+    "tasteUrl": "https://www.thewhiskyexchange.com/p/6792/springbank-1997-1st-batch",
+    "review": {
+      "id": "14Kwkr_SCmQ",
+      "author": "Whisky aus der Sicht eines Amerikaners",
+      "title": "Springbank Vintage 1997 Batch #1 Single Malt Scotch Whisky Verkostung #1469 von WhiskyJason"
+    }
   },
   {
     "n": "Arran Sauternes Cask",
@@ -3791,7 +4627,14 @@ const P=[
     },
     "pron": "Э́рэн Сотэ́рн Каск",
     "taste": ["sweet", "fruit", "spice", "sea"],
-    "guide": "https://distiller.com/spirits/arran-sauternes-cask-finish-single-malt"
+    "guide": "https://distiller.com/spirits/arran-sauternes-cask-finish-single-malt",
+    "moreReviews": [
+      {
+        "id": "7z6n7VrXSqQ",
+        "author": "Whisky.com",
+        "title": "Arran Sauternes Cask Finish"
+      }
+    ]
   },
   {
     "n": "Old Pulteney · выдержка не уточнена",
@@ -3803,7 +4646,12 @@ const P=[
     "price": 5730,
     "variant": "12 лет",
     "pron": "Оулд Па́лтни",
-    "taste": ["sweet", "fruit", "wood", "sea"]
+    "taste": ["sweet", "fruit", "wood", "sea"],
+    "review": {
+      "id": "oM4_i-RhlXo",
+      "author": "Whiskey Vault",
+      "title": "Whiskey Chats: Oban 14, Old Pulteney and Old Pulteney Navigator"
+    }
   },
   {
     "n": "Paddy",
@@ -3828,7 +4676,14 @@ const P=[
       }
     ],
     "taste": ["sweet", "spice", "vanilla"],
-    "guide": "https://distiller.com/spirits/paddy-irish-whiskey"
+    "guide": "https://distiller.com/spirits/paddy-irish-whiskey",
+    "moreReviews": [
+      {
+        "id": "7TYOdcNAFEM",
+        "author": "Whisky.com",
+        "title": "Paddy | Whiskey Review"
+      }
+    ]
   },
   {
     "n": "Jameson",
@@ -3859,7 +4714,14 @@ const P=[
       }
     ],
     "taste": ["sweet", "vanilla"],
-    "guide": "https://distiller.com/spirits/jameson"
+    "guide": "https://distiller.com/spirits/jameson",
+    "moreReviews": [
+      {
+        "id": "n8tOVQAgB0U",
+        "author": "No Nonsense Whisky",
+        "title": "Jameson Irish Whiskey | No Nonsense Whisky #211"
+      }
+    ]
   },
   {
     "n": "Wild Turkey · версия не уточнена",
@@ -3872,7 +4734,12 @@ const P=[
     "status": "BackOrder",
     "variant": "Wild Turkey 81",
     "pron": "Уайлд Тёрки",
-    "taste": ["sweet", "fruit", "spice", "vanilla", "wood"]
+    "taste": ["sweet", "fruit", "spice", "vanilla", "wood"],
+    "review": {
+      "id": "jF86rdWhPX8",
+      "author": "ВискиМания",
+      "title": "Wild Turkey 81 & Wild Turkey 101. Обзор бурбонов Уайлд Тёки."
+    }
   },
   {
     "n": "Bushmills Black Bush",
@@ -3901,7 +4768,14 @@ const P=[
       }
     ],
     "taste": ["sweet", "fruit"],
-    "guide": "https://distiller.com/spirits/bushmills-black-bush"
+    "guide": "https://distiller.com/spirits/bushmills-black-bush",
+    "moreReviews": [
+      {
+        "id": "vimc4-3tvIY",
+        "author": "Whiskey4Breakfast with Ronan",
+        "title": "Bushmills Black Bush | Irish Whiskey Review"
+      }
+    ]
   }
 ];
 const english=['islay айлей','highland хайленд','speyside спейсайд','lowland лоуленд','campbeltown кэмпбелтаун','antrim','cork','kentucky','osaka','yamanashi','louth','tennessee','offaly','sichuan','uttar-pradesh','dublin','yilan','miyagi','tel-aviv','new-york','mordovia','rhondda','hyogo','hokkaido','waterford','minsk','yerevan'];

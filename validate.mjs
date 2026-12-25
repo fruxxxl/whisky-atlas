@@ -43,10 +43,12 @@ const checks = [
       assert.ok(['RUB', 'EUR', 'GBP'].includes(p.currency || 'RUB'), p.n);
       if (p.status) assert.ok(['OutOfStock', 'BackOrder'].includes(p.status), p.n);
     } else assert.ok(p.videos?.length, p.n);
-    if (p.review) {
-      assert.ok(p.review.author && p.review.title, p.n);
-      assert.match(p.review.id, /^[\w-]{11}$/);
-      assert.ok(!p.videos?.includes(p.review.id), p.n);
+    const seen = new Set(p.videos || []);
+    for (const review of [p.review, ...(p.moreReviews || [])].filter(Boolean)) {
+      assert.ok(review.author && review.title, p.n);
+      assert.match(review.id, /^[\w-]{11}$/);
+      assert.ok(!seen.has(review.id), p.n);
+      seen.add(review.id);
     }
   })],
   ['произношение, обзоры и дополнительные цены', () => {

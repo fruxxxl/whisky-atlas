@@ -5,9 +5,28 @@ const plural=(n,one,few,many)=>n%10===1&&n%100!==11?one:n%10>=2&&n%10<=4&&(n%100
 const terrainUrl='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
 const region=$('#region'),budget=$('#budget'),query=$('#q');
 let area=-1,regionId=-1;
-for(const price of [1000,1500,2000,3000,4000,5000,6000,8000,10000,12000,15000,20000,30000,40000,60000,80000,100000]){
- const format=n=>n.toLocaleString('ru-RU');
- budget.add(new Option('≈ '+format(price)+' ₽ ('+format(price*8/10)+'–'+format(price*12/10)+')',price));
+const edges=[0,2000,4000,6000,8000,10000,15000,20000,30000,50000];
+const ranges=edges.map((low,i)=>{
+ const high=edges[i+1]||Infinity;
+ const fmt=n=>n.toLocaleString('ru-RU');
+ const text=!low?'До '+fmt(high):high===Infinity?'От '+fmt(low):fmt(low)+'–'+fmt(high);
+ const label=document.createElement('label'),box=document.createElement('input');
+ box.type='checkbox';
+ box.value=String(low);
+ label.append(box,text+' ₽');
+ $('#ranges').append(label);
+ return {low,high,box,label:text+' ₽'};
+});
+let bands=[];
+function setBudget(keys){
+ if(keys)for(const r of ranges)r.box.checked=keys.includes(r.box.value);
+ bands=ranges.filter(r=>r.box.checked);
+ $('#budget summary').textContent=bands.length?'Цена · '+bands.length:'Любая цена';
+}
+function inBudget(p){
+ if(!bands.length)return true;
+ const price=rubles(p);
+ return price!=null&&bands.some(r=>price>=r.low&&price<r.high);
 }
 const coords=d=>[d.a,d.b];
 const nameOf=d=>places[areaOf[d.r]]+' · '+R[d.r];
@@ -32,8 +51,7 @@ function setNotes(keys){
  $('#taste summary').textContent='Вкус и аромат'+(notes.length?' · '+notes.length:'');
 }
 function items(d){
- return d.items.map(i=>P[i]).filter(p=>notes.every(key=>p.taste?.includes(key))&&
-  (!budget.value||Math.abs(rubles(p)-budget.value)<=budget.value*.2));
+ return d.items.map(i=>P[i]).filter(p=>notes.every(key=>p.taste?.includes(key))&&inBudget(p));
 }
 const sorted=[...D].sort((a,b)=>a.n.localeCompare(b.n));
 const smallScreen=matchMedia('(max-width:850px)');
@@ -271,26 +289,28 @@ function offer(p){
  const rank=value?'<div class="rank">'+(below?'Дороже '+Math.round(below/priced.length*100)+'% рублёвых позиций':'Минимальная цена в рублях')+'</div>':'';
  const amount=best?'<strong>≈ '+money(best.price,p.currency)+'</strong>':'';
  const info=best?[p.variant,(p.ml/1000).toLocaleString('ru-RU')+' л',availability[best.status]].filter(Boolean).join(' · '):'';
- return '<details><summary><span>'+(all.length?'Цены · '+all.length+' '+plural(all.length,'магазин','магазина','магазинов'):'Поиск цен')+
+ return '<summary><span>'+(all.length?'Цены · '+all.length+' '+plural(all.length,'магазин','магазина','магазинов'):'Поиск цен')+
   '</span>'+amount+(info?'<small>'+info+'</small>':'')+'</summary>'+
+  '<div class="refresh"><button type="button">Обновить цены</button><span role="status">Даты проверки указаны у магазинов.</span></div>'+
   '<div class="stores">'+links.join('')+'</div>'+rank+
-  '<span class="meta">Цены в РФ по Москве. Поиск открывает каталог для проверки цен и акций в вашем городе.</span></details>';
+  '<span class="meta">Цены в РФ по Москве. Поиск открывает каталог для проверки цен и акций в вашем городе.</span>';
 }
 function product(p,selected){
  const index=P.indexOf(p);
  const image=photos[index]?'<a href="'+p.src+'" target="_blank" rel="noopener"><img alt="'+escapeText(p.n)+'" src="'+photos[index]+'"></a>':'';
  const note=p.note?'<p>'+p.note+(p.noteUrl?' '+external(p.noteUrl,new URL(p.noteUrl).hostname.replace(/^www\./,'')):'')+'</p>':'';
  const profile=p.taste?'<div class="profile">'+external(p.tasteUrl||p.url,'Вкус и аромат')+' — '+p.taste.map(key=>tastes[key].toLowerCase()).join(', ')+'</div>':'';
- const video=(id,label)=>'<div class="review">'+external('https://www.youtube.com/watch?v='+id,'▶ '+label)+'</div>';
+ const video=(id,label)=>'<div class="review"><a href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener" aria-label="YouTube · '+escapeText(label)+'">'+escapeText(label)+'</a></div>';
  const original=(p.videos||[]).map((v,i)=>video(v,'alcorithm'+(p.videos.length>1?' · '+(i+1):''))).join('');
- const other=p.review?video(p.review.id,p.review.author+' — '+p.review.title):'';
+ const reviews=[p.review,...p.moreReviews||[]].filter(Boolean);
+ const other=reviews.map(r=>video(r.id,r.author+' — '+r.title)).join('');
  const guide=p.guide?external(p.guide,domain(p.guide)==='distiller.com'?'Distiller':'Whiskybase'):
   external('https://yandex.ru/search/?text=site%3Adistiller.com%2Fspirits%20'+encodeURIComponent(p.n.split(' · ')[0]),'Поиск по Distiller');
- const count=(p.videos?.length||0)+(p.review?1:0);
+ const count=(p.videos?.length||0)+reviews.length;
  return '<article'+(p===selected?' class="highlight"':'')+'><div class="bottle">'+image+
   '<div><h4>'+escapeText(p.n)+'</h4><span class="meta">('+p.pron+')</span>'+profile+'<div class="guide">'+guide+' ↗</div></div></div>'+
-  '<div class="prices" data-index="'+index+'">'+offer(p)+'</div>'+
-  '<details><summary>Обзоры · '+count+'</summary>'+note+original+other+'</details></article>';
+  '<details class="prices" data-index="'+index+'">'+offer(p)+'</details>'+
+  '<details><summary>Обзоры · '+count+'</summary>'+original+other+note+'</details></article>';
 }
 function showPeak(peak){
  if(peakLine){
@@ -323,6 +343,10 @@ function detail(selected){
  $('#building').onclick=()=>{focusPlace(d,Math.min(map.getMaxZoom(),Math.max(17,map.getZoom()+2)));$('#mapPane').scrollIntoView({block:'nearest'})};
  zoomInfo();
  $('#share').onclick=share;
+ for(const panel of out.querySelectorAll('.prices')){
+  panel.ontoggle=()=>{if(panel.open)checkPanel(panel)};
+  panel.onclick=e=>{if(e.target.closest('.refresh button'))checkPanel(panel)};
+ }
  if(peak)$('.peakLink').onclick=()=>showPeak(peak);
  if(d.h!=null)$('#height').innerHTML=external(d.hsrc,'≈ '+d.h+' м над морем');
  else heightAt(d.a,d.b,$('#height'));
@@ -387,7 +411,7 @@ function renderFilters(){
   panel.append(b);
  }
  if(area>=0)add(R[regionId]||places[area],()=>{geography();changeFilters(false)});
- if(budget.value)add('≈ '+money(+budget.value),()=>{budget.value='';changeFilters(false)});
+ for(const r of bands)add(r.label,()=>{r.box.checked=false;changeBudget()});
  for(const key of notes)add(tastes[key],()=>changeTaste(notes.filter(k=>k!==key)));
  $('#filterToggle').textContent='Фильтры'+(panel.childElementCount?' · '+panel.childElementCount:'');
  $('#empty').hidden=!!view.length;
@@ -402,7 +426,7 @@ function renderList(){
  $('#list').replaceChildren(...list.map(d=>{
   const b=document.createElement('button'),matches=items(d),prices=matches.map(rubles).filter(Boolean);
   const cheapest=matches.find(p=>rubles(p)===Math.min(...prices))||matches[0];
-  const preview=notes.length||budget.value?'<small class="matching">'+escapeText(cheapest.n)+(matches.length>1?' + ещё '+(matches.length-1):'')+'</small>':'';
+  const preview=notes.length||bands.length?'<small class="matching">'+escapeText(cheapest.n)+(matches.length>1?' + ещё '+(matches.length-1):'')+'</small>':'';
   b.id='place-'+D.indexOf(d);
   if(d===active)b.setAttribute('aria-current',true);
   b.innerHTML='<span><i style="background:'+colors[d.r]+'"></i>'+d.n+'<small>'+nameOf(d)+'</small>'+preview+'</span>'+
@@ -416,20 +440,27 @@ function changeFilters(fit){
  select(!fit&&view.includes(active)?active:null,false,drink);
  if(!fit&&!active)showAll();
 }
-budget.onchange=()=>changeFilters(false);
+function changeBudget(keys){
+ setBudget(keys);
+ changeFilters(false);
+}
+$('#ranges').onchange=()=>changeBudget();
+$('#clearBudget').onclick=()=>changeBudget([]);
 function changeTaste(keys){
  setNotes(keys);
  changeFilters(false);
 }
 $('#notes').onchange=()=>changeTaste();
 $('#clearTaste').onclick=()=>changeTaste([]);
-document.addEventListener('click',e=>{if(!taste.contains(e.target))taste.open=false});
-taste.onkeydown=e=>{
- if(e.key==='Escape'){e.stopPropagation();taste.open=false;$('#taste summary').focus()}
-};
+for(const menu of [taste,budget]){
+ document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false});
+ menu.onkeydown=e=>{
+  if(e.key==='Escape'){e.stopPropagation();menu.open=false;menu.querySelector('summary').focus()}
+ };
+}
 $('#filterToggle').onclick=()=>$('#filterToggle').setAttribute('aria-expanded',$('#filters').classList.toggle('open'));
 function reset(){
- geography();budget.value='';setNotes([]);changeFilters(true);
+ geography();setBudget([]);setNotes([]);changeFilters(true);
  window.scrollTo(0,0);
 }
 $('#reset').onclick=$('#home').onclick=reset;
@@ -550,7 +581,7 @@ combobox(query,$('#results'),choices,c=>{
    if((area>=0&&area!==areaOf[c.d.r])||(regionId>=0&&regionId!==c.d.r))geography();
    const candidates=c.p?[c.p]:c.d.items.map(i=>P[i]);
    if(!candidates.some(p=>notes.every(key=>p.taste?.includes(key))))setNotes([]);
-   if(!items(c.d).length||(c.p&&!items(c.d).includes(c.p)))budget.value='';
+   if(!items(c.d).length||(c.p&&!items(c.d).includes(c.p)))setBudget([]);
    filter(false);
   }
   select(c.d,true,c.p);
@@ -564,7 +595,7 @@ document.addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;
  if(e.key==='/'){e.preventDefault();query.focus();query.select();return}
  if(e.key==='Escape'){
-  if(taste.open){taste.open=false;$('#taste summary').focus()}
+  if(taste.open||budget.open){taste.open=budget.open=false}
   else if(active)backToList();
   else query.value='';
   return;
@@ -583,7 +614,7 @@ function writeHash(push){
  const parts=[active?slug(active.n):scope,base,map.getZoom()];
  if(active&&scope!=='world')parts.push('in-'+scope);
  if(drink)parts.push('drink-'+slug(drink.n));
- if(budget.value)parts.push('price-'+budget.value);
+ if(bands.length)parts.push('ranges-'+bands.map(r=>r.low).join('-'));
  if(notes.length)parts.push('taste-'+notes.join('-'));
  if(!$('#zones').checked)parts.push('plain');
  const hash='#'+parts.join('/');
@@ -595,7 +626,9 @@ function restore(){
  const d=D.find(x=>slug(x.n)===name);
  const z=parts.map(Number).find(n=>n>=1&&n<=map.getMaxZoom());
  const param=prefix=>parts.find(v=>v.startsWith(prefix))?.slice(prefix.length);
- budget.value=param('price-')||'';
+ const oldPrice=Number(param('price-'));
+ const oldBand=ranges.find(r=>oldPrice>=r.low&&oldPrice<r.high);
+ setBudget(param('ranges-')?.split('-')||(oldBand?[oldBand.box.value]:[]));
  const scope=param('in-')||name;
  const selected=d?.items.map(i=>P[i]).find(p=>slug(p.n)===param('drink-'));
  setNotes(param('taste-')?.split('-')||[]);
@@ -623,37 +656,61 @@ new ResizeObserver(()=>map.invalidateSize({pan:false})).observe($('#mapPane'));
 restore();
 
 // Обновляем только суммы и наличие для уже проверенных ссылок и объёмов.
-async function refreshPrices(){
- let data;
+let pendingPrices;
+function refreshPrices(){
+ if(!pendingPrices)pendingPrices=loadPrices().finally(()=>{pendingPrices=null});
+ return pendingPrices;
+}
+async function checkPanel(panel){
+ const button=panel.querySelector('button'),status=panel.querySelector('[role=status]');
+ if(button.disabled)return;
+ button.disabled=true;
+ status.textContent='Загружаем сводку цен и наличия…';
  try{
-  const response=await fetch('https://raw.githubusercontent.com/fruxxxl/whisky-atlas/price-data/prices.json',{signal:AbortSignal.timeout(8000)});
-  if(!response.ok)return;
-  data=await response.json();
- }catch{return}
- const before=active&&budget.value?items(active):[];
+  const updated=await refreshPrices();
+  const p=P[panel.dataset.index];
+  status.textContent=updated.has(p)?'Сводка загружена. Даты указаны у магазинов.':'В сводке нет этой бутылки. Можно поискать в магазинах.';
+ }catch{
+  status.textContent='Сводка недоступна. Попробуйте ещё раз.';
+ }finally{
+  button.disabled=false;
+ }
+}
+async function loadPrices(){
+ const response=await fetch('https://raw.githubusercontent.com/fruxxxl/whisky-atlas/price-data/prices.json',{cache:'no-store',signal:AbortSignal.timeout(10000)});
+ if(!response.ok)throw Error('HTTP '+response.status);
+ const data=await response.json(),updated=new Set();
+ const before=active&&bands.length?items(active):[];
+ let changed=false;
  for(const p of P){
   if(p.currency)continue;
   for(const o of offers(p)){
    const next=data?.[o.url];
    if(!next||next.ml!==p.ml||!Number.isFinite(next.price)||next.price<=0||
     !['InStock','InStoreOnly','BackOrder','OutOfStock'].includes(next.status)||
-    !/^\d{4}-\d\d-\d\d$/.test(next.date)||next.date<'2026-12-25')continue;
-   o.price=next.price;o.status=next.status;o.date=next.date;
-   o.was=Number.isFinite(next.was)&&next.was>next.price?next.was:null;
+    !/^\d{4}-\d\d-\d\d$/.test(next.date)||next.date<(o.date||'2026-12-25'))continue;
+   updated.add(p);
+   const was=Number.isFinite(next.was)&&next.was>next.price?next.was:null;
+   if(o.price===next.price&&o.status===next.status&&o.date===next.date&&(o.was??null)===was)continue;
+   changed=true;
+   Object.assign(o,{price:next.price,status:next.status,date:next.date,was});
   }
  }
- if(budget.value){
+ if(!changed)return updated;
+ if(bands.length){
   const after=active?items(active):[];
   if(before.length!==after.length||before.some((p,i)=>p!==after[i])){
-   changeFilters(false);return;
+   changeFilters(false);return updated;
   }
   filter(false);
  }
  renderList();
- for(const el of document.querySelectorAll('.prices')){
-  const open=el.querySelector('details').open;
-  el.innerHTML=offer(P[el.dataset.index]);
-  el.querySelector('details').open=open;
+ for(const panel of document.querySelectorAll('.prices')){
+  const fresh=document.createElement('template');
+  fresh.innerHTML=offer(P[panel.dataset.index]);
+  fresh.content.querySelector('.refresh').replaceWith(panel.querySelector('.refresh'));
+  panel.replaceChildren(fresh.content);
  }
+ return updated;
 }
-refreshPrices();
+refreshPrices().catch(()=>{});
