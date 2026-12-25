@@ -9,7 +9,7 @@ function priceFromTitle(html, volume) {
   if (!title || !/в Москве/i.test(title)) return;
   const size = title.match(/(\d+[.,]\d+)\s*л(?:\s|$)/i);
   if (!size || Math.round(Number(size[1].replace(',', '.')) * 1000) !== volume) return;
-  const value = title.match(/цена\s+([0-9 ]+)\s*(?:руб|₽)/i)?.[1];
+  const value = title.match(/(?:цена|по цене)\s+([0-9 ]+)\s*(?:руб|₽)/i)?.[1];
   if (value && Number(value.replaceAll(' ', '')) > 0) return Number(value.replaceAll(' ', ''));
 }
 
@@ -17,6 +17,7 @@ if (process.argv.includes('--test')) {
   const html = '<title>Виски 0.7 л – цена 7 500 руб в Москве</title>';
   assert.equal(priceFromTitle(html, 700), 7500);
   assert.equal(priceFromTitle(html, 750), undefined);
+  assert.equal(priceFromTitle(html.replace('цена', 'по цене'), 700), 7500);
   assert.equal(priceFromTitle(html.replace('Москве', 'другом городе'), 700), undefined);
   assert.equal(priceFromTitle('<title>Ограничение доступа</title>', 700), undefined);
   console.log('Проверки пройдены');

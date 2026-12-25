@@ -5,8 +5,8 @@ import assert from 'node:assert/strict';
 import { buildKml } from './build-kml.mjs';
 
 const read = file => readFile(new URL(file, import.meta.url), 'utf8');
-const { R, colors, D, aliases, types, P } = new Function(await read('catalog.js') + ';return{R,colors,D,aliases,types,P}')();
-const { photos } = new Function(await read('assets.js') + ';return{photos}')();
+const { R, colors, D, aliases, types, P, areaOf, places, areaSlug, english, slug } = new Function(await read('catalog.js') + ';return{R,colors,D,aliases,types,P,areaOf,places,areaSlug,english,slug}')();
+const { photos, boundaries } = new Function(await read('assets.js') + ';return{photos,boundaries}')();
 const html = await read('index.html');
 const kml = await read('whisky-atlas.kml');
 
@@ -21,9 +21,28 @@ const checks = [
   }],
   ['длина colors совпадает с R', () => assert.equal(colors.length, R.length)],
   ['KML синхронен с каталогом', () => assert.equal(buildKml(), kml)],
+  ['регионы, справки и постоянные ссылки', () => {
+    assert.equal(new Set(D.map(d => slug(d.n))).size, D.length);
+    assert.equal(places.length, areaSlug.length);
+    assert.equal(boundaries.length, R.length);
+    D.forEach(d => {
+      assert.ok(places[areaOf[d.r]] && english[d.r] && boundaries[d.r].length, d.n);
+      assert.ok(d.about && new URL(d.source).protocol === 'https:', d.n);
+      assert.ok(Math.abs(d.a) <= 85 && Math.abs(d.b) <= 180, d.n);
+    });
+  }],
   ['у каждой позиции есть карточка с ценой или обзор', () => P.forEach((p, i) => {
-    if (p.price != null) assert.ok(photos[i] && p.src && p.url && p.ml, p.n);
-    else assert.ok(p.videos?.length, p.n);
+    if (p.src || photos[i]) assert.ok(p.src && photos[i], p.n);
+    if (p.price != null) {
+      assert.ok(p.price > 0 && p.ml > 0 && new URL(p.url).protocol === 'https:', p.n);
+      assert.ok(['RUB', 'EUR', 'GBP'].includes(p.currency || 'RUB'), p.n);
+      if (p.status) assert.ok(['OutOfStock', 'BackOrder'].includes(p.status), p.n);
+    } else assert.ok(p.videos?.length, p.n);
+    if (p.review) {
+      assert.ok(p.review.author && p.review.title, p.n);
+      assert.match(p.review.id, /^[\w-]{11}$/);
+      assert.ok(!p.videos?.includes(p.review.id), p.n);
+    }
   })],
   ['ссылки на выпуски плейлиста', () => {
     const mapped = new Set(P.flatMap(p => p.videos || []));

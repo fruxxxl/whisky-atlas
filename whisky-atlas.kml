@@ -2,7 +2,7 @@
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Document>
     <name>Атлас виски</name>
-    <description>74 вискикурни · 124 релиза. Цены из подборки 25.12.2026. Наличие уточняйте у продавца.</description>
+    <description>74 места · 124 напитка. Цены из подборки 25.12.2026. Наличие уточняйте у продавца.</description>
     <Style id="r0">
       <IconStyle>
         <color>ff2043c4</color>
@@ -248,18 +248,34 @@
     </Style>
     <Placemark>
       <name>Ardbeg</name>
-      <description>Айла
+      <description>Шотландия
+Айла
 Южный берег Айлы, к востоку от Порт-Эллена
+В 1815 году Джон Макдугалл получил лицензию. Воду для производства берут из озера Уигедал, давшего имя одному из релизов.
+https://en.wikipedia.org/wiki/Ardbeg_distillery
 
-Ardbeg 10 · 0,7 л · Москва · 7500 ₽
+Ardbeg 10
+0,7 л · 7500 RUB
 https://decanter.ru/product/ardbeg-10-yo-id5287
-https://www.youtube.com/watch?v=z0wrujQgReY
-Ardbeg Uigeadail · 0,7 л · Москва · 11240 ₽
+АлкорИтм хвалит торфяной дым. В The Whiskey Wash за ним различают ваниль, лайм и зелёное яблоко.
+https://thewhiskeywash.com/whiskey-reviews/review-ardbeg10-year-old-review-2025/
+АлкорИтм · https://www.youtube.com/watch?v=z0wrujQgReY
+Whiskey is a Journey · https://www.youtube.com/watch?v=6gD3Ys6wV2Y
+
+Ardbeg Uigeadail
+0,7 л · 11240 RUB · под заказ
 https://decanter.ru/product/ardbeg-uigeadail-id5286
-https://www.youtube.com/watch?v=U9R3r9xRh6I
+АлкорИтм выделяет торфяной дым. В The Whiskey Wash к нему добавляют табак, кожу и кофе тёмной обжарки.
+https://thewhiskeywash.com/scotch-whiskey/whisky-review-ardbeg-uigeadail/
+АлкорИтм · https://www.youtube.com/watch?v=U9R3r9xRh6I
+Whisky.com · https://www.youtube.com/watch?v=vRhCb-VIagg
+
 Ardbeg Corryvreckan
-https://www.youtube.com/watch?v=9mueljcb1pY
-https://www.youtube.com/watch?v=r_r_5vFwL2U
+0,75 л · 15910 RUB
+https://decanter.ru/product/ardbeg-corryvreckan-id251403
+АлкорИтм · https://www.youtube.com/watch?v=9mueljcb1pY
+АлкорИтм · https://www.youtube.com/watch?v=r_r_5vFwL2U
+No Nonsense Whisky · https://www.youtube.com/watch?v=L_pkSstPspw
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.64085%2C-6.10811</description>
@@ -275,14 +291,25 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.64085%2
     </Placemark>
     <Placemark>
       <name>Lagavulin</name>
-      <description>Айла
+      <description>Шотландия
+Айла
 Бухта Лагавулин, между Ardbeg и Laphroaig. Lagavulin — один из компонентов купажа White Horse.
+Официальная история начинается в 1816 году. Медленная вторая перегонка помогает получить плотный спирт с выраженным торфяным дымом.
+https://en.wikipedia.org/wiki/Lagavulin_distillery
 
-Lagavulin 16 · 0,7 л · Москва · 12680 ₽
+Lagavulin 16
+0,7 л · 12680 RUB
 https://decanter.ru/product/lagavulin-16-years-old-id245221
-https://www.youtube.com/watch?v=hQ9NiVcsHDk
+WhiskyNotes описывает маслянистый вкус, в котором дым и травы сменяются сладостью и солью.
+https://www.whiskynotes.be/2012/lagavulin/lagavulin-16-years/
+АлкорИтм · https://www.youtube.com/watch?v=hQ9NiVcsHDk
+Whisky.com · https://www.youtube.com/watch?v=QtUSxUwCqlg
+
 White Horse
-https://www.youtube.com/watch?v=R2nFEOjFzVM
+0,75 л · 2290 RUB
+https://decanter.ru/product/white-horse-id264857
+АлкорИтм · https://www.youtube.com/watch?v=R2nFEOjFzVM
+Moa Nilsson · https://www.youtube.com/watch?v=-RWkM6tdvx4
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.63565%2C-6.12614</description>
@@ -298,14 +325,25 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.63565%2
     </Placemark>
     <Placemark>
       <name>Laphroaig</name>
-      <description>Айла
+      <description>Шотландия
+Айла
 Юг Айлы, у Порт-Эллена
+Братья Джонстон основали производство в 1815 году. Часть ячменя здесь по-прежнему солодят на полу и сушат над торфяным огнём.
+https://en.wikipedia.org/wiki/Laphroaig_distillery
 
-Laphroaig 10 · 0,7 л · Москва · 6660 ₽
+Laphroaig 10
+0,7 л · 6660 RUB
 https://decanter.ru/product/laphroaig-10-years-old-id266553
-https://www.youtube.com/watch?v=Py6VocrXzCY
+АлкорИтм сравнивает аромат с йодом. В The Whiskey Wash отмечают и сладость, которая постепенно уступает дыму.
+https://thewhiskeywash.com/whiskey-reviews/whisky-review-whiskey-whisky-review-laphroaig-10-year-old-laphroaig-10-distillery/
+АлкорИтм · https://www.youtube.com/watch?v=Py6VocrXzCY
+Whiskey Aficionado Trevor Johnston · https://www.youtube.com/watch?v=HwlWxKM04sk
+
 Laphroaig Quarter Cask
-https://www.youtube.com/watch?v=vbiYLhGNM3U
+0,7 л · 7950 RUB
+https://decanter.ru/product/laphroaig-quarter-cask-single-islay-malt-id1998
+АлкорИтм · https://www.youtube.com/watch?v=vbiYLhGNM3U
+Gwhisky · https://www.youtube.com/watch?v=ybosfXm2vEI
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.62974%2C-6.15129</description>
@@ -321,13 +359,24 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.62974%2
     </Placemark>
     <Placemark>
       <name>Bowmore</name>
-      <description>Айла
+      <description>Шотландия
+Айла
 Боумор, берег залива Лох-Индаал
+Основана в 1779 году. Часть солода готовят на месте, а один из складов выдержки расположен у самой кромки залива.
+https://en.wikipedia.org/wiki/Bowmore_distillery
 
-Bowmore 12 · 0,7 л · Москва · 6360 ₽
+Bowmore 12
+0,7 л · 6360 RUB
 https://decanter.ru/product/bowmore-12-years-id3350
+За тёплым дымом чувствуются печёный ананас и банан, в послевкусии — вересковый мёд.
+https://www.whiskynotes.be/2019/bowmore/bowmore-12-years/
+Whiskey is a Journey · https://www.youtube.com/watch?v=G0xSUID_UrM
+
 Bowmore 15
-https://www.youtube.com/watch?v=zkI4_ks3810
+0,7 л · 11880 RUB
+https://decanter.ru/product/bowmore-15-yo-id105499
+АлкорИтм · https://www.youtube.com/watch?v=zkI4_ks3810
+WhiskyBrasil.com · https://www.youtube.com/watch?v=2HrlAdqW1Jg
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.75681%2C-6.29021</description>
@@ -343,18 +392,36 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.75681%2
     </Placemark>
     <Placemark>
       <name>Talisker</name>
-      <description>Хайленд
+      <description>Шотландия
+Хайленд
 Остров Скай, деревня Карбост на берегу Лох-Харпорт
+Братья Макаскиллы основали вискикурню в 1830 году. Необычные изгибы труб над перегонными кубами возвращают часть паров на повторную перегонку.
+https://en.wikipedia.org/wiki/Talisker_distillery
 
-Talisker 10 · 0,7 л · Москва · 6600 ₽
+Talisker 10
+0,7 л · 6600 RUB
 https://decanter.ru/product/talisker-10-years-old-id244854
-https://www.youtube.com/watch?v=6Yl5xlehTzM
-Talisker Skye · 0,7 л · Москва · 5300 ₽
+В аромате — морская соль и водоросли, во вкусе — чёрный перец и пепел.
+https://www.whiskynotes.be/2022/talisker/talisker-10-year-old-2022/
+АлкорИтм · https://www.youtube.com/watch?v=6Yl5xlehTzM
+Whiskey is a Journey · https://www.youtube.com/watch?v=hExnnnwFEyg
+
+Talisker Skye
+0,7 л · 5300 RUB
 https://decanter.ru/product/talisker-skye-id106275
+Whisky.com · https://www.youtube.com/watch?v=EWUwgXD6soQ
+
 Talisker Dark Storm
-https://www.youtube.com/watch?v=6Yl5xlehTzM
+1 л · 74.9 EUR
+https://www.soul-of-whisky.de/shop/Talisker-Dark-Storm-mit-1L-und-45-8-p278919125
+АлкорИтм · https://www.youtube.com/watch?v=6Yl5xlehTzM
+Gwhisky · https://www.youtube.com/watch?v=v5F5-dbGAb4
+
 Talisker 57° North
-https://www.youtube.com/watch?v=6Yl5xlehTzM
+1 л · 169.9 EUR · нет в наличии
+https://captainscotch.de/en/products/talisker-57-north-1l
+АлкорИтм · https://www.youtube.com/watch?v=6Yl5xlehTzM
+Whisky.com · https://www.youtube.com/watch?v=6Y0EONzA6mE
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.301%2C-6.3525</description>
@@ -370,11 +437,16 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.301%2C-
     </Placemark>
     <Placemark>
       <name>Highland Park</name>
-      <description>Хайленд
+      <description>Шотландия
+Хайленд
 Оркнейские острова, южная окраина Керкуолла
+Вискикурня ведёт историю с 1798 года. Для сушки солода используют местный торф с большим количеством вереска.
+https://en.wikipedia.org/wiki/Highland_Park_distillery
 
-Highland Park 12 · 0,7 л · Москва · 10430 ₽
+Highland Park 12
+0,7 л · 10430 RUB
 https://decanter.ru/product/highland-park-aged-12-years-id2229
+Whisky.com · https://www.youtube.com/watch?v=yaJItY0J5hM
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=58.96901%2C-2.95606</description>
@@ -390,15 +462,27 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=58.96901%2
     </Placemark>
     <Placemark>
       <name>Glenmorangie</name>
-      <description>Хайленд
+      <description>Шотландия
+Хайленд
 Тейн, берег залива Дорнох-Ферт
+В 1843 году Уильям Мэтисон превратил пивоварню в вискикурню. Длинные узкие шеи кубов дают лёгким парам больше шансов попасть в дистиллят.
+https://en.wikipedia.org/wiki/Glenmorangie_distillery
 
-Glenmorangie Original 12 · 0,7 л · Москва · 5140 ₽
+Glenmorangie Original 12
+0,7 л · 5140 RUB
 https://decanter.ru/product/glenmorangie-the-original-12-years-old-id261148
-Glenmorangie Lasanta 12 · 0,7 л · Москва · 6850 ₽
+Whisky.com · https://www.youtube.com/watch?v=ArqNvFWyG-Q
+
+Glenmorangie Lasanta 12
+0,7 л · 6850 RUB · под заказ
 https://decanter.ru/product/glenmorangie-the-lasanta-12-years-id125471
+Мир Качественного Алкоголя · https://www.youtube.com/watch?v=_WuAsjnKVJg
+
 Glenmorangie Quinta Ruban 14
-https://www.youtube.com/watch?v=6echuMRJxKY
+0,7 л · 6920 RUB
+https://decanter.ru/product/glenmorangie-the-quinta-ruban-14-years-id125470
+АлкорИтм · https://www.youtube.com/watch?v=6echuMRJxKY
+Gwhisky · https://www.youtube.com/watch?v=VotmdLsy-Nw
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.82589%2C-4.078</description>
@@ -414,12 +498,19 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.82589%2
     </Placemark>
     <Placemark>
       <name>Dalmore</name>
-      <description>Хайленд
+      <description>Шотландия
+Хайленд
 Алнесс, берег Кромарти-Ферт
+Работает с 1839 года. Перегонные кубы разного размера и водяные рубашки на их шейках позволяют получать разные по плотности спирты.
+https://en.wikipedia.org/wiki/Dalmore_distillery
 
-Dalmore 12 · 0,7 л · Москва · 9890 ₽
+Dalmore 12
+0,7 л · 9890 RUB
 https://decanter.ru/product/dalmore-12-years-old-id4044
-https://www.youtube.com/watch?v=Rc4PQZaihpw
+АлкорИтм высоко оценивает этот релиз. В The Whiskey Wash отмечают, что изюм и печёные фрукты ярче в аромате, чем во вкусе.
+https://thewhiskeywash.com/scotch-whiskey/whisky-review-dalmore/
+АлкорИтм · https://www.youtube.com/watch?v=Rc4PQZaihpw
+Whisky.com · https://www.youtube.com/watch?v=V8k2k3v88dE
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.68809%2C-4.24312</description>
@@ -435,11 +526,16 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.68809%2
     </Placemark>
     <Placemark>
       <name>Oban</name>
-      <description>Хайленд
+      <description>Шотландия
+Хайленд
 Обан, западное побережье материковой Шотландии
+Основана в 1794 году. Город и порт выросли вокруг вискикурни, поэтому для расширения здесь осталось мало места.
+https://en.wikipedia.org/wiki/Oban_distillery
 
-Oban 14 · 0,7 л · Москва · 10560 ₽
+Oban 14
+0,7 л · 10560 RUB
 https://decanter.ru/product/oban-14-years-old-id247636
+Whiskey Vault · https://www.youtube.com/watch?v=OxNI6S04eYM
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=56.41482%2C-5.47229</description>
@@ -455,19 +551,38 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=56.41482%2
     </Placemark>
     <Placemark>
       <name>Glenfiddich</name>
-      <description>Спейсайд
+      <description>Шотландия
+Спейсайд
 Даффтаун, долина реки Фиддик
+Уильям Грант начал строительство в 1886 году. Первую перегонку провели на Рождество 1887 года.
+https://en.wikipedia.org/wiki/Glenfiddich_distillery
 
-Glenfiddich 12 · 0,7 л · Москва · 5510 ₽
+Glenfiddich 12
+0,7 л · 5510 RUB
 https://decanter.ru/product/glenfiddich-malt-scotch-whisky-12-yo-id12899
-https://www.youtube.com/watch?v=1xyv9Ag3JSE
-https://www.youtube.com/watch?v=dVedgSDJm0Q
-Glenfiddich 15 · 0,7 л · Москва · 9090 ₽
+В аромате ириска и карамель соседствуют с лимонной свежестью.
+https://thewhiskeywash.com/scotch-whiskey/scotch-whisky-review-glenfiddich-12-year-old/
+АлкорИтм · https://www.youtube.com/watch?v=1xyv9Ag3JSE
+АлкорИтм · https://www.youtube.com/watch?v=dVedgSDJm0Q
+Whisky Impressions · https://www.youtube.com/watch?v=OUblzUWbXfE
+
+Glenfiddich 15
+0,7 л · 9090 RUB
 https://decanter.ru/product/glenfiddich-malt-scotch-whisky-15-yo-id132959
+McIntyre's Malts · https://www.youtube.com/watch?v=C8VR61PkShQ
+
 Glenfiddich 21 Reserva Rum Cask Finish
-https://www.youtube.com/watch?v=2uYthaUaalQ
+0,7 л · 35000 RUB
+https://decanter.ru/product/glenfiddich-21-years-reserva-rum-cask-finish-id269398
+Финиш в бочках из-под рома. АлкорИтм считает, что результат не оправдывает цену даже с учётом возраста.
+АлкорИтм · https://www.youtube.com/watch?v=2uYthaUaalQ
+Kanwar Anand · https://www.youtube.com/watch?v=RMGSi0nwsyw
+
 Glenfiddich 19
-https://www.youtube.com/watch?v=EWjxWPOrw64
+19 лет · версия у продавца · 0,7 л · 14889 RUB
+https://www.cru.ru/whisky/scotch/glenfiddich-19-years-0-7/
+АлкорИтм · https://www.youtube.com/watch?v=EWjxWPOrw64
+Whisky Lovers Society · https://www.youtube.com/watch?v=tPiCxrgO4mM
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.45361%2C-3.12861</description>
@@ -483,20 +598,43 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.45361%2
     </Placemark>
     <Placemark>
       <name>The Glenlivet</name>
-      <description>Спейсайд
+      <description>Шотландия
+Спейсайд
 Долина реки Ливет, у Баллиндаллоха
+В 1824 году Джордж Смит одним из первых в долине получил лицензию. Право на название The Glenlivet семье пришлось отстаивать в суде.
+https://en.wikipedia.org/wiki/The_Glenlivet_distillery
 
-Glenlivet 12 · 0,7 л · Москва · 7540 ₽
-https://decanter.ru/product/glenlivet-12-yo-id2030
-https://www.youtube.com/watch?v=kAHgmnulCqM
+Glenlivet 12
+Double Oak · 0,7 л · 6200 RUB
+https://decanter.ru/product/glenlivet-12-years-old-double-oak-id247234
+В аромате заметны яблоко и груша, во вкусе — ваниль, абрикос и сладкие ноты дуба.
+https://thewhiskeywash.com/whiskey-articles/how-to-drink-the-glenlivet-12-year-old-getting-the-best-out-of-a-40-scotch/
+АлкорИтм · https://www.youtube.com/watch?v=kAHgmnulCqM
+Scotch 4 Dummies · https://www.youtube.com/watch?v=V7zr7vG5FY0
+
 The Glenlivet 18
-https://www.youtube.com/watch?v=kM-iM55b48g
+0,7 л · 15240 RUB
+https://decanter.ru/product/glenlivet-18-years-old-batch-reserve-id159568
+АлкорИтм · https://www.youtube.com/watch?v=kM-iM55b48g
+Whisky.com · https://www.youtube.com/watch?v=x3hnnYgRSJE
+
 The Glenlivet 15
-https://www.youtube.com/watch?v=7fjTyg_G2tw
+0,7 л · 11190 RUB
+https://decanter.ru/product/glenlivet-15-yo-french-oak-reserve-id2032
+АлкорИтм · https://www.youtube.com/watch?v=7fjTyg_G2tw
+Kanwar Anand · https://www.youtube.com/watch?v=potDBYCXH70
+
 The Glenlivet Nàdurra
-https://www.youtube.com/watch?v=VTAm5r3teSk
+Oloroso Matured · 0,7 л · 9163 RUB
+https://www.cru.ru/whisky/scotch/glenlivet-nadurra-oloroso-matured/
+АлкорИтм · https://www.youtube.com/watch?v=VTAm5r3teSk
+Whisky.com · https://www.youtube.com/watch?v=E4Ejql_CJ2c
+
 The Glenlivet Master Distiller’s Reserve
-https://www.youtube.com/watch?v=KYPldRCqt00
+1 л · 135 GBP
+https://djctrading.co.uk/product/glenlivet-master-distillers-reserve-1l/
+АлкорИтм · https://www.youtube.com/watch?v=KYPldRCqt00
+Whisky.com · https://www.youtube.com/watch?v=fMydRPU_dUE
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.3433%2C-3.3387</description>
@@ -512,14 +650,23 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.3433%2C
     </Placemark>
     <Placemark>
       <name>The Macallan</name>
-      <description>Спейсайд
+      <description>Шотландия
+Спейсайд
 Крейгеллаки, западный берег реки Спей
+История начинается в 1824 году. В новом здании, открытом в 2018 году, сохранили характерную форму небольших медных кубов.
+https://en.wikipedia.org/wiki/The_Macallan_distillery
 
-Macallan Double Cask 12 · 0,7 л · Москва · 13540 ₽
+Macallan Double Cask 12
+0,7 л · 13540 RUB
 https://decanter.ru/product/macallan-double-cask-12-years-old-id15253
-https://www.youtube.com/watch?v=_izLb133q3k
+АлкорИтм · https://www.youtube.com/watch?v=_izLb133q3k
+Whisky.com · https://www.youtube.com/watch?v=jliXu2ljroY
+
 The Macallan Sherry Oak 12
-https://www.youtube.com/watch?v=oLRzBTp4AcU
+0,7 л · 12030 RUB
+https://decanter.ru/product/macallan-sherry-oak-collection-12-years-old-id267983
+АлкорИтм · https://www.youtube.com/watch?v=oLRzBTp4AcU
+Gwhisky · https://www.youtube.com/watch?v=jFoJx7Wri-Y
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.48482%2C-3.21099</description>
@@ -535,18 +682,35 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.48482%2
     </Placemark>
     <Placemark>
       <name>Aberlour</name>
-      <description>Спейсайд
+      <description>Шотландия
+Спейсайд
 Аберлауэр, у впадения ручья Лауэр в Спей
+Джеймс Флеминг основал производство в 1879 году. В линейке часто сочетают выдержку в бочках из-под бурбона и хереса.
+https://en.wikipedia.org/wiki/Aberlour_distillery
 
-Aberlour 12 · 0,7 л · Москва · 5980 ₽
+Aberlour 12
+0,7 л · 5980 RUB
 https://decanter.ru/product/aberlour-12-years-old-id4950
-https://www.youtube.com/watch?v=Dj-p7Ir3Pkk
+АлкорИтм · https://www.youtube.com/watch?v=Dj-p7Ir3Pkk
+Whiskey Vault · https://www.youtube.com/watch?v=_kJRBFtSPio
+
 Aberlour 14 Double Cask Matured
-https://www.youtube.com/watch?v=2N6mK6u8o5I
+0,7 л · 11000 RUB
+https://decanter.ru/product/aberlour-14-years-old-id254136
+АлкорИтм · https://www.youtube.com/watch?v=2N6mK6u8o5I
+Whisky.com · https://www.youtube.com/watch?v=WL4srbJQUdo
+
 Aberlour 10 Forest Reserve
-https://www.youtube.com/watch?v=1uRNJeqHbkk
+0,7 л · 5700 RUB
+https://decanter.ru/product/aberlour-forest-reserve-10-years-old-id279300
+АлкорИтм · https://www.youtube.com/watch?v=1uRNJeqHbkk
+
 Aberlour A’bunadh
-https://www.youtube.com/watch?v=BczDYSLqkmw
+Batch 80 · 0,7 л · 18950 RUB · под заказ
+https://decanter.ru/product/aberlour-abunadh-batch-80-id255140
+Номер партии имеет значение. A’bunadh разливают без снижения крепости до единого значения.
+АлкорИтм · https://www.youtube.com/watch?v=BczDYSLqkmw
+Whisky.com · https://www.youtube.com/watch?v=Jrs_ofDYp4s
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.46677%2C-3.22653</description>
@@ -562,11 +726,16 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.46677%2
     </Placemark>
     <Placemark>
       <name>The Balvenie</name>
-      <description>Спейсайд
+      <description>Шотландия
+Спейсайд
 Даффтаун, к северу от Glenfiddich
+Уильям Грант построил вискикурню в 1892 году по соседству с Glenfiddich. Здесь сохранились собственные солодовня и бондарня.
+https://en.wikipedia.org/wiki/Balvenie_distillery
 
-Balvenie Doublewood 12 · 0,7 л · Москва · 8824 ₽
+Balvenie Doublewood 12
+0,7 л · 8824 RUB
 https://decanter.ru/product/balvenie-doublewood-12-yo-malt-scotch-whisky-id3999
+The Whiskey Dictionary · https://www.youtube.com/watch?v=MWPzYmca3Yg
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.45822%2C-3.12909</description>
@@ -582,13 +751,22 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.45822%2
     </Placemark>
     <Placemark>
       <name>Auchentoshan</name>
-      <description>Лоуленд
+      <description>Шотландия
+Лоуленд
 Клайдбанк, к западу от Глазго
+Основана в 1823 году. Для шотландского солодового виски здесь применяют редкую тройную перегонку.
+https://en.wikipedia.org/wiki/Auchentoshan_distillery
 
-Auchentoshan American Oak · 0,7 л · Москва · 3990 ₽
+Auchentoshan American Oak
+0,7 л · 3990 RUB
 https://decanter.ru/product/auchentoshan-american-oak-id6832
+Whisky.com · https://www.youtube.com/watch?v=P5n3bot95cY
+
 Auchentoshan 12
-https://www.youtube.com/watch?v=hxFpdldfrjs
+0,7 л · 5500 RUB
+https://decanter.ru/product/auchentoshan-12-years-id3356
+АлкорИтм · https://www.youtube.com/watch?v=hxFpdldfrjs
+Whiskey Vault · https://www.youtube.com/watch?v=29ZLF83iR8g
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.92263%2C-4.43791</description>
@@ -604,12 +782,17 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.92263%2
     </Placemark>
     <Placemark>
       <name>Glenkinchie</name>
-      <description>Лоуленд
+      <description>Шотландия
+Лоуленд
 Восточный Лотиан, к юго-востоку от Эдинбурга
+Братья Рейт построили вискикурню около 1837 года. В бывшей солодовне находится музей с действующей моделью производства.
+https://en.wikipedia.org/wiki/Glenkinchie_distillery
 
-Glenkinchie 12 · 0,75 л · Москва · 8590 ₽
+Glenkinchie 12
+0,75 л · 8590 RUB · под заказ
 https://decanter.ru/product/glenkinchie-12-years-old-id2161
-https://www.youtube.com/watch?v=dqmfn1D2qAo
+АлкорИтм · https://www.youtube.com/watch?v=dqmfn1D2qAo
+Whisky.com · https://www.youtube.com/watch?v=Ljb4ovlA7fI
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.89104%2C-2.89011</description>
@@ -625,14 +808,24 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.89104%2
     </Placemark>
     <Placemark>
       <name>Springbank</name>
-      <description>Кэмпбелтаун
+      <description>Шотландия
+Кэмпбелтаун
 Кэмпбелтаун, юг полуострова Кинтайр
+Работает с 1828 года. Здесь сами солодят ячмень и разливают готовый виски, а для марок Springbank, Longrow и Hazelburn используют разные схемы перегонки.
+https://en.wikipedia.org/wiki/Springbank_distillery
 
-Springbank 10 · 0,7 л · Москва · 8990 ₽
+Springbank 10
+0,7 л · 8990 RUB
 https://vinotheque.ru/catalog/krepkiy_alkogol/viski/viski_springbank_10_let_0_7_l_p_u/
+В розливе 2021 года обозреватель отмечает восковую текстуру, грейпфрут и лайм, затем дым и перец.
+https://www.whiskynotes.be/2022/springbank/springbank-10-12-15-18-years-2021/
+Whiskey is a Journey · https://www.youtube.com/watch?v=n8rF_139Z0o
+
 Springbank Vintage 1997 Batch 1
-https://www.youtube.com/watch?v=WMteDlWxPZg
-https://www.youtube.com/watch?v=hf_PGES_oLE
+0,7 л · 165 GBP · нет в наличии
+https://hedonism.co.uk/products/springbank-vintage-batch-1-1997
+АлкорИтм · https://www.youtube.com/watch?v=WMteDlWxPZg
+АлкорИтм · https://www.youtube.com/watch?v=hf_PGES_oLE
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.4254%2C-5.6084</description>
@@ -648,11 +841,16 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.4254%2C
     </Placemark>
     <Placemark>
       <name>Glen Scotia</name>
-      <description>Кэмпбелтаун
+      <description>Шотландия
+Кэмпбелтаун
 Кэмпбелтаун, северная сторона бухты
+Основана в 1832 году как Scotia. Одна пара кубов даёт спирты как из торфяного, так и из недымного солода.
+https://en.wikipedia.org/wiki/Glen_Scotia_distillery
 
-Glen Scotia Double Cask · 0,7 л · Москва · 6110 ₽
+Glen Scotia Double Cask
+0,7 л · 6110 RUB
 https://decanter.ru/product/glen-scotia-double-cask-id80716
+Whisky.com · https://www.youtube.com/watch?v=3ulrYUEzpk8
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.4293%2C-5.6047</description>
@@ -668,13 +866,23 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.4293%2C
     </Placemark>
     <Placemark>
       <name>Lochranza</name>
-      <description>Хайленд
+      <description>Шотландия
+Хайленд
 Север острова Арран, деревня Лохранза
+Открылась в 1995 году. После запуска второй площадки на юге острова название Lochranza отличает эту вискикурню от Lagg.
+https://en.wikipedia.org/wiki/Arran_distillery
 
-Arran 10 · 0,7 л · Москва · 6830 ₽
+Arran 10
+0,7 л · 6830 RUB
 https://decanter.ru/product/arran-10-years-id3360
+Whiskey is a Journey · https://www.youtube.com/watch?v=R8OEkgQSX3g
+
 Arran Sauternes Cask
-https://www.youtube.com/watch?v=2N6mK6u8o5I
+0,7 л · 10500 RUB
+https://decanter.ru/product/arran-sauternes-cask-finish-id3364
+Для финиша используют бочки из-под сладкого белого вина из Сотерна.
+АлкорИтм · https://www.youtube.com/watch?v=2N6mK6u8o5I
+Gwhisky · https://www.youtube.com/watch?v=2Zg6guWvl_c
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.69944%2C-5.28028</description>
@@ -690,13 +898,21 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.69944%2
     </Placemark>
     <Placemark>
       <name>Pulteney</name>
-      <description>Хайленд
+      <description>Шотландия
+Хайленд
 Уик, северо-восточное побережье
+Основана в 1826 году в рыбацком порту Уик. Первый перегонный куб легко узнать по плоской верхушке.
+https://en.wikipedia.org/wiki/Old_Pulteney_distillery
 
-Old Pulteney 12 · 0,7 л · Москва · 6550 ₽
+Old Pulteney 12
+0,7 л · 5730 RUB
 https://decanter.ru/product/old-pulteney-12-years-old-id105267
+Casks-n-Que · https://www.youtube.com/watch?v=s901nujmg1w
+
 Old Pulteney · выдержка не уточнена
-https://www.youtube.com/watch?v=EoGfz3cqDTA
+12 лет · 0,7 л · 5730 RUB
+https://decanter.ru/product/old-pulteney-12-years-old-id105267
+АлкорИтм · https://www.youtube.com/watch?v=EoGfz3cqDTA
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=58.43556%2C-3.08463</description>
@@ -712,13 +928,22 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=58.43556%2
     </Placemark>
     <Placemark>
       <name>Old Bushmills</name>
-      <description>Антрим
+      <description>Остров Ирландия
+Антрим
 Бушмилс, графство Антрим, Северная Ирландия
+Сама вискикурня зарегистрирована в 1784 году. Дата 1608 на этикетках относится к региональной лицензии на перегонку.
+https://en.wikipedia.org/wiki/Old_Bushmills_Distillery
 
-Bushmills 10 · 0,7 л · Москва · 5920 ₽
+Bushmills 10
+0,7 л · 5920 RUB
 https://decanter.ru/product/bushmills-10-yo-id2055
+Whisky.com · https://www.youtube.com/watch?v=6FeNbqVzOQo
+
 Bushmills Black Bush
-https://www.youtube.com/watch?v=_izLb133q3k
+0,7 л · 3170 RUB
+https://decanter.ru/product/bushmills-black-bush-id2056
+АлкорИтм · https://www.youtube.com/watch?v=_izLb133q3k
+Whisky.com · https://www.youtube.com/watch?v=A_wwcQNxOlM
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.20179%2C-6.52073</description>
@@ -734,15 +959,30 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.20179%2
     </Placemark>
     <Placemark>
       <name>Midleton</name>
-      <description>Корк
+      <description>Остров Ирландия
+Корк
 Мидлтон, графство Корк
+Современный комплекс открыт в 1975 году рядом со старой вискикурней. Здесь есть и медные кубы для pot still, и колонны для зернового виски.
+https://en.wikipedia.org/wiki/New_Midleton_Distillery
 
-Redbreast 12 · 0,7 л · Москва · 8700 ₽
+Redbreast 12
+0,7 л · 8700 RUB · под заказ
 https://decanter.ru/product/redbreast-12-yo-id5332
+Хересную сладость сменяют перечные и травянистые ноты. Послевкусие долгое, согревающее.
+https://thewhiskeywash.com/reviews/whiskey-review-redbreast-12/
+Whiskey Vault · https://www.youtube.com/watch?v=I6stmin_260
+
 Paddy
-https://www.youtube.com/watch?v=NiyldeHewTI
+0,7 л · 2750 RUB · под заказ
+https://decanter.ru/product/paddy-id83790
+АлкорИтм · https://www.youtube.com/watch?v=NiyldeHewTI
+The Whiskey Dictionary · https://www.youtube.com/watch?v=lU1aRpupihY
+
 Jameson
-https://www.youtube.com/watch?v=vBe0M8FK93Q
+0,7 л · 2370 RUB
+https://decanter.ru/product/jameson-id1501
+АлкорИтм · https://www.youtube.com/watch?v=vBe0M8FK93Q
+Whisky.com · https://www.youtube.com/watch?v=0T2QlkVtJG4
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=51.91749%2C-8.16278</description>
@@ -758,13 +998,22 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=51.91749%2
     </Placemark>
     <Placemark>
       <name>Wild Turkey</name>
-      <description>Кентукки
+      <description>США
+Кентукки
 Лоренсберг, долина реки Кентукки
+Марка появилась в 1940 году. Число 101 на этикетке обозначает американскую шкалу proof и соответствует крепости 50,5%.
+https://en.wikipedia.org/wiki/Wild_Turkey_(bourbon)
 
-Wild Turkey 101 · 0,7 л · Москва · 6800 ₽
+Wild Turkey 101
+0,7 л · 6800 RUB · под заказ
 https://decanter.ru/product/wild-turkey-101-id12675
+101 proof соответствует 50,5% алкоголя.
+Bourbon Junkies · https://www.youtube.com/watch?v=azTLMVsD62Q
+
 Wild Turkey · версия не уточнена
-https://www.youtube.com/watch?v=pNVYVS4wtMA
+Wild Turkey 81 · 1 л · 6810 RUB · под заказ
+https://decanter.ru/product/wild-turkey-81-id267743
+АлкорИтм · https://www.youtube.com/watch?v=pNVYVS4wtMA
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=38.04056%2C-84.85384</description>
@@ -780,13 +1029,18 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=38.04056%2
     </Placemark>
     <Placemark>
       <name>Maker’s Mark</name>
-      <description>Кентукки
+      <description>США
+Кентукки
 Лоретто, округ Марион
+Первую партию заложили в 1954 году. Вместо ржи в рецепте используют красную озимую пшеницу, а горлышко бутылки покрывают красным воском.
+https://en.wikipedia.org/wiki/Maker%27s_Mark
 
-Maker’s Mark · 0,7 л · Москва · 3580 ₽
+Maker’s Mark
+0,7 л · 3580 RUB
 https://decanter.ru/product/makers-mark-id2067
-https://www.youtube.com/watch?v=oh5hKiPAZ-E
-https://www.youtube.com/watch?v=3fFnJoXzMng
+АлкорИтм · https://www.youtube.com/watch?v=oh5hKiPAZ-E
+АлкорИтм · https://www.youtube.com/watch?v=3fFnJoXzMng
+Whiskey Wars · https://www.youtube.com/watch?v=6sLF1xPKvd8
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=37.64778%2C-85.34889</description>
@@ -802,11 +1056,16 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=37.64778%2
     </Placemark>
     <Placemark>
       <name>Yamazaki</name>
-      <description>Осака
+      <description>Япония
+Осака
 Симамото, префектура Осака
+Строительство началось в 1923 году. На одной площадке сочетают кубы разной формы и бочки из разных пород дуба, включая японскую мидзунару.
+https://en.wikipedia.org/wiki/Yamazaki_distillery
 
-Yamazaki 12 · 0,7 л · Москва · 30000 ₽
+Yamazaki 12
+0,7 л · 30000 RUB
 https://decanter.ru/product/suntory-yamazaki-12-years-id3306
+Uncensored Whiskey Reviews · https://www.youtube.com/watch?v=6mKcdy8yQWg
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=34.893194%2C135.674556</description>
@@ -822,11 +1081,16 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=34.893194%
     </Placemark>
     <Placemark>
       <name>Hakushu</name>
-      <description>Яманаси
+      <description>Япония
+Яманаси
 Хокуто, у подножия Японских Альп
+Suntory открыла вискикурню в 1973 году. Она стоит в лесу у подножия Японских Альп на высоте около 700 метров.
+https://en.wikipedia.org/wiki/Hakushu_distillery
 
-Suntory Hakushu 12 · 0,7 л · Москва · 31000 ₽
+Suntory Hakushu 12
+0,7 л · 30000 RUB
 https://decanter.ru/product/suntory-hakushu-12-years-id3366
+Whiskey is a Journey · https://www.youtube.com/watch?v=-DxTkTrrbto
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=35.82667%2C138.30167</description>
@@ -842,12 +1106,17 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=35.82667%2
     </Placemark>
     <Placemark>
       <name>Cooley</name>
-      <description>Лаут
+      <description>Остров Ирландия
+Лаут
 Полуостров Кули, графство Лаут
+В 1987 году Джон Тилинг переоборудовал спиртовой завод на полуострове Кули. Здесь делают в том числе редкий для Ирландии торфяной солодовый виски.
+https://www.whisky.com/whisky-database/distilleries/details/cooley.html
 
-Connemara Peated Single Malt · 0,7 л · Москва · 4660 ₽
+Connemara Peated Single Malt
+0,7 л · 4660 RUB · под заказ
 https://decanter.ru/product/connemara-peated-single-malt-id263066
-https://www.youtube.com/watch?v=SlnoJtkBA_Y
+АлкорИтм · https://www.youtube.com/watch?v=SlnoJtkBA_Y
+Whisky.com · https://www.youtube.com/watch?v=UjiK-2YLONo
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=53.996639%2C-6.221556</description>
@@ -863,12 +1132,20 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=53.996639%
     </Placemark>
     <Placemark>
       <name>Cragganmore</name>
-      <description>Спейсайд
+      <description>Шотландия
+Спейсайд
 Баллиндаллох, долина Спея
+Джон Смит основал вискикурню в 1869 году рядом с железной дорогой. У кубов второй перегонки плоские верхушки.
+https://en.wikipedia.org/wiki/Cragganmore_distillery
 
 Cragganmore 12
-https://www.youtube.com/watch?v=BIBRxZoutEg
-https://www.youtube.com/watch?v=mmmqr06W76s
+0,7 л · 7890 RUB
+https://decanter.ru/product/cragganmore-12-years-old-id246947
+АлкорИтму этот релиз не понравился. WhiskyNotes хвалит аромат абрикоса и мёда, но отмечает горечь во вкусе.
+https://www.whiskynotes.be/2018/cragganmore/cragganmore-12-years/
+АлкорИтм · https://www.youtube.com/watch?v=BIBRxZoutEg
+АлкорИтм · https://www.youtube.com/watch?v=mmmqr06W76s
+Whisky.com · https://www.youtube.com/watch?v=EyBhrmdMQT8
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.41028%2C-3.395</description>
@@ -884,14 +1161,24 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.41028%2
     </Placemark>
     <Placemark>
       <name>Jack Daniel’s</name>
-      <description>Теннесси
+      <description>США
+Теннесси
 Линчберг, родник Кейв-Спринг
+Свою историю марка ведёт с 1866 года. Перед выдержкой спирт медленно проходит сквозь слой угля из сахарного клёна.
+https://en.wikipedia.org/wiki/Jack_Daniel%27s
 
 Jack Daniel’s
-https://www.youtube.com/watch?v=WFI9opd7Jwg
-https://www.youtube.com/watch?v=3fFnJoXzMng
+Old No. 7 · 0,7 л · 2500 RUB
+https://decanter.ru/product/jack-daniels-no-7-tennessee-id2072
+АлкорИтм · https://www.youtube.com/watch?v=WFI9opd7Jwg
+АлкорИтм · https://www.youtube.com/watch?v=3fFnJoXzMng
+Whisky.com · https://www.youtube.com/watch?v=fridhw47nhI
+
 Jack Daniel’s Single Barrel
-https://www.youtube.com/watch?v=PmQ6gHw6qOs
+0,75 л · 7330 RUB
+https://decanter.ru/product/jack-daniels-single-barrel-id848
+АлкорИтм · https://www.youtube.com/watch?v=PmQ6gHw6qOs
+Whisky.com · https://www.youtube.com/watch?v=lPbnAYEGGJY
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=35.285%2C-86.36806</description>
@@ -907,13 +1194,22 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=35.285%2C-
     </Placemark>
     <Placemark>
       <name>Tullamore D.E.W.</name>
-      <description>Оффали
+      <description>Остров Ирландия
+Оффали
 Талламор, современная вискикурня марки. Выдержанные релизы могут происходить с других площадок.
+Производство вернулось в Талламор в 2014 году после шестидесятилетнего перерыва. Старый завод закрылся в 1954 году.
+https://en.wikipedia.org/wiki/Tullamore_Distillery
 
 Tullamore D.E.W. 18
-https://www.youtube.com/watch?v=dWHbwGKjhg4
+0,7 л · 13600 RUB
+https://alkowine.ru/viski-tullamore-dew-18-years-old-07-l/
+АлкорИтм · https://www.youtube.com/watch?v=dWHbwGKjhg4
+АЛКОПАРФЮМЕР · https://www.youtube.com/watch?v=4A4Tn8uu3ik
+
 Tullamore D.E.W. 10 Single Malt
-https://www.youtube.com/watch?v=6KvvbNAQ85M
+0,7 л · 3591 RUB · нет в наличии
+https://winecantina.ru/catalog/whisky/talmor_dyu_10_letniy_v_podarochnoy_korobke_700_ml/
+АлкорИтм · https://www.youtube.com/watch?v=6KvvbNAQ85M
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=53.25323%2C-7.50074</description>
@@ -929,11 +1225,17 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=53.25323%2
     </Placemark>
     <Placemark>
       <name>Torabhaig</name>
-      <description>Хайленд
+      <description>Шотландия
+Хайленд
 Полуостров Слит на юге острова Скай
+Перегонку начали в январе 2017 года в восстановленных зданиях фермы. Это вторая действующая легальная вискикурня Ская после Talisker.
+https://en.wikipedia.org/wiki/Torabhaig_distillery
 
 Torabhaig
-https://www.youtube.com/watch?v=mhsQkDQpRiQ
+Allt Gleann Legacy Series Batch Strength · 0,7 л · 10710 RUB
+https://decanter.ru/product/torabhaig-allt-gleann-legacy-series-batch-strength-id251933
+АлкорИтм · https://www.youtube.com/watch?v=mhsQkDQpRiQ
+Whiskey Vault · https://www.youtube.com/watch?v=ZNvd1zigBzg
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.11301%2C-5.84856</description>
@@ -949,12 +1251,18 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.11301%2
     </Placemark>
     <Placemark>
       <name>Laizhou</name>
-      <description>Сычуань
+      <description>Китай
+Сычуань
 Цюнлай, к западу от Чэнду
+Комплекс построили в 2021 году. В Цюнлае, традиционном центре производства байцзю, теперь делают и солодовый виски.
+https://www.whisky.com/whisky-database/distilleries/details/laizhou.html
 
 Laizhou Single Malt
-https://www.youtube.com/watch?v=VZIhWvG355Q
-https://www.youtube.com/watch?v=H6lQwn3JIFA
+PX Sherry Cask · Cask Strength · 0,7 л · 94.99 EUR
+https://www.homeofmalts.com/en/29866/laizhou-px-sherry-cask-cask-strength-chinese-single-malt-whisky
+АлкорИтм · https://www.youtube.com/watch?v=VZIhWvG355Q
+АлкорИтм · https://www.youtube.com/watch?v=H6lQwn3JIFA
+The Whisky Scribe · https://www.youtube.com/watch?v=sHZpXyzLPf0
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=30.39473%2C103.50769</description>
@@ -970,11 +1278,17 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=30.39473%2
     </Placemark>
     <Placemark>
       <name>Rampur</name>
-      <description>Уттар-Прадеш
+      <description>Индия
+Уттар-Прадеш
 Рампур, площадка производителя Radico Khaitan. В купаже есть шотландские спирты.
+Предприятие основано в 1943 году как Rampur Distillery. Сегодня Radico Khaitan выпускает и индийский single malt, и купажи.
+https://en.wikipedia.org/wiki/Radico_Khaitan
 
 Royal Ranthambore
-https://www.youtube.com/watch?v=jLnkf4jbLdM
+0,75 л · 4640 RUB · под заказ
+https://decanter.ru/product/royal-ranthambore-id263796
+АлкорИтм · https://www.youtube.com/watch?v=jLnkf4jbLdM
+Whisky reviews English · https://www.youtube.com/watch?v=PdbWAP2XqeE
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=28.77476%2C79.03531</description>
@@ -990,11 +1304,17 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=28.77476%2
     </Placemark>
     <Placemark>
       <name>Strathisla</name>
-      <description>Спейсайд
+      <description>Шотландия
+Спейсайд
 Кит, дом Chivas Regal. В купаж входят спирты нескольких вискикурен.
+Основана в 1786 году как Milltown. Название Strathisla закрепилось после приобретения предприятия Chivas Brothers в 1950 году.
+https://en.wikipedia.org/wiki/Strathisla_distillery
 
 Chivas Regal 12
-https://www.youtube.com/watch?v=zNpYZlHYzjw
+0,7 л · 4020 RUB
+https://decanter.ru/product/chivas-regal-12-yo-id725
+АлкорИтм · https://www.youtube.com/watch?v=zNpYZlHYzjw
+Whiskey Vault · https://www.youtube.com/watch?v=ikA5un1MuMI
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.54649%2C-2.95427</description>
@@ -1010,12 +1330,18 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.54649%2
     </Placemark>
     <Placemark>
       <name>Teeling</name>
-      <description>Дублин
+      <description>Остров Ирландия
+Дублин
 Дублин, район Либертис. Отмечена вискикурня марки.
+В 2015 году братья Тилинг открыли здесь первую новую дублинскую вискикурню более чем за столетие. Для тройной перегонки установили три медных куба.
+https://en.wikipedia.org/wiki/Teeling_Distillery
 
 Teeling Whiskey
-https://www.youtube.com/watch?v=3YwcpADevd4
-https://www.youtube.com/watch?v=l4oBHgkkuu8
+Teeling Irish Whiskey Blend · 0,7 л · 4300 RUB
+https://decanter.ru/product/teeling-irish-whiskey-blend-id242558
+АлкорИтм · https://www.youtube.com/watch?v=3YwcpADevd4
+АлкорИтм · https://www.youtube.com/watch?v=l4oBHgkkuu8
+Whisky.com · https://www.youtube.com/watch?v=XE6OyERBF5U
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=53.33786%2C-6.27683</description>
@@ -1031,16 +1357,29 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=53.33786%2
     </Placemark>
     <Placemark>
       <name>Jim Beam</name>
-      <description>Кентукки
+      <description>США
+Кентукки
 Клермонт, площадка James B. Beam
+Семья Бим ведёт историю производства с 1795 года. Современное название Jim Beam появилось в 1943 году в честь Джеймса Бима.
+https://en.wikipedia.org/wiki/Jim_Beam
 
 Jim Beam
-https://www.youtube.com/watch?v=FeKMp-564y8
-https://www.youtube.com/watch?v=3fFnJoXzMng
+White Label · 0,75 л · 2040 RUB
+https://decanter.ru/product/jim-beam-id1366
+АлкорИтм · https://www.youtube.com/watch?v=FeKMp-564y8
+АлкорИтм · https://www.youtube.com/watch?v=3fFnJoXzMng
+Whiskey Vault · https://www.youtube.com/watch?v=E8xe35e516A
+
 Jim Beam Double Oak
-https://www.youtube.com/watch?v=k6Ebpmlgn8k
+0,7 л · 4310 RUB
+https://decanter.ru/product/jim-beam-double-oak-id14040
+АлкорИтм · https://www.youtube.com/watch?v=k6Ebpmlgn8k
+Whiskey Vault · https://www.youtube.com/watch?v=sXhB-U3Ox5k
+
 Jim Beam Black Triple Aged
-https://www.youtube.com/watch?v=PmQ6gHw6qOs
+1 л · 4260 RUB · под заказ
+https://decanter.ru/product/jim-beam-black-triple-aged-6-years-old-id179608
+АлкорИтм · https://www.youtube.com/watch?v=PmQ6gHw6qOs
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=37.92998%2C-85.65381</description>
@@ -1056,13 +1395,23 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=37.92998%2
     </Placemark>
     <Placemark>
       <name>Dufftown</name>
-      <description>Спейсайд
+      <description>Шотландия
+Спейсайд
 Даффтаун, долина реки Даллан
+Основана в 1895 году в здании бывшей мельницы. Название The Singleton также встречается на виски с других шотландских площадок.
+https://en.wikipedia.org/wiki/Dufftown_distillery
 
 The Singleton 12
-https://www.youtube.com/watch?v=hUre-V0Qcr4
+Luscious Nectar · 0,7 л · 4470 RUB
+https://decanter.ru/product/singleton-luscious-nectar-12-years-old-id254495
+АлкорИтм · https://www.youtube.com/watch?v=hUre-V0Qcr4
+Погребок · https://www.youtube.com/watch?v=p4OjK0dQn6w
+
 The Singleton of Dufftown 17 Special Release
-https://www.youtube.com/watch?v=aZkc1NNpBG8
+0,7 л · 18940 RUB
+https://decanter.ru/product/the-singleton-17-years-old-special-release-2020-id169764
+АлкорИтм · https://www.youtube.com/watch?v=aZkc1NNpBG8
+Malt Activist · https://www.youtube.com/watch?v=TEFVVr6kVvk
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.43575%2C-3.12782</description>
@@ -1078,11 +1427,17 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.43575%2
     </Placemark>
     <Placemark>
       <name>Glen Moray</name>
-      <description>Спейсайд
+      <description>Шотландия
+Спейсайд
 Элгин, берег реки Лосси
+В 1897 году бывшую пивоварню на реке Лосси переоборудовали для перегонки виски. Здесь экспериментируют с бочками из-под вина.
+https://en.wikipedia.org/wiki/Glen_Moray_distillery
 
 Glen Moray 12
-https://www.youtube.com/watch?v=09L767qGtjA
+0,7 л · 3750 RUB
+https://decanter.ru/product/glen-moray-12-years-id103497
+АлкорИтм · https://www.youtube.com/watch?v=09L767qGtjA
+Whisky.com · https://www.youtube.com/watch?v=U4oe-DqwYlc
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.64444%2C-3.34111</description>
@@ -1098,11 +1453,17 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.64444%2
     </Placemark>
     <Placemark>
       <name>Glenfarclas</name>
-      <description>Спейсайд
+      <description>Шотландия
+Спейсайд
 У подножия горы Бенриннес
+Основана в 1836 году. С 1865 года ею управляет семья Грант, а перегонные кубы нагревают прямым огнём.
+https://en.wikipedia.org/wiki/Glenfarclas_distillery
 
 Glenfarclas 16
-https://www.youtube.com/watch?v=g6w8EZaNcN8
+0,7 л · 14000 RUB
+https://decanter.ru/product/glenfarclas-16-years-old-sherry-cask-matured-id272341
+АлкорИтм · https://www.youtube.com/watch?v=g6w8EZaNcN8
+Whisky.com · https://www.youtube.com/watch?v=fl-3JyCTAao
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.427%2C-3.31636</description>
@@ -1118,11 +1479,18 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.427%2C-
     </Placemark>
     <Placemark>
       <name>Benriach</name>
-      <description>Спейсайд
+      <description>Шотландия
+Спейсайд
 Южнее Элгина, по дороге в Ротс
+Открылась в 1898 году, но вскоре перегонку остановили. Солодовня продолжала снабжать соседний Longmorn до возобновления производства в 1965 году.
+https://en.wikipedia.org/wiki/BenRiach_distillery
 
 Benriach The Original Ten
-https://www.youtube.com/watch?v=eRGdjd6g55E
+0,7 л · 6590 RUB
+https://decanter.ru/product/benriach-the-original-ten-id195000
+АлкорИтм находит вкус резким даже после выдержки в трёх типах бочек.
+АлкорИтм · https://www.youtube.com/watch?v=eRGdjd6g55E
+Whisky.com · https://www.youtube.com/watch?v=EQON-33sGnM
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.61194%2C-3.29278</description>
@@ -1138,13 +1506,21 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.61194%2
     </Placemark>
     <Placemark>
       <name>Auchroisk</name>
-      <description>Спейсайд
+      <description>Шотландия
+Спейсайд
 Малбен, недалеко от реки Спей
+Строительство началось в 1972 году, первая перегонка прошла в 1974-м. Виски отсюда раньше продавали под маркой The Singleton of Auchroisk.
+https://en.wikipedia.org/wiki/Auchroisk_distillery
 
 Auchroisk Octave
-https://www.youtube.com/watch?v=9mueljcb1pY
+The Octave 1988 · 22 года · 0,7 л · 75.18 GBP
+https://www.masterofmalt.com/whiskies/auchroisk-22-year-old-1988-the-octave-duncan-taylor-whisky/
+АлкорИтм · https://www.youtube.com/watch?v=9mueljcb1pY
+
 Balmore Dru 8
-https://www.youtube.com/watch?v=vp0xlK7j50Y
+0,7 л · 5481 RUB
+https://winecantina.ru/catalog/whisky/viski-balmore-dru-speyside-8-years-old-in-tube-0-7-l/
+АлкорИтм · https://www.youtube.com/watch?v=vp0xlK7j50Y
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.548%2C-3.11553</description>
@@ -1160,13 +1536,25 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.548%2C-
     </Placemark>
     <Placemark>
       <name>Kavalan</name>
-      <description>Илань
+      <description>Тайвань
+Илань
 Юаньшань, равнина Илань
+Вискикурню основали в 2005 году. В жарком климате Тайваня спирт быстрее взаимодействует с древесиной и интенсивнее испаряется из бочек.
+https://en.wikipedia.org/wiki/Kavalan_Distillery
 
 Kavalan Solist Fino Sherry Cask
-https://www.youtube.com/watch?v=NjhDDhTuMls
+Single Cask 57,1% · 0,7 л · 63120 RUB
+https://decanter.ru/product/kavalan-solist-fino-sherry-cask-single-cask-id134068
+Fino — сухой херес. Для этой серии используют бочки из-под него, крепость меняется от бочки к бочке.
+АлкорИтм · https://www.youtube.com/watch?v=NjhDDhTuMls
+Whisky In The 6 · https://www.youtube.com/watch?v=qcDSzLRNIro
+
 Kavalan Solist Port Cask 58,6%
-https://www.youtube.com/watch?v=CP4BR1okjAc
+0,7 л · 125.99 EUR
+https://kuhns.shop/en/products/kavalan-solist-port-cask-taiwanese-single-malt-whisky-0-7l-alc-57-1-vol
+В плейлисте разливают версию 58,6%. Второй автор пробует бочку крепостью 57,1% и отмечает тёмную вишню, сливу и шоколад.
+АлкорИтм · https://www.youtube.com/watch?v=CP4BR1okjAc
+Cask and a Glass · https://www.youtube.com/watch?v=W2THXeGTQtM
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=24.7137%2C121.6919</description>
@@ -1182,13 +1570,22 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=24.7137%2C
     </Placemark>
     <Placemark>
       <name>Glenburgie</name>
-      <description>Спейсайд
+      <description>Шотландия
+Спейсайд
 Между Форресом и Элгином. Один из источников солодового виски для Ballantine’s.
+Первые упоминания относятся к 1810 году. В 2004 году предприятие перестроили, сохранив форму прежних перегонных кубов.
+https://en.wikipedia.org/wiki/Glenburgie_distillery
 
 Ballantine’s
-https://www.youtube.com/watch?v=STJFBUt-HFA
+Finest · 0,7 л · 1900 RUB
+https://decanter.ru/product/ballantines-finest-id1451
+АлкорИтм · https://www.youtube.com/watch?v=STJFBUt-HFA
+Whiskey Vault · https://www.youtube.com/watch?v=Fwcckf7Mx-w
+
 Ballantine’s Shawna X
-https://www.youtube.com/watch?v=3fCJcbjI-tE
+0,7 л · 2910 RUB · нет в наличии
+https://decanter.ru/product/ballantines-finest-shawna-x-limited-edition-id194563
+АлкорИтм · https://www.youtube.com/watch?v=3fCJcbjI-tE
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.62383%2C-3.51821</description>
@@ -1204,11 +1601,18 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.62383%2
     </Placemark>
     <Placemark>
       <name>Miyagikyo</name>
-      <description>Мияги
+      <description>Япония
+Мияги
 Сендай, долина реки Никкава. Здесь установлены колонны Coffey компании Nikka.
+Открылась в 1969 году как вторая вискикурня Nikka. Помимо солодовых спиртов здесь получают зерновые на колоннах конструкции Энеаса Коффи.
+https://en.wikipedia.org/wiki/Miyagikyo_distillery
 
 Nikka Coffey Grain
-https://www.youtube.com/watch?v=VCg_7vLqQIE
+0,7 л · 8245 RUB
+https://www.alcoplaza.ru/Whisky/nikka-coffey-grain-07
+Coffey — фамилия изобретателя колонны для перегонки. К кофе название отношения не имеет.
+АлкорИтм · https://www.youtube.com/watch?v=VCg_7vLqQIE
+Whiskey is a Journey · https://www.youtube.com/watch?v=T3px2AgQB-8
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=38.30806%2C140.65056</description>
@@ -1224,13 +1628,24 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=38.30806%2
     </Placemark>
     <Placemark>
       <name>Caol Ila</name>
-      <description>Айла
+      <description>Шотландия
+Айла
 Пролив Айла, к северу от Порт-Аскейга. Источник Stairsneach указан автором обзора.
+Основана в 1846 году. Название по-гэльски означает пролив между Айлой и Джурой, на который выходят окна перегонного зала.
+https://en.wikipedia.org/wiki/Caol_Ila_distillery
 
 Stairsneach 5
-https://www.youtube.com/watch?v=_cYNGFxwfJY
+0,7 л · 3999.99 RUB
+https://kuper.ru/products/22260486-viski-aceo-spirits-stairsneach-islay-odnosolodovyy-700-ml-velikobritaniya-3f44b68
+АлкорИтм · https://www.youtube.com/watch?v=_cYNGFxwfJY
+
 Caol Ila 12
-https://www.youtube.com/watch?v=Fw3r1JD5tGo
+0,7 л · 7910 RUB
+https://decanter.ru/product/caol-ila-aged-12-years-old-id244701
+АлкорИтм выделяет дым. В The Whiskey Wash также отмечают солоноватый вкус и свежую зелень.
+https://thewhiskeywash.com/reviews/whisky-review-caol-ila-12-year-old/
+АлкорИтм · https://www.youtube.com/watch?v=Fw3r1JD5tGo
+Whisky Shared · https://www.youtube.com/watch?v=GiLmp7PDL6Y
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.85448%2C-6.10934</description>
@@ -1246,15 +1661,28 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.85448%2
     </Placemark>
     <Placemark>
       <name>Jura</name>
-      <description>Хайленд
+      <description>Шотландия
+Хайленд
 Крейгхаус, восточный берег острова Джура
+Первую вискикурню здесь основали в 1810 году. После долгого перерыва производство возобновили в 1963 году на новых высоких кубах.
+https://en.wikipedia.org/wiki/Jura_distillery
 
 Jura Winter Edition
-https://www.youtube.com/watch?v=9kE1KHIY-g4
+0,7 л · 5540 RUB
+https://decanter.ru/product/jura-winter-edition-id272179
+АлкорИтм · https://www.youtube.com/watch?v=9kE1KHIY-g4
+Moa Nilsson · https://www.youtube.com/watch?v=v-NWMO1ZgME
+
 Jura Journey
-https://www.youtube.com/watch?v=UKSHiX9vpoI
+0,7 л · 3970 RUB · под заказ
+https://decanter.ru/product/isle-of-jura-journey-id105353
+АлкорИтм · https://www.youtube.com/watch?v=UKSHiX9vpoI
+The Crafty Drammers · https://www.youtube.com/watch?v=dkdEGGkl_Wc
+
 Jura Gagarin
-https://www.youtube.com/watch?v=fovRZtRDqoU
+Цена не найдена
+«Гагарин» — название выпуска на День космонавтики. Независимый розлив Jura по этикетке определить не удалось.
+АлкорИтм · https://www.youtube.com/watch?v=fovRZtRDqoU
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.83289%2C-5.95106</description>
@@ -1270,11 +1698,19 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.83289%2
     </Placemark>
     <Placemark>
       <name>Tomintoul</name>
-      <description>Спейсайд
+      <description>Шотландия
+Спейсайд
 Долина Гленливет, на берегу реки Эйвон
+Основана в 1964 году. Для перегонки используют воду из источника Баллантруан, который дал имя торфяной линейке Old Ballantruan.
+https://en.wikipedia.org/wiki/Tomintoul_distillery
 
 Tomintoul 10
-https://www.youtube.com/watch?v=bVCS2FXJJPs
+0,7 л · 7820 RUB · под заказ
+https://decanter.ru/product/tomintoul-10-years-id80810
+АлкорИтм отмечает мягкость и баланс. Malt Mondays ставит 75 из 100, а Whiskyfun выделяет в аромате яблоко и грушу.
+https://www.whiskyfun.com/2024/A-Few-Tomintouls.html
+АлкорИтм · https://www.youtube.com/watch?v=bVCS2FXJJPs
+Malt Mondays · https://www.youtube.com/watch?v=NxTlc-1nTI4
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.31201%2C-3.41237</description>
@@ -1290,11 +1726,17 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.31201%2
     </Placemark>
     <Placemark>
       <name>Edradour</name>
-      <description>Хайленд
+      <description>Шотландия
+Хайленд
 Холмы к востоку от Питлохри
+Ведёт историю с 1825 года. На той же площадке из сильно окуренного торфом солода делают виски Ballechin.
+https://en.wikipedia.org/wiki/Edradour_distillery
 
 Edradour 10
-https://www.youtube.com/watch?v=m1__YNQNhW0
+0,7 л · 13080 RUB
+https://decanter.ru/product/edradour-10-years-old-43-id274543
+АлкорИтм · https://www.youtube.com/watch?v=m1__YNQNhW0
+Whisky.com · https://www.youtube.com/watch?v=pzSRKJlSMcE
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=56.70089%2C-3.70281</description>
@@ -1310,11 +1752,17 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=56.70089%2
     </Placemark>
     <Placemark>
       <name>Milk &amp; Honey</name>
-      <description>Тель-Авив
+      <description>Израиль
+Тель-Авив
 Тель-Авив, улица Ха-Тхия
+Первую израильскую вискикурню основали в 2013 году. Для экспериментов с выдержкой часть бочек отправляют к Мёртвому морю.
+https://mh-distillery.com/
 
 M&amp;H
-https://www.youtube.com/watch?v=SM1y_c61k0k
+Classic · 0,7 л · 5140 RUB
+https://decanter.ru/product/m-h-classic-id185633
+АлкорИтм · https://www.youtube.com/watch?v=SM1y_c61k0k
+Whiskey Vault · https://www.youtube.com/watch?v=5sLLvIAg7fo
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=32.04997%2C34.7635</description>
@@ -1330,11 +1778,17 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=32.04997%2
     </Placemark>
     <Placemark>
       <name>Blair Athol</name>
-      <description>Хайленд
+      <description>Шотландия
+Хайленд
 Питлохри, одна из вискикурен купажа Bell’s
+Основана в 1798 году под названием Aldour. Позднее вискикурня стала одним из основных поставщиков солодовых спиртов для Bell’s.
+https://en.wikipedia.org/wiki/Blair_Athol_distillery
 
 Bell’s
-https://www.youtube.com/watch?v=7dYNNv6d02o
+Original · 0,7 л · 1850 RUB
+https://decanter.ru/product/bells-original-blended-scotch-id2699
+АлкорИтм · https://www.youtube.com/watch?v=7dYNNv6d02o
+The Single Malt Review · https://www.youtube.com/watch?v=nABOebGnSX4
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=56.69847%2C-3.72083</description>
@@ -1350,13 +1804,23 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=56.69847%2
     </Placemark>
     <Placemark>
       <name>Tuthilltown Spirits</name>
-      <description>Нью-Йорк
+      <description>США
+Нью-Йорк
 Гардинер, долина Гудзона
+В начале 2000-х бывшую мельницу в долине Гудзона превратили в небольшую вискикурню. Здесь появилась линейка Hudson.
+https://www.whisky.com/whisky/news/newsdetail/article/and-the-winner-is-hudson-baby-bourbon
 
 Hudson Baby Bourbon
-https://www.youtube.com/watch?v=PmQ6gHw6qOs
+0,7 л · 49.95 GBP
+https://www.masterofmalt.com/whiskies/tuthilltown-spirits/hudson-baby-bourbon-70cl-whiskey/
+АлкорИтм · https://www.youtube.com/watch?v=PmQ6gHw6qOs
+GreatDrams Whisky Reviews · https://www.youtube.com/watch?v=kjPjqNfeRlM
+
 Hudson Manhattan Rye
-https://www.youtube.com/watch?v=PmQ6gHw6qOs
+0,7 л · 49.96 GBP
+https://www.amathusdrinks.com/hudson-manhattan-rye
+АлкорИтм · https://www.youtube.com/watch?v=PmQ6gHw6qOs
+drinkswhisky · https://www.youtube.com/watch?v=es2WU7MxONw
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=41.68699%2C-74.17583</description>
@@ -1372,13 +1836,23 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=41.68699%2
     </Placemark>
     <Placemark>
       <name>Wolfburn</name>
-      <description>Хайленд
+      <description>Шотландия
+Хайленд
 Западная окраина Терсо, Кейтнесс
+Старая вискикурня 1821 года закрылась в XIX веке. В 2013 году рядом с её руинами заработало новое производство с водой из того же ручья.
+https://en.wikipedia.org/wiki/Wolfburn_distillery
 
 Wolfburn Morven
-https://www.youtube.com/watch?v=5tuzymFlzqc
+0,7 л · 6140 RUB
+https://decanter.ru/product/wolfburn-morven-id111215
+АлкорИтм · https://www.youtube.com/watch?v=5tuzymFlzqc
+Whisky.com · https://www.youtube.com/watch?v=Y094ySoqvp0
+
 Wolfburn Langskip
-https://www.youtube.com/watch?v=sqnV84DiyJ4
+0,7 л · 8180 RUB · под заказ
+https://decanter.ru/product/wolfburn-langskip-id128685
+АлкорИтм · https://www.youtube.com/watch?v=sqnV84DiyJ4
+Whisky.com · https://www.youtube.com/watch?v=erlwB7IfgZY
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=58.59528%2C-3.55139</description>
@@ -1394,13 +1868,24 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=58.59528%2
     </Placemark>
     <Placemark>
       <name>Tomatin</name>
-      <description>Хайленд
+      <description>Шотландия
+Хайленд
 Долина реки Финдхорн к югу от Инвернесса
+Основана в 1897 году. В 1986 году перешла под контроль японских компаний Takara Shuzo и Okura.
+https://en.wikipedia.org/wiki/Tomatin_distillery
 
 Tomatin 14 Port Cask
-https://www.youtube.com/watch?v=sURkJJfGc4Q
+0,7 л · 15550 RUB
+https://decanter.ru/product/tomatin-12-yo-id6802
+После основной выдержки виски проводит дополнительное время в бочках из-под портвейна.
+АлкорИтм · https://www.youtube.com/watch?v=sURkJJfGc4Q
+Whisky.com · https://www.youtube.com/watch?v=79noHXkWJr4
+
 Tomatin 12
-https://www.youtube.com/watch?v=kM-C6shISAs
+0,7 л · 8140 RUB
+https://decanter.ru/product/tomatin-12-years-id3311
+АлкорИтм · https://www.youtube.com/watch?v=kM-C6shISAs
+Whisky.com · https://www.youtube.com/watch?v=0oVZe3u5sYc
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.33889%2C-4.00917</description>
@@ -1416,11 +1901,17 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.33889%2
     </Placemark>
     <Placemark>
       <name>Bladnoch</name>
-      <description>Лоуленд
+      <description>Шотландия
+Лоуленд
 Уигтаун, на берегу реки Бладнох
+Братья Макклелланды начали производство в 1817 году. После закрытия в 1990-х вискикурню несколько раз возвращали к работе.
+https://en.wikipedia.org/wiki/Bladnoch_distillery
 
 Bladnoch Samsara
-https://www.youtube.com/watch?v=YbzgFFA56wk
+0,7 л · 13800 RUB
+https://decanter.ru/product/bladnoch-samsara-id153102
+АлкорИтм · https://www.youtube.com/watch?v=YbzgFFA56wk
+Whisky.com · https://www.youtube.com/watch?v=L9EcKVdQbhs
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=54.85833%2C-4.46194</description>
@@ -1436,11 +1927,17 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=54.85833%2
     </Placemark>
     <Placemark>
       <name>Craigellachie</name>
-      <description>Спейсайд
+      <description>Шотландия
+Спейсайд
 У слияния рек Фиддик и Спей
+Основана в 1891 году. Для конденсации паров используют традиционные змеевики в чанах с холодной водой.
+https://en.wikipedia.org/wiki/Craigellachie_distillery
 
 Craigellachie
-https://www.youtube.com/watch?v=EKAi4roH8Vs
+13 лет · 0,7 л · 7250 RUB
+https://decanter.ru/product/craigellachie-13-years-id103150
+АлкорИтм · https://www.youtube.com/watch?v=EKAi4roH8Vs
+Whiskey Vault · https://www.youtube.com/watch?v=bbV9gdjzSxY
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.48861%2C-3.18472</description>
@@ -1456,11 +1953,17 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.48861%2
     </Placemark>
     <Placemark>
       <name>Benromach</name>
-      <description>Спейсайд
+      <description>Шотландия
+Спейсайд
 Северная окраина Форреса
+Основана в 1898 году. После покупки компанией Gordon &amp; MacPhail и реконструкции перегонка возобновилась в 1998 году.
+https://en.wikipedia.org/wiki/Benromach_distillery
 
 Benromach 10
-https://www.youtube.com/watch?v=rd3JLIrQHKE
+0,7 л · 9680 RUB · под заказ
+https://decanter.ru/product/benromach-10-yo-single-malt-id5608
+АлкорИтм · https://www.youtube.com/watch?v=rd3JLIrQHKE
+Gwhisky · https://www.youtube.com/watch?v=Gx5D_fDNPgQ
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.61413%2C-3.62004</description>
@@ -1476,13 +1979,26 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.61413%2
     </Placemark>
     <Placemark>
       <name>Bruichladdich</name>
-      <description>Айла
+      <description>Шотландия
+Айла
 Западный берег залива Лох-Индаал
+Открылась в 1881 году. Здесь делают три линии солодового виски с разной степенью окуривания торфом — Bruichladdich, Port Charlotte и Octomore.
+https://en.wikipedia.org/wiki/Bruichladdich_distillery
 
 Port Charlotte 10
-https://www.youtube.com/watch?v=189mq-VmPzs
+0,7 л · 9200 RUB
+https://decanter.ru/product/bruichladdich-port-charlotte-10-years-old-id244601
+Дым напоминает дровяной костёр. Автор различает тёмную карамель и шоколад и советует добавить несколько капель воды.
+https://thewhiskeywash.com/reviews/whisky-review-port-charlotte-10/
+АлкорИтм · https://www.youtube.com/watch?v=189mq-VmPzs
+Malt Activist · https://www.youtube.com/watch?v=-WcaZt9Y094
+
 Bruichladdich The Classic Laddie Scottish Barley
-https://www.youtube.com/watch?v=ScidYYriFpY
+0,7 л · 8340 RUB
+https://decanter.ru/product/bruichladdich-scottish-barley-laddie-classic-id264564
+Для The Classic Laddie используют шотландский ячмень без торфяного окуривания.
+АлкорИтм · https://www.youtube.com/watch?v=ScidYYriFpY
+Whisky Riffs · https://www.youtube.com/watch?v=xIr4Mcbm8aI
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.76636%2C-6.3625</description>
@@ -1498,11 +2014,17 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.76636%2
     </Placemark>
     <Placemark>
       <name>Macduff</name>
-      <description>Хайленд
+      <description>Шотландия
+Хайленд
 Устье реки Деверон у Банфа
+Работает с 1960 года. У вискикурни пять перегонных кубов, а её солодовый виски выходил под именами Glen Deveron и The Deveron.
+https://en.wikipedia.org/wiki/Macduff_distillery
 
 Glen Deveron 16
-https://www.youtube.com/watch?v=QX1e9Sv9C7M
+1 л · 10350 RUB
+https://port-alliance.ru/catalog/viski_import/glen_deveron_highland_single_malt_scotch_whisky_aged_16_years_40_1l_viski/
+АлкорИтм · https://www.youtube.com/watch?v=QX1e9Sv9C7M
+Whisky.com · https://www.youtube.com/watch?v=vEH-go_Z1qU
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.65788%2C-2.51275</description>
@@ -1518,11 +2040,17 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.65788%2
     </Placemark>
     <Placemark>
       <name>Kemlya</name>
-      <description>Мордовия
+      <description>Россия
+Мордовия
 Село Кемля, ул. Октябрьская. Метка приблизительная.
+Завод основан в 1828 году. Первые односолодовые релизы Kemlya вышли в 2022 году, среди них есть виски с довыдержкой в морёном дубе.
+https://www.kemlyawhisky.ru/
 
 Kemlya
-https://www.youtube.com/watch?v=Tuf-xLQn14M
+Рашен Оук · 0,7 л · 14950 RUB
+https://decanter.ru/product/kemlya-russian-oak-id244848
+АлкорИтм · https://www.youtube.com/watch?v=Tuf-xLQn14M
+Мир Качественного Алкоголя · https://www.youtube.com/watch?v=l3bx3T9TcF8
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=54.70185%2C45.2434</description>
@@ -1538,11 +2066,17 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=54.70185%2
     </Placemark>
     <Placemark>
       <name>Penderyn</name>
-      <description>Ронта-Кинон-Тав
+      <description>Уэльс
+Ронта-Кинон-Тав
 Деревня Пендерин, южная окраина Баннай-Брихейниог
+Перегонку начали в 2000 году. Установка конструкции Дэвида Фарадея объединяет медный куб и колонну, позволяя получать крепкий спирт за один цикл.
+https://en.wikipedia.org/wiki/Penderyn_distillery
 
 Penderyn Myth
-https://www.youtube.com/watch?v=e5tpqx63h7M
+0,7 л · 6780 RUB
+https://decanter.ru/product/penderyn-myth-id12478
+АлкорИтм · https://www.youtube.com/watch?v=e5tpqx63h7M
+Whisky.com · https://www.youtube.com/watch?v=RwwVInBTPxo
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=51.76417%2C-3.52111</description>
@@ -1558,11 +2092,18 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=51.76417%2
     </Placemark>
     <Placemark>
       <name>Tullibardine</name>
-      <description>Хайленд
+      <description>Шотландия
+Хайленд
 Блэкфорд, у подножия холмов Охил
+В 1949 году на месте пивоварни открыли вискикурню. В серии финишных выдержек число на этикетке обозначает вместимость бочки в литрах.
+https://en.wikipedia.org/wiki/Tullibardine_distillery
 
 Tullibardine 500 Sherry Finish
-https://www.youtube.com/watch?v=Z-NEi21YLJw
+0,7 л · 5730 RUB
+https://decanter.ru/product/tullibardine-500-sherry-finish-id103733
+500 — объём хересной бочки в литрах, в которой виски проходит довыдержку.
+АлкорИтм · https://www.youtube.com/watch?v=Z-NEi21YLJw
+No Nonsense Whisky · https://www.youtube.com/watch?v=Jfn3N4ziIaU
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=56.25778%2C-3.78556</description>
@@ -1578,11 +2119,17 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=56.25778%2
     </Placemark>
     <Placemark>
       <name>Inchgower</name>
-      <description>Спейсайд
+      <description>Шотландия
+Спейсайд
 Бакки, побережье залива Мори-Ферт
+Построена в 1871 году. Значительная часть спиртов идёт в купажи, а собственный 14-летний релиз вышел в серии Flora &amp; Fauna.
+https://en.wikipedia.org/wiki/Inchgower_distillery
 
 Inchgower 14
-https://www.youtube.com/watch?v=qKwW8iqhLsU
+0,7 л · 12400 RUB
+https://decanter.ru/product/inchgower-14-years-old-id254013
+АлкорИтм · https://www.youtube.com/watch?v=qKwW8iqhLsU
+Whisky.com · https://www.youtube.com/watch?v=bTJNftTZsHU
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.66239%2C-2.96425</description>
@@ -1598,11 +2145,17 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.66239%2
     </Placemark>
     <Placemark>
       <name>Kaikyo</name>
-      <description>Хёго
+      <description>Япония
+Хёго
 Акаси, площадка производителя Hatozaki. В купаже могут быть импортные спирты.
+С 2017 года здесь перегоняют виски на территории семейного предприятия, известного производством саке. Название Hatozaki отсылает к маяку в Акаси.
+https://www.whisky.com/whisky-database/distilleries/details/kaikyo.html
 
 Hatozaki
-https://www.youtube.com/watch?v=cSM4lXaqqxE
+0,7 л · 4020 RUB
+https://decanter.ru/product/hatozaki-id133964
+АлкорИтм · https://www.youtube.com/watch?v=cSM4lXaqqxE
+Whiskey Vault · https://www.youtube.com/watch?v=7LOKFP67L1c
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=34.64478%2C135.01212</description>
@@ -1618,13 +2171,23 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=34.64478%2
     </Placemark>
     <Placemark>
       <name>Ailsa Bay</name>
-      <description>Лоуленд
+      <description>Шотландия
+Лоуленд
 Комплекс Girvan на побережье Эршира. Здесь же производят зерновой виски для Grant’s.
+Солодовую вискикурню построили в 2007 году на территории зернового завода Girvan. На площадке получают спирты с разной интенсивностью торфяного дыма.
+https://www.whisky.com/whisky-database/distilleries/details/ailsa-bay.html
 
 Aerstone Sea Cask 10
-https://www.youtube.com/watch?v=TsZ6FMyPtxA
+0,7 л · 5490 RUB
+https://decanter.ru/product/aerstone-sea-cask-10-years-id135578
+Sea Cask — более мягкая из двух версий Aerstone. В сравнительном обзоре её пробуют рядом с дымной Land Cask.
+АлкорИтм · https://www.youtube.com/watch?v=TsZ6FMyPtxA
+Whiskey Vault · https://www.youtube.com/watch?v=2DizZxIVTr4
+
 Grant’s 25
-https://www.youtube.com/watch?v=b4OE5lzi_ok
+0,7 л · 30180 RUB · нет в наличии
+https://decanter.ru/product/grants-25-years-old-id4553
+АлкорИтм · https://www.youtube.com/watch?v=b4OE5lzi_ok
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.2618%2C-4.8335</description>
@@ -1640,12 +2203,18 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.2618%2C
     </Placemark>
     <Placemark>
       <name>Balblair</name>
-      <description>Хайленд
+      <description>Шотландия
+Хайленд
 Эддертон, берег залива Дорнох-Ферт
+Основана в 1790 году. В 1894 году производство перенесли ближе к железной дороге, сохранив прежний источник воды.
+https://en.wikipedia.org/wiki/Balblair_distillery
 
 Balblair
-https://www.youtube.com/watch?v=crd2O9HX4Ts
-https://www.youtube.com/watch?v=nhMAvzgkA4M
+12 лет · 0,7 л · 7310 RUB
+https://decanter.ru/product/balblair-12-years-id121226
+АлкорИтм · https://www.youtube.com/watch?v=crd2O9HX4Ts
+АлкорИтм · https://www.youtube.com/watch?v=nhMAvzgkA4M
+RB Whisky World · https://www.youtube.com/watch?v=RBZraphNR8w
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.84047%2C-4.18042</description>
@@ -1661,11 +2230,17 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.84047%2
     </Placemark>
     <Placemark>
       <name>Dalwhinnie</name>
-      <description>Хайленд
+      <description>Шотландия
+Хайленд
 Перевал Драмохтер, у озера Лох-Эрихт
+Первые спирты получили в 1898 году. На высоте около 350 метров над уровнем моря вискикурня служит ещё и метеостанцией.
+https://en.wikipedia.org/wiki/Dalwhinnie_distillery
 
 Dalwhinnie 15
-https://www.youtube.com/watch?v=fBJ3-pr12qE
+0,7 л · 7590 RUB
+https://decanter.ru/product/dalwhinnie-15-years-old-id246232
+АлкорИтм · https://www.youtube.com/watch?v=fBJ3-pr12qE
+Gwhisky · https://www.youtube.com/watch?v=X7iU86YFEJ4
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=56.94013%2C-4.23806</description>
@@ -1681,11 +2256,17 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=56.94013%2
     </Placemark>
     <Placemark>
       <name>Bunnahabhain</name>
-      <description>Айла
+      <description>Шотландия
+Айла
 Северо-восток Айлы, напротив острова Джура
+Основана в 1881 году. В отличие от многих соседей на Айле, для основной линейки здесь используют почти не окуренный торфом солод.
+https://en.wikipedia.org/wiki/Bunnahabhain_distillery
 
 Bunnahabhain Stiùireadair
-https://www.youtube.com/watch?v=XoDz6WUjnLg
+0,7 л · 8570 RUB
+https://decanter.ru/product/bunnahabhain-stiuireadair-id105289
+АлкорИтм · https://www.youtube.com/watch?v=XoDz6WUjnLg
+Whiskey Novice · https://www.youtube.com/watch?v=MMcbEl6M5Hw
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.88323%2C-6.12626</description>
@@ -1701,11 +2282,18 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=55.88323%2
     </Placemark>
     <Placemark>
       <name>Knockdhu</name>
-      <description>Хайленд
+      <description>Шотландия
+Хайленд
 Деревня Нок, у подножия Нок-Хилл
+Перегонку начали в 1894 году. Солодовый виски продают под именем anCnoc, чтобы его не путали с продукцией Knockando.
+https://en.wikipedia.org/wiki/Knockdhu_distillery
 
 anCnoc Peatheart
-https://www.youtube.com/watch?v=vBpZNawB4tA
+0,7 л · 11040 RUB
+https://decanter.ru/product/an-cnoc-peatheart-id132876
+У Peatheart, в отличие от классических релизов anCnoc, заметную роль играет торфяной дым.
+АлкорИтм · https://www.youtube.com/watch?v=vBpZNawB4tA
+Whiskey Vault · https://www.youtube.com/watch?v=L2QHzxO-NCE
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.56333%2C-2.75917</description>
@@ -1721,15 +2309,29 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.56333%2
     </Placemark>
     <Placemark>
       <name>Yoichi</name>
-      <description>Хоккайдо
+      <description>Япония
+Хоккайдо
 Город Йоити, первая вискикурня Nikka. Для купажей отмечена историческая площадка марки.
+Масатака Такэцуру основал вискикурню в 1934 году. Кубы до сих пор нагревают прямым огнём на угле.
+https://en.wikipedia.org/wiki/Yoichi_distillery
 
 Nikka From the Barrel
-https://www.youtube.com/watch?v=CW5ltODjj38
+0,5 л · 5940 RUB
+https://decanter.ru/product/nikka-from-the-barrel-id13018
+АлкорИтм · https://www.youtube.com/watch?v=CW5ltODjj38
+Whiskey is a Journey · https://www.youtube.com/watch?v=XfuruS0WasA
+
 Super Nikka Rare Old
-https://www.youtube.com/watch?v=zjnHaYrRZws
+0,7 л · 6540 RUB
+https://decanter.ru/product/super-nikka-id272615
+АлкорИтм · https://www.youtube.com/watch?v=zjnHaYrRZws
+World Whisky Reviews · https://www.youtube.com/watch?v=hyfO4lOnd7M
+
 Nikka Taketsuru
-https://www.youtube.com/watch?v=JB_n-BIQ_tc
+Pure Malt · 0,7 л · 17390 RUB · под заказ
+https://decanter.ru/product/nikka-taketsuru-pure-malt-id13017
+АлкорИтм · https://www.youtube.com/watch?v=JB_n-BIQ_tc
+No Nonsense Whisky · https://www.youtube.com/watch?v=duQb2ZeIhdU
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=43.18722%2C140.79167</description>
@@ -1745,15 +2347,29 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=43.18722%2
     </Placemark>
     <Placemark>
       <name>Cardhu</name>
-      <description>Спейсайд
+      <description>Шотландия
+Спейсайд
 Нокандо. Одна из ключевых вискикурен марки Johnnie Walker, состав купажей различается.
+В 1824 году Джон и Хелен Камминг получили лицензию. Управление производством позднее перешло к их невестке Элизабет.
+https://www.whisky.com/whisky-database/distilleries/details/cardhu.html
 
 Johnnie Walker Red Label
-https://www.youtube.com/watch?v=TDyicPKBPGA
+0,7 л · 1980 RUB
+https://decanter.ru/product/johnnie-walker-red-label-id79309
+АлкорИтм · https://www.youtube.com/watch?v=TDyicPKBPGA
+No Nonsense Whisky · https://www.youtube.com/watch?v=wML7zydMz_4
+
 Johnnie Walker Black Label
-https://www.youtube.com/watch?v=TDyicPKBPGA
+0,7 л · 3470 RUB
+https://decanter.ru/product/johnnie-walker-black-label-id109002
+АлкорИтм · https://www.youtube.com/watch?v=TDyicPKBPGA
+No Nonsense Whisky · https://www.youtube.com/watch?v=NfxcnsL5Pa0
+
 Johnnie Walker Green Label
-https://www.youtube.com/watch?v=TDyicPKBPGA
+0,7 л · 7920 RUB · под заказ
+https://decanter.ru/product/johnnie-walker-green-label-id1403
+АлкорИтм · https://www.youtube.com/watch?v=TDyicPKBPGA
+Whisky.com · https://www.youtube.com/watch?v=fMIAbLu_EME
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.47047%2C-3.35006</description>
@@ -1769,13 +2385,23 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.47047%2
     </Placemark>
     <Placemark>
       <name>Gortinore</name>
-      <description>Уотерфорд
+      <description>Остров Ирландия
+Уотерфорд
 Килмактомас, город проекта Gortinore. Отмечен населённый пункт, место дистилляции спиртов не подтверждено.
+Natterjack выпускают с 2019 года. Для основной версии используют смесь кукурузы и соложёного ячменя с финишем в новом американском дубе.
+https://www.natterjack.com/whiskey
 
 Natterjack Irish Whiskey
-https://www.youtube.com/watch?v=DEXdrBIaIgI
+0,7 л · 4170 RUB · под заказ
+https://decanter.ru/product/natterjack-id263529
+АлкорИтм · https://www.youtube.com/watch?v=DEXdrBIaIgI
+WhiskyJason · https://www.youtube.com/watch?v=MYkkz9Q1Uek
+
 Natterjack The Mistake
-https://www.youtube.com/watch?v=Agu-SY1ddBA
+0,7 л · 67 EUR
+https://www.celticwhiskeyshop.com/natterjack-the-mistake
+АлкорИтм · https://www.youtube.com/watch?v=Agu-SY1ddBA
+Whiskey Pop · https://www.youtube.com/watch?v=8JDREb3KFDg
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=52.2068%2C-7.4225</description>
@@ -1791,11 +2417,17 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=52.2068%2C
     </Placemark>
     <Placemark>
       <name>Glenrothes</name>
-      <description>Спейсайд
+      <description>Шотландия
+Спейсайд
 Ротс, историческая связь с купажем Cutty Sark
+Первая перегонка прошла в декабре 1879 года. Вискикурня долго выпускала солодовый виски с указанием года дистилляции вместо возраста.
+https://www.whisky.com/whisky-database/distilleries/details/glenrothes.html
 
 Cutty Sark 12
-https://www.youtube.com/watch?v=q0SAwFBiq0Q
+0,7 л · 3700 RUB
+https://decanter.ru/product/cutty-sark-12-years-old-id248497
+АлкорИтм · https://www.youtube.com/watch?v=q0SAwFBiq0Q
+Agrestal Vestige · https://www.youtube.com/watch?v=-blsjcxWffQ
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.52643%2C-3.21528</description>
@@ -1811,11 +2443,17 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=57.52643%2
     </Placemark>
     <Placemark>
       <name>Narach</name>
-      <description>Минская область
+      <description>Беларусь
+Минская область
 Агрогородок Нарочь, Заводская, 58. Метка указывает на населённый пункт.
+История винокурни начинается в 1845 году. В начале XX века на месте деревянного здания возвели каменную винокурню.
+https://www.narochdistillery.by/o-kompanii/
 
 Narach
-https://www.youtube.com/watch?v=vhTIiO4OFp4
+0,7 л · 2367 RUB
+https://winecantina.ru/catalog/whisky/viski-narach-single-malt-in-tube-0-7-l/
+АлкорИтм · https://www.youtube.com/watch?v=vhTIiO4OFp4
+Mix Drink / Микс Дринк · https://www.youtube.com/watch?v=47VUIKb8bGY
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=54.93361%2C26.68861</description>
@@ -1831,11 +2469,16 @@ https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=54.93361%2
     </Placemark>
     <Placemark>
       <name>Noy</name>
-      <description>Ереван
+      <description>Армения
+Ереван
 Ереванский комбинат «Арарат», производитель Old Clark
+Комбинат ведёт историю с 1877 года. Помимо коньяков и вина предприятие выпускало трёхлетний виски Old Clark.
+https://en.wikipedia.org/wiki/Yerevan_Ararat_Brandy_Factory
 
 Old Clark
-https://www.youtube.com/watch?v=lF-uyKgnOTQ
+Цена не найдена
+В обзоре — армянский Old Clark. Одноимённые напитки российского производства в цену не включены.
+АлкорИтм · https://www.youtube.com/watch?v=lF-uyKgnOTQ
 
 Ближайшая панорама Street View
 https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=40.17363%2C44.50118</description>

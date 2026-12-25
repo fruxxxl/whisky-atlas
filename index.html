@@ -3,64 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Карта вискикурен мира. Исследуйте регионы, сравнивайте виски и цены в Москве.">
+<meta name="description" content="Карта вискикурен мира. Исследуйте регионы, сравнивайте релизы, обзоры и цены.">
 <meta property="og:title" content="Атлас виски · Вискикурни мира">
-<meta property="og:description" content="Карта вискикурен мира. Исследуйте регионы, сравнивайте виски и цены в Москве.">
+<meta property="og:description" content="Карта вискикурен мира. Исследуйте регионы, сравнивайте релизы, обзоры и цены.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23103c37'/><path d='M4 4h8l-.6 6.5a2 2 0 0 1-2 1.5H6.6a2 2 0 0 1-2-1.5L4 4z' fill='%23e2a33d'/></svg>">
 <title>Атлас виски · Вискикурни мира</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#faf8f1;color:#173d37;font:15px system-ui,sans-serif}header{padding:16px 3%;background:#103c37;color:#fff9e9;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}h1,h2{font:normal 32px Georgia,serif;margin:0}h2{font-size:35px;margin:4px 0 6px}small,.eyebrow{font-size:12px;letter-spacing:1px;color:#98702e}.eyebrow{color:#efb970;text-transform:uppercase}button,input,select{font:inherit;color:inherit;border:1px solid #cbd7ce;background:#fffdf8;border-radius:8px;padding:9px}button,select{cursor:pointer}button:hover,a:hover{filter:brightness(.94)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #bd7624;outline-offset:2px}a{color:#245c56}#filters,#bar,#chips,#layers{display:flex;gap:7px;flex-wrap:wrap;align-items:center}#bar{padding:8px 2%;border-bottom:1px solid #cad6ce;background:#fffdf6}#bar button{font-size:13px;padding:7px 9px}#bar button[aria-pressed=true]{background:#19483e;color:white}#layers{background:#e9eee6;border-radius:9px;gap:1px}#chips i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,33%);height:calc(100dvh - 132px);min-height:540px}#mapPane{position:relative;overflow:hidden;background:#d5e6e5;min-height:400px}#map,#markers{position:absolute;inset:0}#markers{pointer-events:none;overflow:hidden;z-index:2}.point,.label{position:absolute;left:0;top:0;pointer-events:auto;transform:translate(var(--x),var(--y));padding:0;border:0;cursor:pointer;touch-action:manipulation}
-.point{width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #fffdf5,0 1px 4px #182d3659;transform:translate(var(--x),var(--y)) translate(-50%,-50%)}.point.selected{width:16px;height:16px;z-index:3;box-shadow:0 0 0 3px #fffdf5,0 1px 6px #182d3666}.point.selected::after{content:'';position:absolute;inset:-9px;border-radius:50%;background:var(--c);opacity:.25}.point.peak{width:12px;height:11px;background:none;box-shadow:none}.point.peak::before{content:'';position:absolute;inset:1px 1.5px;background:#7a5a3a;clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 0 1px #fffdf5) drop-shadow(0 0 1px #fffdf5)}.point:focus-visible{z-index:5}
-.label{width:max-content;line-height:1.25;padding:2px 6px;white-space:nowrap;font-family:system-ui;font-size:13px;font-weight:650;color:#173d37;text-shadow:-1px -1px 0 #fffdf5,1px -1px 0 #fffdf5,-1px 1px 0 #fffdf5,1px 1px 0 #fffdf5,0 0 3px #fffdf5,0 0 3px #fffdf5}.label.peak{color:#6b5137}.label:hover{color:#0d2b27;text-decoration:underline;text-decoration-color:#bd7624}.label.selected,.point:focus-visible+.label{z-index:4;background:#103c37;color:#fff9e9;text-shadow:none;text-decoration:none;border-radius:6px;box-shadow:0 1px 5px #103c3759}.tools{position:absolute;top:12px;left:12px;z-index:4;display:flex;gap:5px;flex-wrap:wrap}.tools button{box-shadow:0 2px 7px #18353533}.mapnote{position:absolute;z-index:3;right:8px;bottom:65px;max-width:calc(100% - 24px);background:#fffdf5;padding:8px 11px;border-radius:7px;font-size:13px;box-shadow:0 2px 6px #18353522;pointer-events:none}.mapnote:empty{display:none}aside{overflow:auto;border-left:1px solid #cad6ce;padding:19px}p{line-height:1.5;margin:7px 0 13px}.muted,.about{font-size:13px;color:#526860}.place{margin:0}.facts{font-size:14px;color:#526860;margin:4px 0 12px}.facts span{white-space:nowrap}.facts .peakLink{display:block;margin-top:2px;padding:4px 8px;border:1px solid transparent;border-radius:7px;background:none;color:#5c4426;font-size:14px;text-align:left;text-decoration:underline dotted;text-underline-offset:3px}.facts .peakLink:hover{background:#f4ead4;filter:none}.facts .peakLink[aria-pressed=true]{background:#f3e9d3;border-color:#d8c9a8;text-decoration:none}.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.rank{font-size:13px;color:#526860}.scale{position:relative;display:block;height:3px;border-radius:2px;background:#d4ded5;margin:0 0 10px}.scale::after{content:'';position:absolute;top:-2px;left:var(--at);width:7px;height:7px;margin-left:-3px;border-radius:50%;background:#bd7624}.actions{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.actions button{background:#19483e;color:white}article{display:flex;align-items:center;gap:13px;border-top:1px solid #d4ded5;padding:14px 0}article img{flex:none;width:116px;height:116px;object-fit:contain;background:white;border-radius:10px}article div{flex:1;min-width:0}article b{display:block}article strong{display:block;font:23px Georgia;margin:6px 0}.shop{display:inline-block;background:#19483e;color:white;border-radius:6px;padding:7px 10px;text-decoration:none;font-size:13px}.local{display:block;font-size:13px;margin-top:6px}footer{border-top:1px solid #d4ded5;margin-top:10px;padding:10px 0 2px;font-size:12px;line-height:1.6;color:#526860}.about{border-top:1px solid #d4ded5;margin-top:14px;padding-top:10px;line-height:1.55}.about summary{cursor:pointer;font-size:14px;font-weight:650;color:#173d37}.about p{margin:8px 0 0}#list{display:grid;gap:5px}#list button{display:flex;justify-content:space-between;gap:7px;text-align:left;font-size:14px}#list button[aria-current=true]{background:#e2eee5;border-color:#709989}h3{font-size:15px;margin:16px 0 8px}#q{width:220px}
-#mapPane{background:linear-gradient(140deg,#e8f1e9,#c4dedd);transition:opacity .17s ease}
-#map{display:block;width:100%;height:100%;touch-action:none;cursor:grab}#map:active{cursor:grabbing}input,select,option{background-color:#fffdf8;color:#193e37;color-scheme:light}#status,#scale,#credit{color:#183a35;background:#fffdf5eb;font:11px system-ui;border-radius:4px;padding:3px 6px}#meta,#scale,#credit{position:absolute;z-index:4;bottom:6px}#scale{left:10px;bottom:9px;border-bottom:2px solid #183a35;white-space:nowrap;padding:2px}#credit{right:6px}#meta{right:6px;bottom:32px;text-align:right}#status{display:inline-block}.tools button{color:#133d3b}.tools{gap:4px}.tools button:first-child,.tools button:nth-child(2){min-width:38px;font-weight:bold}#building{display:inline-block}#chips button:not([aria-pressed=true]),#layers button:not([aria-pressed=true]){color:#173d37}#credit{font-size:10px}
-
-.googleLinks{display:inline-flex;flex-wrap:wrap;margin:2px 0 12px;border:1px solid #b4c8bf;border-radius:8px;background:#fffdf8;overflow:hidden}.googleLinks a{font-size:13px;padding:7px 11px;border-left:1px solid #d4ded5;text-decoration:none}.googleLinks a:first-child{border-left:0}
-body{font-size:16px;background:#f8faf8}#filters{gap:8px}header{padding:14px 2%}select{max-width:100%}.scope{margin-left:auto;color:#53685f;font-size:14px}.eyebrow{letter-spacing:2px}.age,#filterToggle,#cardBar{display:none}#panel{display:contents}#bar button{font-size:14px}.actions button{font-size:14px}.googleLinks a{font-size:14px}.releases span{font-weight:normal;font-size:13px;color:#526860}#credit,#scale,#status{font-size:12px}.shop{font-size:14px}.actions{margin-bottom:6px}
-@media(max-width:1100px){header{gap:10px}#filters{width:100%;display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr}#q{width:100%}#filters select{min-width:0}.scope{display:none}}
-@media(max-width:850px){
-/* Телефон: компактный заголовок, поиск отдельной строкой, карта занимает первый экран, под ней сворачиваемая карточка */
-header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 8px;padding:8px 10px}
-#brand{display:flex;align-items:center;gap:6px}.eyebrow{display:none}.age{display:inline-block;background:#e2a33d;color:#103c37;font-size:11px;font-weight:700;line-height:1;padding:3px 5px;border-radius:4px}h1{font-size:18px}
-#filters{display:contents}
-#area{grid-column:2;grid-row:1;width:100%;min-width:0;font-size:14px;padding:7px 6px}
-#q{grid-column:1/-1;grid-row:2;width:100%;min-width:0;font-size:16px;padding:9px}
-#filterToggle{display:inline-block;grid-column:3;grid-row:1;font-size:14px;padding:7px 10px;color:#173d37}
-#filterToggle[aria-expanded=true]{background:#19483e;color:#fff}
-#filterCount:not(:empty){margin-left:6px;padding:0 6px;border-radius:9px;background:#e2a33d;color:#103c37;font-size:12px;font-weight:700}
-#panel{display:none;grid-column:1/-1;grid-row:3;gap:6px;padding:8px;border-radius:8px;background:#fffdf6}
-#filters.open #panel{display:grid;grid-template-columns:1fr 1fr}
-#panel select{width:100%;min-width:0}#panel #home{color:#173d37}
-#chips,#home{grid-column:1/-1}#chips{gap:4px}
-#bar{display:none}
-main{display:block;height:auto;min-height:0}
-#mapPane{height:calc(100dvh - 158px);min-height:340px;max-height:720px}
-#layers{position:absolute;top:8px;right:8px;z-index:4}#layers button{font-size:13px;padding:7px 8px}
-.tools{top:8px;left:8px}.tools button{font-size:13px;padding:8px}
-aside{padding:0 15px 40px;border:0}
-#cardBar{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:12px 2px;border:0;border-bottom:1px solid #cad6ce;border-radius:0;background:none;font-size:15px;text-align:left}
-#cardBar::after{content:'▾';color:#98702e;font-size:18px}body.cardOpen #cardBar::after{content:'▴'}
-body:not(.cardOpen) #detail{display:none}
-.actions button{flex:1;width:auto}#credit{font-size:10px}#meta{bottom:31px}
-}
-.review{display:block;margin-top:7px;color:#126753;font-size:14px}
-</style>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="vendor/MarkerCluster.css">
+<link rel="stylesheet" href="atlas.css">
 </head>
 <body>
-<header><div id="brand"><span class="age">18+</span><div><div class="eyebrow">Whisky Atlas · 18+</div><h1>Атлас виски</h1></div></div>
-<div id="filters"><select id="area" aria-label="География"><option value="0">Шотландия</option><option value="1">Остров Ирландия</option><option value="2">США</option><option value="3">Япония</option><option value="4">Уэльс</option><option value="5">Тайвань</option><option value="6">Китай</option><option value="7">Израиль</option><option value="8">Россия</option><option value="9">Индия</option><option value="10">Беларусь</option><option value="11">Армения</option></select><input id="q" type="search" aria-label="Поиск" placeholder="Виски или вискикурня">
-<div id="panel"><select id="region" aria-label="Регион"><option value="-1">Все регионы</option></select>
-<select id="budget" aria-label="Цена в Москве"><option value="99999">Любая цена</option><option value="6000">До 6 000 ₽</option><option value="8000">До 8 000 ₽</option><option value="10000">До 10 000 ₽</option></select></div><button id="filterToggle" aria-expanded="false" aria-controls="panel">Фильтры<span id="filterCount"></span></button></div></header>
-<div id="bar"><div id="layers" role="group" aria-label="Слои карты"><button data-mode="both" aria-pressed="true">Вместе</button><button data-mode="zones" aria-pressed="false">Регионы</button><button data-mode="terrain" aria-pressed="false">Рельеф</button></div><div id="chips"></div><span class="scope"></span></div>
-
-
-<main><section id="mapPane" aria-label="Карта вискикурен"><canvas id="map" aria-label="Интерактивная карта вискикурен"></canvas><div id="markers"></div>
-<div id="meta"><span id="status"></span></div><span id="scale"></span>
-<div id="credit"><a href="https://commons.wikimedia.org/wiki/File:Scotland_relief_location_map.jpg" target="_blank">Рельеф</a></div>
-<div class="tools"><button id="plus" aria-label="Приблизить">＋</button><button id="minus" aria-label="Отдалить">−</button><button id="home">Сбросить фильтры</button></div><div class="mapnote" id="note" aria-live="polite"></div></section>
-<aside><button id="cardBar" aria-expanded="false" aria-controls="detail"><span id="cardSummary"></span></button><div id="detail"></div>
-<h3 id="count"></h3><div id="list"></div>
-<details class="about"><summary>Выпуски без метки (15)</summary>
+<header>
+ <h1>Атлас виски <small>18+</small></h1>
+ <div id="search">
+  <input id="q" type="search" role="combobox" aria-label="Поиск места или напитка" aria-autocomplete="list" aria-expanded="false" aria-controls="results" autocomplete="off" placeholder="Вискикурня, напиток или регион">
+  <div id="results" role="listbox" aria-label="Подсказки" hidden></div>
+ </div>
+ <button id="filterToggle" aria-controls="filters" aria-expanded="false">Фильтры</button>
+ <div id="filters">
+  <select id="area" aria-label="География"><option value="-1">Весь мир</option></select>
+  <select id="region" aria-label="Регион"></select>
+  <select id="budget" aria-label="Цена в России">
+   <option value="">Любая цена</option><option value="6000">До 6 000 ₽</option>
+   <option value="8000">До 8 000 ₽</option><option value="10000">До 10 000 ₽</option>
+  </select>
+ </div>
+</header>
+<main>
+ <section id="mapPane" aria-label="Карта мест производства">
+  <div id="map"></div>
+  <div id="layers" role="group" aria-label="Слои карты">
+   <button data-mode="satellite">Спутник</button>
+   <button data-mode="streets">Карта</button>
+   <button data-mode="terrain">Рельеф</button>
+   <label><input type="checkbox" id="zones" checked>Регионы</label>
+  </div>
+  <button id="home">Весь мир</button>
+  <div id="note" role="status"></div>
+ </section>
+ <aside>
+  <button id="cardBar" aria-controls="detail" aria-expanded="false"></button>
+  <div id="detail"></div>
+  <div class="row"><h3 id="count" aria-live="polite"></h3><button id="reset">Сбросить</button></div>
+  <div id="list"></div>
+  <details class="about"><summary>Выпуски без метки (15)</summary>
 <p>Для этих выпусков из плейлиста <a href="https://www.youtube.com/playlist?list=PLJSTHwgS_hwrvz5O4sKSJrYXuRVLah3Ai" target="_blank" rel="noopener">«Вискарик»</a> не удалось подтвердить вискикурню.</p>
 <ul><li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=M9pqWWQ7T5s">30 июля 2023 г.</a></li>
 <li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=pFsYLxLViZ4">Зима в Москве</a></li>
@@ -77,9 +63,21 @@ body:not(.cardOpen) #detail{display:none}
 <li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=tNIwONPSVgg">Old Crofter</a></li>
 <li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=lUzcySudwK0">Queen Anne</a></li>
 <li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=0ZzVrRMf6mQ">Shieldaig</a></li></ul></details>
-<details class="about"><summary>О карте и данных</summary><p>Для купажей метка может обозначать площадку марки или источник одного из компонентов. Фильтр по бюджету учитывает только релизы с ценой. Цены в Москве проверены 25.12.2026. Наличие и стоимость уточняйте у продавца. Упаковка может отличаться. Карта работает без сети, затенение рельефа при приближении и высота точки загружаются по интернету.</p><p id="scotlandNote">Границы шотландских регионов приблизительны. Спейсайд показан отдельно внутри Хайленда, Скай, Арран и Оркни относятся к Хайленду. <a href="https://www.legislation.gov.uk/uksi/2009/2890/pdfs/uksi_20092890_en.pdf#page=8" target="_blank" rel="noopener">Правила Scotch Whisky Regulations</a>.</p><p>Высоты по <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a> приблизительны. Фотографии и товарные знаки принадлежат их правообладателям.</p></details>
-<footer>18+ · Карта рельефа · Uwe Dedering, Eric Gaba, NordNordWest, с наложением районов · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank">CC BY-SA 3.0</a> · Геоданные © Highsoft AS 2026 по материалам Natural Earth · <a href="whisky-atlas.kml" download>Скачать метки для Google My Maps</a></footer></aside></main>
+<details class="about"><summary>О карте и данных</summary>
+   <p>Для купажей показана площадка марки или источник одного из компонентов. Границы регионов приблизительные. В Шотландии показаны районы производства виски, в других странах — административные территории.</p>
+   <p>Цены за бутылку на 25.12.2026. Если точный розлив неизвестен, в карточке указан пример. Бюджет и сравнение учитывают только рублёвые цены без архивных предложений. Наличие уточняйте у продавца.</p>
+   <p>Видео из плейлиста и других каналов могут отличаться годом розлива и партией. Дегустационные заметки передают мнения авторов.</p>
+   <p>Снимки Sentinel-2 предназначены для обзора местности. Для зданий откройте спутник Google. Ближайшая панорама Street View может быть далеко от метки.</p>
+  </details>
+  <footer><a href="whisky-atlas.kml" download>Скачать метки для Google My Maps</a>
+   <p>Границы © Highsoft AS и Natural Earth. Высоты — <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a>. Фотографии и товарные знаки принадлежат правообладателям. 18+</p>
+  </footer>
+ </aside>
+</main>
+<script src="vendor/leaflet.js"></script>
+<script src="vendor/leaflet.markercluster.js"></script>
 <script src="catalog.js"></script>
 <script src="assets.js"></script>
 <script src="atlas.js"></script>
-</body></html>
+</body>
+</html>
