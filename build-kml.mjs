@@ -33,7 +33,7 @@ export function buildKml() {
     const description = esc([places[areaOf[d.r]], R[d.r], d.loc, d.about, d.source, '', items, '', 'Ближайшая панорама Street View', pano].join('\n'));
     return '    <Placemark>\n      <name>' + esc(d.n + ' (' + d.pron + ')') + '</name>\n      <description>' + description + '</description>\n      <styleUrl>#r' + d.r + '</styleUrl>\n      <ExtendedData>\n        <Data name="Регион">\n          <value>' + esc(R[d.r]) + '</value>\n        </Data>\n      </ExtendedData>\n      <Point>\n        <coordinates>' + d.b + ',' + d.a + ',0</coordinates>\n      </Point>\n    </Placemark>';
   }).join('\n');
-  return '<?xml version=\'1.0\' encoding=\'utf-8\'?>\n<kml xmlns="http://www.opengis.net/kml/2.2">\n  <Document>\n    <name>Атлас виски</name>\n    <description>' + scope + '. Цены из подборки 25.12.2026. Наличие уточняйте у продавца.</description>\n' + styles + '\n' + marks + '\n  </Document>\n</kml>';
+  return '<?xml version=\'1.0\' encoding=\'utf-8\'?>\n<kml xmlns="http://www.opengis.net/kml/2.2">\n  <Document>\n    <name>Атлас виски</name>\n    <description>' + scope + '. Цены из подборки 25–26.12.2026. Наличие уточняйте у продавца.</description>\n' + styles + '\n' + marks + '\n  </Document>\n</kml>';
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

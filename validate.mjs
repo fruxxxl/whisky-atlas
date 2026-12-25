@@ -31,6 +31,7 @@ const checks = [
     });
   }],
   ['у каждой позиции есть карточка с ценой или обзор', () => P.forEach((p, i) => {
+    if (p.guide) assert.match(p.guide, /^https:\/\/(distiller\.com\/spirits|www\.whiskybase\.com\/whiskies\/whisky)\//, p.n);
     if (p.taste) {
       assert.ok(p.taste.length && p.taste.every(key => Object.hasOwn(tastes, key)), p.n);
       assert.equal(new Set(p.taste).size, p.taste.length, p.n);
@@ -56,7 +57,8 @@ const checks = [
       for (const o of p.offers || []) {
         const url = new URL(o.url);
         assert.ok(!p.currency && p.price && o.price > 0 && url.protocol === 'https:', p.n);
-        assert.ok(!shops.has(url.hostname) && ['vinoteki.ru', 'www.vinowine.ru'].includes(url.hostname), p.n);
+        assert.ok(!shops.has(url.hostname) && ['vinoteki.ru', 'www.vinowine.ru', 'www.auchan.ru'].includes(url.hostname), p.n);
+        if (url.hostname === 'www.auchan.ru') assert.ok(Date.parse(o.until) > Date.parse(o.date), p.n);
         shops.add(url.hostname);
         assert.ok(!o.was || o.was > o.price, p.n);
       }

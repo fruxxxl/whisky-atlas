@@ -11,7 +11,7 @@ for(const price of [1000,1500,2000,3000,4000,5000,6000,8000,10000,12000,15000,20
 }
 const coords=d=>[d.a,d.b];
 const nameOf=d=>places[areaOf[d.r]]+' · '+R[d.r];
-const offers=p=>p.price?[p,...p.offers||[]].sort((a,b)=>
+const offers=p=>p.price?[p,...p.offers||[]].filter(o=>!o.until||Date.now()<Date.parse(o.until)).sort((a,b)=>
  Number(a.status==='OutOfStock')-Number(b.status==='OutOfStock')||a.price-b.price):[];
 function rubles(p){
  const best=offers(p)[0];
@@ -114,7 +114,7 @@ function zoomInfo(){
  const button=$('#building');
  if(!button)return;
  button.disabled=map.getZoom()===map.getMaxZoom();
- $('#zoomInfo').textContent=base!=='streets'&&map.getZoom()>14?'Детальнее здание видно на слое «Карта» или по ссылке «Спутник Google».':'';
+ $('#zoomInfo').textContent=base!=='streets'&&map.getZoom()>14?'Для деталей переключитесь на слой «Карта».':'';
 }
 function updatePeaks(){
  zoomInfo();
@@ -227,43 +227,54 @@ async function share(){
  $('#share').textContent=ok?'Ссылка скопирована':'Не удалось скопировать';
  setTimeout(()=>{const b=$('#share');if(b)b.textContent='Поделиться'},2000)
 }
-function googleLinks(d){
- const coords=encodeURIComponent(d.a+','+d.b),prefix='https://www.google.com/maps/';
- const locations=[['Google Карты',prefix+'search/?api=1&query='+coords],["Спутник Google",prefix+'@?api=1&map_action=map&center='+coords+'&zoom=20&basemap=satellite'],['Street View',prefix+'@?api=1&map_action=pano&viewpoint='+coords]];
- return '<nav class="links" aria-label="Место в Google Картах">'+locations.map(([n,href])=>'<a target="_blank" rel="noopener noreferrer" href="'+href.replace(/&/g,'&amp;')+'">'+n+'</a>').join('')+'</nav>'
+function streetView(d){
+ return external('https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+encodeURIComponent(d.a+','+d.b),'Street View');
 }
 const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const external=(url,text)=>'<a target="_blank" rel="noopener noreferrer" href="'+escapeText(url)+'">'+escapeText(text)+'</a>';
 const money=(price,currency='RUB')=>price.toLocaleString('ru-RU',{style:'currency',currency,minimumFractionDigits:0});
 const stores=[
- ['ВинЛаб','https://www.winelab.ru/search?q='],
- ['Винотеки.ру','https://vinoteki.ru/search?q='],
- ['Виновайн','https://www.vinowine.ru/search/?q='],
- ['Декантер','https://decanter.ru/search?q='],
- ['Крю','https://www.cru.ru/search/?q=']
+ ['decanter.ru','Декантер','https://decanter.ru/search?q='],
+ ['winelab.ru','ВинЛаб','https://www.winelab.ru/search?q='],
+ ['vinoteki.ru','Винотеки.ру','https://vinoteki.ru/search?q='],
+ ['vinowine.ru','Виновайн','https://www.vinowine.ru/search/?q='],
+ ['cru.ru','Крю','https://www.cru.ru/search/?q='],
+ ['lenta.com','Лента','https://lenta.com/search/'],
+ ['auchan.ru','Ашан','https://www.auchan.ru/search/?query='],
+ ['5ka.ru','Пятёрочка','https://5ka.ru/search/?text='],
+ ['perekrestok.ru','Перекрёсток','https://www.perekrestok.ru/search?text='],
+ ['magnit.ru','Магнит','https://magnit.ru/search?term='],
+ ['myspar.ru','SPAR','https://yandex.ru/search/?text=site%3Amyspar.ru%20']
 ];
+const domain=url=>new URL(url).hostname.replace(/^www\./,'');
 const availability={OutOfStock:'нет в наличии',BackOrder:'под заказ',InStoreOnly:'только в магазине'};
-function quoteLine(o,currency){
- const shop=new URL(o.url).hostname.replace(/^www\./,'');
+function quoteLine(o,currency,shop){
  const status=availability[o.status];
  const date=(o.date||'2026-12-25').split('-').reverse().join('.');
- return '<div class="quote">'+external(o.url,shop)+' · '+money(o.price,currency)+
+ return '<div class="quote">'+external(o.url,shop)+' <b>'+money(o.price,currency)+'</b>'+
   (o.was?' <del>'+money(o.was)+'</del> −'+Math.round(100*(1-o.price/o.was))+'%':'')+
   '<small>'+[date,status].filter(Boolean).join(' · ')+'</small></div>';
 }
 function offer(p){
  const all=offers(p),best=all[0];
  const term=encodeURIComponent(p.n.split(' · ')[0]);
- const search=stores.map(([shop,url])=>external(url+term,shop)).join('');
+ const quotes=new Map(all.map(o=>[domain(o.url),o]));
+ const links=stores.map(([host,name,url])=>{
+  const quote=quotes.get(host);
+  quotes.delete(host);
+  if(quote)return quoteLine(quote,p.currency,name);
+  const href=url+term+(host==='lenta.com'?'/':'');
+  return '<div class="lookup">'+external(href,name)+' <small>'+(host==='myspar.ru'?'Поиск через Яндекс':'Поиск')+'</small></div>';
+ });
+ for(const [host,o] of quotes)links.push(quoteLine(o,p.currency,host));
  const value=rubles(p),priced=P.map(rubles).filter(Boolean),below=priced.filter(v=>v<value).length;
  const rank=value?'<div class="rank">'+(below?'Дороже '+Math.round(below/priced.length*100)+'% рублёвых позиций':'Минимальная цена в рублях')+'</div>':'';
  const amount=best?'<strong>≈ '+money(best.price,p.currency)+'</strong>':'';
  const info=best?[p.variant,(p.ml/1000).toLocaleString('ru-RU')+' л',availability[best.status]].filter(Boolean).join(' · '):'';
  return '<details><summary><span>'+(all.length?'Цены · '+all.length+' '+plural(all.length,'магазин','магазина','магазинов'):'Поиск цен')+
   '</span>'+amount+(info?'<small>'+info+'</small>':'')+'</summary>'+
-  all.map(o=>quoteLine(o,p.currency)).join('')+rank+
-  (value?'<span class="meta">Цены по Москве. Наличие уточняйте у продавца.</span>':'')+
-  '<p>Проверить цены и акции в своём городе</p><div class="links">'+search+'</div></details>';
+  '<div class="stores">'+links.join('')+'</div>'+rank+
+  '<span class="meta">Цены в РФ по Москве. Поиск открывает каталог для проверки цен и акций в вашем городе.</span></details>';
 }
 function product(p,selected){
  const index=P.indexOf(p);
@@ -273,9 +284,11 @@ function product(p,selected){
  const video=(id,label)=>'<div class="review">'+external('https://www.youtube.com/watch?v='+id,'▶ '+label)+'</div>';
  const original=(p.videos||[]).map((v,i)=>video(v,'alcorithm'+(p.videos.length>1?' · '+(i+1):''))).join('');
  const other=p.review?video(p.review.id,p.review.author+' — '+p.review.title):'';
+ const guide=p.guide?external(p.guide,domain(p.guide)==='distiller.com'?'Distiller':'Whiskybase'):
+  external('https://yandex.ru/search/?text=site%3Adistiller.com%2Fspirits%20'+encodeURIComponent(p.n.split(' · ')[0]),'Поиск по Distiller');
  const count=(p.videos?.length||0)+(p.review?1:0);
  return '<article'+(p===selected?' class="highlight"':'')+'><div class="bottle">'+image+
-  '<div><h4>'+escapeText(p.n)+'</h4><span class="meta">('+p.pron+')</span>'+profile+'</div></div>'+
+  '<div><h4>'+escapeText(p.n)+'</h4><span class="meta">('+p.pron+')</span>'+profile+'<div class="guide">'+guide+' ↗</div></div></div>'+
   '<div class="prices" data-index="'+index+'">'+offer(p)+'</div>'+
   '<details><summary>Обзоры · '+count+'</summary>'+note+original+other+'</details></article>';
 }
@@ -301,10 +314,9 @@ function detail(selected){
  out.innerHTML='<div class="kicker">'+nameOf(d)+'</div><h2>'+d.n+'</h2><span class="meta">('+d.pron+')</span>'+
   '<section class="location"><h3>Расположение</h3><p>'+d.loc+'</p>'+
   '<div class="muted">'+types[D.indexOf(d)]+' · <span id="height">Определяю высоту…</span></div>'+
-  '<div class="actions"><button id="building">Приблизить</button><button id="share">Поделиться</button></div>'+
-  '<details><summary>Карты и панорамы</summary>'+googleLinks(d)+
+  '<div class="actions"><button id="building">Приблизить</button><button id="share">Поделиться</button>'+streetView(d)+'</div>'+
   (peak?'<button class="peakLink" aria-pressed="false">▲ '+peak[0]+' · '+peak[3]+' м · в '+Math.round(dist(peak)/1000)+' км</button>':'')+
-  '<div class="muted" id="zoomInfo"></div></details></section>'+
+  '<div class="muted" id="zoomInfo"></div></section>'+
   '<section class="story"><h3>О производителе</h3><p>'+d.about+' '+external(d.source,'Источник')+'</p></section>'+
   '<h3>Напитки · '+list.length+'</h3>'+
   list.map(p=>product(p,selected)).join('');

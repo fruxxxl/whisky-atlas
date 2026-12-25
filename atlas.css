@@ -12,7 +12,7 @@ button,input,select{font:inherit;color:#193e37;border:1px solid #cbd7ce;backgrou
 button,select,[role=option],label{cursor:pointer}
 button:hover,a:hover{filter:brightness(.93)}
 :focus-visible{outline:3px solid #df9e3e;outline-offset:2px}
-#filters,.row,.actions,.links,#layers{display:flex;align-items:center;gap:7px}
+#filters,.row,.actions,#layers{display:flex;align-items:center;gap:7px}
 #filters{min-width:0}
 #taste{position:relative}
 #taste summary{background:#fffdf8;color:#193e37;padding:10px 12px;border-radius:9px;white-space:nowrap}
@@ -31,8 +31,11 @@ button:hover,a:hover{filter:brightness(.93)}
 #regions [role=group]>[role=option]:first-child{font-weight:700;border-top:1px solid #d4ded5}
 #regions [role=group]>[role=option]:not(:first-child){padding-left:25px}
 #geo #regions{left:auto;right:0}
-.quote{border-bottom:1px solid #d4ded5;padding:6px 0}
-.quote small{display:block;color:#526860}
+.stores{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:6px}
+.stores>div{padding:7px 9px;border-radius:7px;background:#f4f7f4}
+.stores a,.stores small{display:block}
+.stores small{color:#526860}
+.quote b{white-space:nowrap}
 .quote del{color:#796958}
 #search{position:relative;flex:1}
 #q{width:100%;font-size:16px;padding-left:15px}
@@ -67,10 +70,11 @@ aside{overflow:auto;padding:0 20px 24px}
 #detail h3{font-size:16px;margin:0 0 6px}
 #detail p{margin:5px 0}
 .location{margin:16px 0;padding:14px;background:#eaf0eb;border-radius:12px}
-.actions,.links{flex-wrap:wrap;margin:10px 0;font-size:14px}
+.actions{flex-wrap:wrap;margin:10px 0;font-size:14px}
 .actions button,#layers [aria-pressed=true]{background:#19483e;color:white;border-color:#19483e}
 .actions #share{background:transparent;color:#19483e}
-.links{gap:6px 12px}
+.actions a{margin-left:4px}
+.guide{font-size:13px;margin-top:5px;color:#16675a}
 .story{margin:18px 0;padding-bottom:16px;border-bottom:1px solid #d4ded5}
 .story a{font-size:13px;color:#526860}
 #detail summary{display:flex;gap:8px;align-items:center;color:#16675a;list-style:none}
@@ -87,7 +91,6 @@ article summary{padding:12px 0;flex-wrap:wrap}
 #detail article summary{row-gap:2px}
 article strong{margin-left:auto;font:20px Georgia;color:#173d37}
 article summary small{flex-basis:100%;text-align:right;font:13px system-ui;color:#526860}
-.quote:first-of-type{padding-top:0}
 .rank{margin-top:8px}
 article .review{margin-top:8px}
 article.highlight{border-color:#cf9439;box-shadow:inset 3px 0 #cf9439}
