@@ -43,16 +43,22 @@ function closestPeak(d){
  return [...peaks].sort((a,b)=>distance(a,d)-distance(b,d))[0];
 }
 function distance(p,d){return Math.hypot((p[1]-d.a)*111.2,(p[2]-d.b)*111.2*Math.cos(d.a*Math.PI/180))}
+// Положение цены среди всех релизов атласа: доля более дорогих или более дешёвых и точка на шкале
+function priceRank(price){
+ const below=P.filter(p=>p.price<price).length,above=P.filter(p=>p.price>price).length,share=Math.round(Math.max(below,above)/P.length*100);
+ return {at:Math.round(100*below/(P.length-1)),text:!below?'самая низкая цена в атласе':!above?'самая высокая цена в атласе':(below>above?'дороже ':'дешевле ')+share+'% релизов атласа'}
+}
 function detail(){
  const d=D[active], out=$('#detail');
  if(!d){out.innerHTML='<p>Ничего не найдено. Измените фильтры или нажмите «Сбросить фильтры».</p>';return}
- const p=areaIndex===0?closestPeak(d):null;
- out.innerHTML='<small>'+R[d.r]+' · '+places[areaIndex]+'</small><h2>'+d.n+'</h2><p>'+d.loc+'</p>'+
- '<div class="profile">'+types[d.i]+'<br><span id="height">Определяю высоту…</span>'+(p?'<br>▲ '+p[0]+' · '+p[3]+' м · около '+Math.round(distance(p,d))+' км по прямой':'')+'</div>'+
+ const p=areaIndex===0?closestPeak(d):null,list=items(d);
+ out.innerHTML='<small>'+R[d.r]+' · '+places[areaIndex]+'</small><h2>'+d.n+'</h2><p class="place">'+d.loc+'</p>'+
+ '<p class="facts">'+types[d.i]+' · <span id="height">Определяю высоту…</span>'+(p?' · <span>▲ '+p[0]+' · '+p[3]+' м · около '+Math.round(distance(p,d))+' км по прямой</span>':'')+'</p>'+
  googleLinks(d)+'<div class="actions"><button id="building">Приблизить на карте</button></div>'+
- items(d).map(j=>{
- const p=P[j];
- return '<article><a target="_blank" rel="noopener" href="'+p.src+'"><img alt="'+p.n+'" src="' +photos[j]+'"></a><div><b>'+p.n+'</b><span class="muted">'+(p.ml/1000).toLocaleString('ru-RU')+' л · Москва</span><strong>'+rub(p.price)+'</strong><a target="_blank" rel="noopener" class="shop" href="'+p.url+'">'+(j===16?'Vinotheque':'Декантер')+'</a>'+
+ (list.length?'<h3 class="releases">Релизы<span> · цены в Москве на 25.12.2026</span></h3>':'')+
+ list.map(j=>{
+ const p=P[j],rank=priceRank(p.price);
+ return '<article><a target="_blank" rel="noopener" href="'+p.src+'"><img alt="'+p.n+'" src="' +photos[j]+'"></a><div><b>'+p.n+'</b><span class="muted">'+(p.ml/1000).toLocaleString('ru-RU')+' л</span><div class="price"><strong>'+rub(p.price)+'</strong><span class="rank">'+rank.text+'</span></div><i class="scale" style="--at:'+rank.at+'%"></i><a target="_blank" rel="noopener" class="shop" href="'+p.url+'">'+(j===16?'Vinotheque':'Декантер')+'</a>'+
  '</div></article>';
  }).join('');
  $('#building').onclick=()=>{if(ready){clearTimeout(fitTimer);map.flyTo({center:[d.b,d.a],zoom:12,duration:600});if(innerWidth<=850)$('#mapPane').scrollIntoView({block:'center'})}};
