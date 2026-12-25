@@ -1053,5 +1053,11 @@
     "status": "InStock",
     "ml": 700,
     "date": "2026-12-25"
+  },
+  "https://decanter.ru/product/glenlivet-12-years-old-double-oak-id247234": {
+    "price": 6200,
+    "status": "InStock",
+    "ml": 700,
+    "date": "2026-12-25"
   }
 }
