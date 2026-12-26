@@ -149,12 +149,17 @@ test('сравнение ограничено тремя напитками, в�
  $('#closeLibrary').click();
 });
 
-test('похожий релиз разделяет ноты вкуса и открывается из карточки',()=>{
+test('подборка объясняет совпадение по тегам и открывает выбранный релиз',()=>{
  go('#lagavulin');
- const button=$('article .similar button');
+ const section=$('article .similar');
+ const summary=section.querySelector('summary');
+ assert.equal(summary.textContent,'Похожие по тегам');
+ summary.click();
+ assert.match(summary.nextElementSibling.textContent,/только теги/);
+ const button=section.querySelector('button');
  assert.ok(button);
  const name=button.firstChild.textContent;
- assert.match(button.textContent,/Общие ноты/);
+ assert.match(button.textContent,/Общие теги/);
  button.click();
  assert.equal($('.highlight h4').textContent,name);
 });

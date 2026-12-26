@@ -23,9 +23,10 @@ export function similar(p){
   const common=o.taste.filter(key=>p.taste.includes(key));
   return {o,common,score:common.length/(o.taste.length+p.taste.length-common.length)};
  }).filter(r=>r.score>0).sort((a,b)=>b.score-a.score||a.o.n.localeCompare(b.o.n)).slice(0,3);
- return '<details class="similar"><summary>Похожие по вкусу</summary>'+
+ return '<details class="similar"><summary>Похожие по тегам</summary>'+
+  '<p class="muted">Сравнили только теги. Алгоритму пока не наливают.</p>'+
   others.map(({o,common})=>'<button data-drink="'+o.id+'">'+escapeText(o.n)+
-   '<small>Общие ноты · '+common.map(key=>tastes[key].toLowerCase()).join(', ')+'</small></button>').join('')+'</details>';
+   '<small>Общие теги · '+common.map(key=>tastes[key].toLowerCase()).join(', ')+'</small></button>').join('')+'</details>';
 }
 
 export function controls(p){
