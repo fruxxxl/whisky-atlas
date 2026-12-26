@@ -23,9 +23,11 @@ if (process.argv.includes('--test')) {
     <a class="card__name" href="/test/p/lenta-100-example/">Виски Example 15 лет 40%, 0.7л</a>
     <div class="card__unit"><span>700 мл</span></div></article>`;
   const deals = text => promotions(text, 'test', [{ n:'Example 15', ml:700 }], { lenta:'Лента' });
-  assert.equal(deals(promo)[0].price, 4123.99);
-  for (const token of ['15 лет', '700 мл', '0.7л', '/test/p/', 'Example']) assert.deepEqual(deals(promo.replace(token,'другое')), []);
+  assert.equal(deals(promo).prices[0].price, 4123.99);
+  for (const token of ['15 лет', '700 мл', '0.7л', '/test/p/', 'Example']) assert.deepEqual(deals(promo.replace(token,'другое')).prices, []);
   assert.equal(deals(promo.replace('test','other')), undefined);
+  assert.deepEqual(deals(promo.replace('15 лет','18 лет')).scanned, ['lenta']);
+  assert.equal(deals(promo.split('<article')[0]), undefined);
   const html = '<title>Виски 0.7 л – цена 7 500 руб в Москве</title><meta itemprop="price" content="7500"><meta itemprop="priceCurrency" content="RUB"><link itemprop="availability" href="https://schema.org/InStock"><span class="text-old-price-20">8,000 ₽</span>';
   assert.deepEqual(quote(html, 700), { price: 7500, status: 'InStock', was: 8000 });
   assert.equal(quote(html, 750), undefined);

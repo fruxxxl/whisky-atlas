@@ -365,6 +365,7 @@ function offer(p){
  const {summary,rows}=priceContent(p);
  return '<summary>'+summary+'</summary>'+cityPicker(P.indexOf(p))+
   '<div class="refresh"><button type="button">Обновить цены</button><span role="status"></span></div>'+
+  '<div class="checks"></div>'+
   '<div class="stores">'+rows+'</div>'+
   '<details class="manual"><summary>Искать на сайтах магазинов</summary>'+storeSearch(p)+'</details>';
 }
@@ -755,20 +756,57 @@ async function priceData(url,timeout){
  }
 }
 async function requestSource(key,force){
- if(!force&&key.startsWith('promos/')&&Date.now()-freshSource(key)?.checked<60000)return true;
+ const saved=freshSource(key);
+ if(!force&&key.startsWith('promos/')&&Date.now()-saved?.checked<60000)return {...saved,cached:true};
  if(!pending.has(key)){
   const url=worker+key+(force?'?refresh=1':'');
   const promise=priceData(url,9500).then(data=>{
    if(key.startsWith('prices/')){
     const p=P[key.split('/')[1]];
-    return applyPrices(data.prices,[p],data.checked)>0;
+    applyPrices(data.prices,[p],data.checked);
+    return data;
    }
    if(remember(key,data)&&key.split('/')[1]===city)updatePrices();
-   return true;
+   return freshSource(key)?data:null;
   }).finally(()=>pending.delete(key));
   pending.set(key,promise);
  }
  return pending.get(key);
+}
+function showChecks(panel,keys,results){
+ const id=Number(panel.dataset.index);
+ const report=panel.querySelector('.checks');
+ const lines=[];
+ let matched=false;
+ for(const [i,key] of keys.entries()){
+  const result=results[i].value;
+  const direct=key.startsWith('prices/');
+  const promo=key.startsWith('promos/');
+  const title=direct?'Карточки магазинов':promo?'Акции сетей на Алкоголикам.ру':'ShopoClick';
+  const data=direct?result:freshSource(key);
+  const line=document.createElement('div');
+  let message='источник не ответил';
+  if(data){
+   const time=new Date(data.checked).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+   const stamp=(!result?'сохранённые данные':result.cached?'из кеша':'проверено')+' · '+time;
+   const n=promo?data.prices.filter(o=>o.id===id).length:Object.keys(data.prices).length;
+   if(!direct&&n)matched=true;
+   message=direct?'получено цен '+n+' из '+data.attempted:n?n+' '+plural(n,'предложение','предложения','предложений'):'нет совпадений по релизу и объёму';
+   const networks=promo?data.scanned?.map(k=>chainNames[k]).filter(Boolean).join(', '):'';
+   const detail=document.createElement('small');
+   detail.textContent=[networks,stamp].filter(Boolean).join(' · ');
+   line.append(detail);
+  }
+  line.prepend(title+' — '+message);
+  lines.push(line);
+ }
+ if(!marketItems[id]){
+  const line=document.createElement('div');
+  line.textContent='ShopoClick — пропущен, нет ссылки на этот релиз';
+  lines.splice(keys.includes('promos/'+city)?1:0,0,line);
+ }
+ report.replaceChildren(...lines);
+ return matched;
 }
 async function checkPanel(panel,force=false){
  const button=panel.querySelector('.refresh button'),status=panel.querySelector('[role=status]');
@@ -776,19 +814,28 @@ async function checkPanel(panel,force=false){
  const request=Symbol();
  panel.request=request;
  button.disabled=true;
- status.textContent='Сравниваем цены…';
- const keys=['promos/'+region];
+ const keys=[];
+ if(p.ml&&!p.currency&&!p.n.includes('·'))keys.push('promos/'+region);
  if(marketItems[id])keys.push('markets/'+region+'/'+id);
  if(region==='msk'&&!p.currency&&offers(p).some(o=>['decanter.ru','vinoteki.ru','vinowine.ru','cru.ru','alkowine.ru','alcoplaza.ru'].includes(domain(o.url))))keys.push('prices/'+id);
+ const networks=keys.filter(k=>!k.startsWith('prices/'));
+ button.hidden=!keys.length;
+ const report=panel.querySelector('.checks');
+ report.replaceChildren();
+ status.textContent=networks.length?'Проверяем предложения сетей…':'Автопоиск по сетям для этого релиза недоступен';
  const results=await Promise.allSettled(keys.map(k=>requestSource(k,force)));
  if(region!==city||panel.request!==request)return;
- const failed=results.some(r=>r.status==='rejected'||!r.value);
+ const failed=results.some((r,i)=>!r.value||(keys[i].startsWith('prices/')&&!Object.keys(r.value.prices).length));
  if(failed)await refreshPrices().catch(()=>{});
  if(region!==city||panel.request!==request)return;
- const count=cityOffers(p).filter(o=>o.status!=='OutOfStock').length;
- status.textContent=count?(failed?'Часть данных не обновилась':'По возрастанию цены · '+count+' '+plural(count,'магазин','магазина','магазинов')):
-  (failed?'Не все источники ответили. Цен пока нет.':'Для этого города предложений не найдено');
- if(!count)panel.querySelector('.manual').open=true;
+ const matched=showChecks(panel,keys,results);
+ const found=cityOffers(p).filter(o=>o.status!=='OutOfStock');
+ const missing=networks.filter(key=>!results[keys.indexOf(key)].value).length;
+ if(networks.length){
+  status.textContent=missing===networks.length?'Не удалось обновить цены сетей':missing?'Проверена часть источников':
+   matched?'В сетях есть предложения':'В проверенных каталогах совпадений нет';
+ }
+ if(!found.length)panel.querySelector('.manual').open=true;
  button.disabled=false;
 }
 async function loadPrices(){

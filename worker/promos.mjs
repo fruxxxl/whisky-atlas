@@ -14,9 +14,11 @@ export function promotions(html, city, rows, chains) {
     matches.set(key, matches.has(key) ? null : i);
   }
   const offers = [];
+  const scanned = new Set();
   for (const [,store,card] of html.matchAll(/<article class="card" data-key="([a-z0-9]+):\d+"[^>]*>([\s\S]*?)<\/article>/g)) {
     const chain = store === '5ka' ? 'pyaterochka' : store;
     if (!Object.hasOwn(chains,chain)) continue;
+    scanned.add(chain);
     const product = card.match(/class="card__name" href="(\/[a-z-]+\/p\/[a-z0-9-]+\/)">([^<]+)/);
     const unit = card.match(/class="card__unit">\s*<span>(\d+)\s*мл<\/span>/);
     const amount = card.match(/class="card__price">\s*<b>([\d\s]+)(?:<sup>(\d\d)<\/sup>)?\s*₽<\/b>/);
@@ -29,5 +31,6 @@ export function promotions(html, city, rows, chains) {
     const address = card.match(/class="card__shop" title="([^"]+)"/)?.[1] || '';
     offers.push({ id, chain, price, address, path:product[1] });
   }
-  return offers;
+  if (!scanned.size) return;
+  return { prices: offers, scanned: [...scanned] };
 }

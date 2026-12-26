@@ -109,6 +109,8 @@ article summary small{flex-basis:100%;text-align:right;font:13px system-ui;color
 .review a{display:flex;align-items:flex-start;gap:8px;padding:6px 0}
 .review a::before{content:"";flex:none;width:23px;height:17px;margin-top:2px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 20'%3E%3Crect fill='red' width='28' height='20' rx='5'/%3E%3Cpath fill='white' d='M11 5.5v9l8-4.5z'/%3E%3C/svg%3E")}
 .refresh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+.checks:not(:empty){display:grid;gap:6px;background:#f4f7f4;border-radius:9px;padding:9px 11px;font-size:13px;margin-bottom:8px}
+.checks small{display:block;color:#526860;font-size:12px}
 .refresh button{padding:6px 9px;font-size:13px}
 .refresh span{flex:1;min-width:120px;font-size:12px;color:#526860}
 .refresh button:disabled{cursor:progress}

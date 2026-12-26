@@ -29,7 +29,7 @@ export default {
     const p = rows[id];
     if (city ? !Object.hasOwn(promoCities,city) : !p || (market && (!Object.hasOwn(cities, market[1]) || !items[id] || p.ml !== 700))) return new Response(null, { status: 404, headers });
 
-    const key = new Request(url.origin + url.pathname + '?v=3');
+    const key = new Request(url.origin + url.pathname + '?v=4');
     const cached = await caches.default.match(key);
     if (cached) {
       const data = await cached.json();
@@ -44,9 +44,10 @@ export default {
       try {
         const result = await fetch(source, { redirect: 'manual', signal: AbortSignal.timeout(7000) });
         const html = result.ok && await result.text();
-        const prices = html && (city ? promotions(html, promoCities[city], rows, chains) : marketPrices(html, source, chains));
-        if (prices) {
-          const data = { checked: Date.now(), prices };
+        const resultData = html && (city ? promotions(html, promoCities[city], rows, chains)
+          : { prices: marketPrices(html, source, chains) });
+        if (resultData?.prices) {
+          const data = { checked: Date.now(), ...resultData };
           ctx.waitUntil(caches.default.put(key, Response.json(data, { headers: { 'Cache-Control': 'public, max-age=3600' } })));
           return Response.json(data, { headers });
         }
