@@ -269,16 +269,16 @@ const availability={OutOfStock:'нет в наличии',BackOrder:'под за
 function quoteLine(o,currency,shop){
  const status=o.status==='InStock'?'в наличии':availability[o.status];
  const date=(o.date||'2026-12-25').split('-').reverse().join('.');
- return '<div class="quote">'+external(o.url,shop)+' <b>'+money(o.price,currency)+'</b>'+
-  (o.was?' <del>'+money(o.was)+'</del> −'+Math.round(100*(1-o.price/o.was))+'%':'')+
-  '<small>'+[date,status].filter(Boolean).join(' · ')+'</small></div>';
+ return '<div class="quote"><div>'+external(o.url,shop)+'<small>'+[date,status].filter(Boolean).join(' · ')+'</small></div>'+
+  '<div><b>'+money(o.price,currency)+'</b>'+
+  (o.was?'<small><del>'+money(o.was)+'</del> −'+Math.round(100*(1-o.price/o.was))+'%</small>':'')+'</div></div>';
 }
 function placeExtras(d){
  const i=D.indexOf(d),fact=stories[i],view=panoramas[i];
  return (fact?'<details class="fact"><summary>Из истории '+escapeText(d.n)+'</summary><p>'+escapeText(fact[0])+' '+external(fact[1],'Источник')+'</p></details>':'')+
   (view?'<details class="pano"><summary>Панорама Street View</summary><iframe title="Панорама '+escapeText(d.n)+'" loading="lazy" data-src="'+escapeText(view)+'" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></details>':'');
 }
-let city='tumen';
+let city='msk';
 try{
  const saved=localStorage.getItem('atlasCity');
  if(Object.hasOwn(marketCities,saved))city=saved;
@@ -318,18 +318,21 @@ async function checkMarkets(panel,force){
  box.innerHTML=seen+(rows||'<small>'+(valid?'Нет предложений для этой бутылки.':'Не удалось получить цены сетей.')+'</small>')+
   '<small>'+external(source,'ShopoClick ↗')+(time?' · '+time:'')+' · 0,7 л · наличие уточняйте</small>';
 }
+function storeSearch(p){
+ const term=encodeURIComponent(p.n.split(' · ')[0]);
+ const links=stores.map(([host,name,url])=>external(url+term+(host==='lenta.com'?'/':''),
+  host==='myspar.ru'?'SPAR через Яндекс':name));
+ return '<div class="storeSearch">'+links.join('')+'</div>';
+}
 function offer(p){
  const all=offers(p),best=all[0];
  const live=!p.currency&&all.some(o=>['decanter.ru','vinoteki.ru','vinowine.ru','cru.ru','alkowine.ru','alcoplaza.ru'].includes(domain(o.url)));
- const term=encodeURIComponent(p.n.split(' · ')[0]);
  const quotes=new Map(all.map(o=>[domain(o.url),o]));
- const links=stores.map(([host,name,url])=>{
-  const quote=quotes.get(host);
+ const links=[];
+ for(const [host,name] of stores){
+  if(quotes.has(host))links.push(quoteLine(quotes.get(host),p.currency,name));
   quotes.delete(host);
-  if(quote)return quoteLine(quote,p.currency,name);
-  const href=url+term+(host==='lenta.com'?'/':'');
-  return '<div class="lookup">'+external(href,name)+' <small>'+(host==='myspar.ru'?'Поиск через Яндекс':'Поиск')+'</small></div>';
- });
+ }
  for(const [host,o] of quotes)links.push(quoteLine(o,p.currency,host));
  const value=rubles(p),priced=P.map(rubles).filter(Boolean),below=priced.filter(v=>v<value).length;
  const rank=value?'<div class="rank">'+(below?'Дороже '+Math.round(below/priced.length*100)+'% рублёвых позиций':'Минимальная цена в рублях')+'</div>':'';
@@ -337,10 +340,11 @@ function offer(p){
  const info=best?[p.variant,(p.ml/1000).toLocaleString('ru-RU')+' л',availability[best.status]].filter(Boolean).join(' · '):'';
  return '<summary><span>'+(all.length?'Цены · '+all.length+' '+plural(all.length,'магазин','магазина','магазинов'):'Поиск цен')+
   '</span>'+amount+(info?'<small>'+info+'</small>':'')+'</summary>'+
-  '<div class="refresh">'+(live?'<button type="button">Обновить цены</button><span role="status"></span>':'Проверить цены можно по ссылкам магазинов.')+'</div>'+
+  (live?'<div class="refresh"><button type="button">Обновить цены</button><span role="status"></span></div>':'')+
   marketBlock(P.indexOf(p))+
-  '<div class="stores">'+links.join('')+'</div>'+rank+
-  '<span class="meta">Цены в таблице по Москве. Поиск открывает каталог для проверки цен и акций в вашем городе.</span>';
+  (links.length?'<section class="stores"><h5>'+(p.currency?'Зарубежные магазины':'Магазины Москвы')+'</h5>'+
+   links.join('')+rank+'</section>'+
+   '<details class="manual"><summary>Искать на сайтах магазинов</summary>'+storeSearch(p)+'</details>':storeSearch(p));
 }
 function product(p,selected){
  const index=P.indexOf(p);
@@ -809,9 +813,9 @@ function applyPrices(data,rows=P,checked=0){
  for(const panel of document.querySelectorAll('.prices')){
   const fresh=document.createElement('template');
   fresh.innerHTML=offer(P[panel.dataset.index]);
-  fresh.content.querySelector('.refresh').replaceWith(panel.querySelector('.refresh'));
-  fresh.content.querySelector('.markets')?.replaceWith(panel.querySelector('.markets'));
-  panel.replaceChildren(fresh.content);
+  panel.querySelector('summary').replaceChildren(...fresh.content.querySelector('summary').childNodes);
+  const storesBlock=panel.querySelector('.stores');
+  if(storesBlock)storesBlock.replaceWith(fresh.content.querySelector('.stores'));
  }
  return updated;
 }

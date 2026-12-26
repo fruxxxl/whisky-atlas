@@ -30,10 +30,16 @@ button:hover,a:hover{filter:brightness(.93)}
 #regions [role=group]>[role=option]:first-child{font-weight:700;border-top:1px solid #d4ded5}
 #regions [role=group]>[role=option]:not(:first-child){padding-left:25px}
 #geo #regions{left:auto;right:0}
-.stores{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:6px}
-.stores>div{padding:7px 9px;border-radius:7px;background:#f4f7f4}
-.stores a,.stores small{display:block}
-.stores small{color:#526860}
+.stores h5{margin:0;font-size:14px}
+.quote{display:flex;justify-content:space-between;gap:10px;padding:9px 0;font-size:14px}
+.quote+.quote{border-top:1px solid #e4ebe6}
+.quote>div:first-child{min-width:0;overflow-wrap:anywhere}
+.quote>div:last-child{text-align:right}
+.quote small{display:block;color:#526860;font-size:12px}
+.manual{margin-top:10px}
+article .manual[open]{padding-bottom:0}
+.storeSearch{display:flex;flex-wrap:wrap;gap:6px}
+.storeSearch a{padding:7px 10px;font-size:14px;background:#f4f7f4;border-radius:8px}
 .quote b{white-space:nowrap}
 .quote del{color:#796958}
 #search{position:relative;flex:1}
