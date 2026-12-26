@@ -1,9 +1,8 @@
-// Сборка whisky-atlas.kml из catalog.js. После изменения каталога: node build-kml.mjs
-import { readFile, writeFile } from 'node:fs/promises';
+// Сборка whisky-atlas.kml из catalog.json. После изменения каталога: node build-kml.mjs
+import { writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
-const source = await readFile(new URL('catalog.js', import.meta.url), 'utf8');
-const { R, colors, D, P, places, areaOf } = new Function(source + ';return{R,colors,D,P,places,areaOf}')();
+import {R, colors, D, P, places, areaOf, releases} from './catalog.js';
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // kmlColor('#c44320') → 'ff2043c4': KML хранит цвет как aabbggrr
@@ -15,7 +14,7 @@ export function buildKml() {
   const styles = R.map((n, r) => '    <Style id="r' + r + '">\n      <IconStyle>\n        <color>' + kmlColor(colors[r]) + '</color>\n        <scale>1.1</scale>\n        <Icon>\n          <href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href>\n        </Icon>\n      </IconStyle>\n    </Style>').join('\n');
   const marks = D.map(d => {
     const items = d.items.map(i => {
-      const p = P[i];
+      const p = releases.get(i);
       const status = p.status === 'OutOfStock' ? ' · нет в наличии' : p.status === 'BackOrder' ? ' · под заказ' : '';
       const price = p.price == null ? 'Цена не найдена' : [
         p.variant, String(p.ml / 1000).replace('.', ',') + ' л',
@@ -38,5 +37,5 @@ export function buildKml() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   await writeFile(new URL('whisky-atlas.kml', import.meta.url), buildKml());
-  console.log('whisky-atlas.kml собран из catalog.js');
+  console.log('whisky-atlas.kml собран из catalog.json');
 }

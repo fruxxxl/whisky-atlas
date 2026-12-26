@@ -1,0 +1,11 @@
+{
+  "name": "whisky-atlas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node validate.mjs && node --test"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}

@@ -8,10 +8,10 @@ function nameKey(text) {
 export function promotions(html, city, rows, chains) {
   if (!html.includes('rel="canonical" href="https://alkogolikam.ru/'+city+'/viski/"')) return;
   const matches = new Map();
-  for (const [i,p] of rows.entries()) {
+  for (const p of rows) {
     if (!p.ml || p.currency || p.n.includes('·')) continue;
     const key = p.ml + ':' + nameKey(p.n);
-    matches.set(key, matches.has(key) ? null : i);
+    matches.set(key, matches.has(key) ? null : p.legacy ?? p.id);
   }
   const offers = [];
   const scanned = new Set();

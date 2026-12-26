@@ -2,6 +2,8 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { setTimeout as pause } from 'node:timers/promises';
 import assert from 'node:assert/strict';
+import { recordHistory } from './history.js';
+import { P as rows, marketItems, marketCities, releaseByKey, workerPath } from './catalog.js';
 import { promotions } from './worker/promos.mjs';
 import { marketPrices } from './worker/markets.mjs';
 import { quote, shops } from './worker/quote.mjs';
@@ -14,6 +16,10 @@ if (process.argv.includes('--test')) {
     <td><a class="vartable_item_link">Виски The Glenlivet 12 лет 700 мл</a></td></tr></tbody>`;
   const parse = html => marketPrices(html, urlMarket, { lenta: 'Лента' });
   assert.deepEqual(parse(page), { lenta: 5400 });
+  assert.deepEqual(parse(page.replace('12 лет 700 мл', '12 лет солодовый 700 мл Шотландия')), { lenta: 5400 });
+  for (const name of ['Glenfiddich 12', 'The Glenlivet 12 Illicit Still', 'The Glenlivet 18']) {
+    assert.deepEqual(parse(page.replace('The Glenlivet 12', name)), {});
+  }
   assert.equal(parse(page.replace('tumen.', '')), undefined);
   for (const token of ['700 мл', '12 лет', 'instock', '₽', 'lenta']) assert.deepEqual(parse(page.replace(token, 'x')), {});
   assert.deepEqual(parse(page.split('<tbody')[0] + '<meta itemprop="offerCount" content="0"/>'), {});
@@ -22,7 +28,8 @@ if (process.argv.includes('--test')) {
     <article class="card" data-key="lenta:100"><div class="card__price"><b>4 123<sup>99</sup> ₽</b></div>
     <a class="card__name" href="/test/p/lenta-100-example/">Виски Example 15 лет 40%, 0.7л</a>
     <div class="card__unit"><span>700 мл</span></div></article>`;
-  const deals = text => promotions(text, 'test', [{ n:'Example 15', ml:700 }], { lenta:'Лента' });
+  const deals = text => promotions(text, 'test', [{ id:'example-15', n:'Example 15', ml:700 }], { lenta:'Лента' });
+  assert.equal(deals(promo).prices[0].id, 'example-15');
   assert.equal(deals(promo).prices[0].price, 4123.99);
   for (const token of ['15 лет', '700 мл', '0.7л', '/test/p/', 'Example']) assert.deepEqual(deals(promo.replace(token,'другое')).prices, []);
   assert.equal(deals(promo.replace('test','other')), undefined);
@@ -46,8 +53,6 @@ if (process.argv.includes('--test')) {
   assert.equal(quote(alkowine, 700, 'https://alkowine.ru/viski-test/').price, 7500);
   assert.equal(quote(alkowine, 700, 'https://alkowine.ru/viski-test-other/'), undefined);
 } else {
-  const source = await readFile(new URL('catalog.js', import.meta.url), 'utf8');
-  const rows = JSON.parse(source.match(/const P=(\[[\s\S]+?\]);/)[1]);
   const update = process.argv.includes('--update');
   const cache = update ? JSON.parse(await readFile('prices.json', 'utf8')) : {};
   const offers = new Map();
@@ -56,17 +61,25 @@ if (process.argv.includes('--test')) {
     for (const o of [p, ...p.offers || []]) offers.set(o.url, { ml: p.ml, price: o.price });
   }
   async function updateMarkets() {
-    const items = JSON.parse(source.match(/const marketItems=({[\s\S]+?});/)[1]);
-    const cities = Object.keys(JSON.parse(source.match(/const marketCities=({[\s\S]+?});/)[1]));
+    const items = marketItems;
+    const cities = Object.keys(marketCities);
     cache.markets ??= {};
     cache.promos ??= {};
+    for (const [key, value] of Object.entries(cache.markets)) {
+      const [city, id] = key.split('/');
+      const item = releaseByKey(id);
+      if (!item || item.id === id) continue;
+      const stable = city + '/' + item.id;
+      if (!cache.markets[stable] || value.checked > cache.markets[stable].checked) cache.markets[stable] = value;
+      delete cache.markets[key];
+    }
     // Сначала городские каталоги, затем четверть самых старых проверок отдельных бутылок.
     const keys = Object.keys(items).flatMap(id => cities.map(city => city + '/' + id));
     keys.sort((a,b) => (cache.markets[a]?.checked || 0) - (cache.markets[b]?.checked || 0));
     for (const [kind, list] of [['promos', cities], ['markets', keys.slice(0, Math.ceil(keys.length / 4))]]) {
       for (const key of list) {
         try {
-          const result = await fetch('https://whisky-atlas-prices.whisky-atlas.workers.dev/' + kind + '/' + key, { signal: AbortSignal.timeout(9000) });
+          const result = await fetch('https://whisky-atlas-prices.whisky-atlas.workers.dev/' + workerPath(kind + '/' + key), { signal: AbortSignal.timeout(9000) });
           if (result.status === 429) return;
           if (result.ok) cache[kind][key] = await result.json();
         } catch { /* Оставляем последнюю успешную проверку. */ }
@@ -103,5 +116,13 @@ if (process.argv.includes('--test')) {
   }));
   await markets;
   if (!total) throw Error('Магазины недоступны или изменили разметку');
-  if (update) await writeFile('prices.json', JSON.stringify(cache, null, 2) + '\n');
+  if (update) {
+    const history = JSON.parse(await readFile('history.json', 'utf8'));
+    recordHistory(history, cache);
+    for (const days of Object.values(history)) {
+      for (const day of Object.keys(days).sort().slice(0, -30)) delete days[day];
+    }
+    await writeFile('history.json', JSON.stringify(history, null, 2) + '\n');
+    await writeFile('prices.json', JSON.stringify(cache, null, 2) + '\n');
+  }
 }

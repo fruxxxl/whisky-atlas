@@ -10,7 +10,7 @@
 <title>Атлас виски · Вискикурни мира</title>
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="vendor/MarkerCluster.css">
-<link rel="stylesheet" href="atlas.css?v=20261226-10">
+<link rel="stylesheet" href="atlas.css?v=20261227">
 </head>
 <body>
 <header>
@@ -28,7 +28,6 @@
   <details id="budget">
    <summary>Любая цена</summary>
    <div>
-    <div id="priceCity"></div>
     <div id="ranges" role="group" aria-label="Цена за бутылку в России"></div>
     <small>Можно выбрать несколько диапазонов. Считаем по найденным ценам выбранного города. Верхняя граница входит в следующий диапазон.</small>
     <button id="clearBudget">Сбросить цену</button>
@@ -45,6 +44,15 @@
  </div>
 </header>
 <main>
+ <div id="tools">
+  <div id="priceCity"></div>
+  <nav aria-label="Инструменты атласа">
+   <button id="routes" aria-controls="trips" aria-expanded="false">Маршруты</button>
+   <button id="shelf" aria-haspopup="dialog">Мои списки</button>
+   <button id="compare" aria-haspopup="dialog">Сравнить</button>
+  </nav>
+  <div id="trips" hidden><small>Пунктир соединяет остановки по прямой. Выбор маршрута сбросит фильтры.</small></div>
+ </div>
  <section id="mapPane" aria-label="Карта мест производства">
   <div id="map"></div>
   <div id="layers" role="group" aria-label="Слои карты">
@@ -53,7 +61,7 @@
    <button data-mode="terrain">Рельеф</button>
    <label><input type="checkbox" id="zones" checked>Регионы</label>
   </div>
-  <button id="home">Весь мир</button>
+  <button id="home" title="Сбросить фильтры и показать все места">Весь мир</button>
   <div id="note" role="status"></div>
  </section>
  <aside>
@@ -63,6 +71,7 @@
    <button id="toDrinks">К напиткам</button>
   </nav>
   <div id="applied" role="group" aria-label="Активные фильтры"></div>
+  <p id="notice" role="status" hidden></p>
   <div id="detail"></div>
   <div class="row"><h3 id="count" aria-live="polite"></h3><button id="reset">Сбросить</button></div>
   <p id="empty" hidden>Уберите один из фильтров выше или сбросьте их все.</p>
@@ -70,10 +79,12 @@
   <footer><a href="https://github.com/fruxxxl/whisky-atlas/issues" target="_blank" rel="noopener">Предложить идею или сообщить об ошибке ↗</a><a href="whisky-atlas.kml" download>Скачать метки для Google My Maps</a></footer>
  </aside>
 </main>
+<dialog id="library" aria-labelledby="libraryTitle">
+ <div class="row"><h2 id="libraryTitle"></h2><button id="closeLibrary" aria-label="Закрыть">×</button></div>
+ <div id="collection"></div>
+</dialog>
 <script src="vendor/leaflet.js"></script>
 <script src="vendor/leaflet.markercluster.js"></script>
-<script src="catalog.js?v=20261226-9"></script>
-<script src="assets.js"></script>
-<script src="atlas.js?v=20261226-10"></script>
+<script type="module" src="atlas.js?v=20261227"></script>
 </body>
 </html>

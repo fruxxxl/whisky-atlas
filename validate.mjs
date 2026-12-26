@@ -6,8 +6,9 @@ import { shops as priceShops } from './worker/quote.mjs';
 import { buildKml } from './build-kml.mjs';
 
 const read = file => readFile(new URL(file, import.meta.url), 'utf8');
-const { stories, panoramas, marketCities, promoCities, marketItems, R, colors, D, aliases, types, P, areaOf, places, areaSlug, english, tastes, slug } = new Function(await read('catalog.js') + ';return{stories,panoramas,marketCities,promoCities,marketItems,R,colors,D,aliases,types,P,areaOf,places,areaSlug,english,tastes,slug}')();
-const { photos, boundaries } = new Function(await read('assets.js') + ';return{photos,boundaries}')();
+import {marketCities, promoCities, marketItems, R, colors, D, P, areaOf, places, areaSlug, english, tastes, releases, locations, releaseByKey} from './catalog.js';
+import { boundaries } from './assets.js';
+import { statSync } from 'node:fs';
 const kml = await read('whisky-atlas.kml');
 
 const checks = [
@@ -15,28 +16,26 @@ const checks = [
     assert.deepEqual(Object.keys(promoCities).sort(), Object.keys(marketCities).sort());
     for (const slug of Object.values(promoCities)) assert.match(slug, /^[a-z-]+$/);
     for (const [i, slug] of Object.entries(marketItems)) {
-      assert.equal(P[i].ml, 700);
+      assert.equal(releases.get(i).ml, 700);
       assert.match(slug, /^viski-[a-z0-9-]+-0-7-l$/);
     }
-    for (const [i, [text, source]] of Object.entries(stories)) {
-      assert.ok(D[i] && text && new URL(source).protocol === 'https:');
-    }
-    for (const [i, url] of Object.entries(panoramas)) {
-      assert.ok(D[i] && url.startsWith('https://www.google.com/maps/embed?pb='));
+    for (const d of D) {
+      assert.ok(d.type && d.alias, d.id);
+      if (d.story) assert.ok(d.story[0] && new URL(d.story[1]).protocol === 'https:', d.id);
+      if (d.panorama) assert.ok(d.panorama.startsWith('https://www.google.com/maps/embed?pb='), d.id);
     }
   }],
-  ['индексы items ведут в P', () => D.forEach(d => d.items.forEach(i =>
-    assert.ok(Number.isInteger(i) && i >= 0 && i < P.length, d.n + ': индекс ' + i)))],
-  ['каждый релиз используется хотя бы раз', () =>
-    assert.equal(new Set(D.flatMap(d => d.items)).size, P.length)],
-  ['длины aliases и types совпадают с D', () => {
-    assert.equal(aliases.length, D.length);
-    assert.equal(types.length, D.length);
+  ['постоянные ID мест и напитков', () => {
+    assert.equal(releases.size, P.length);
+    assert.equal(locations.size, D.length);
+    for (const row of [...D, ...P]) assert.match(row.id, /^[a-z][a-z0-9-]*$/);
+    for (const p of P) if (p.legacy != null) assert.equal(releaseByKey(p.legacy), p);
+    for (const d of D) for (const id of d.items) assert.ok(releases.has(id), id);
+    assert.equal(new Set(D.flatMap(d => d.items)).size, P.length);
   }],
   ['длина colors совпадает с R', () => assert.equal(colors.length, R.length)],
   ['KML синхронен с каталогом', () => assert.equal(buildKml(), kml)],
   ['регионы, справки и постоянные ссылки', () => {
-    assert.equal(new Set(D.map(d => slug(d.n))).size, D.length);
     assert.equal(places.length, areaSlug.length);
     assert.equal(boundaries.length, R.length);
     D.forEach(d => {
@@ -45,14 +44,17 @@ const checks = [
       assert.ok(Math.abs(d.a) <= 85 && Math.abs(d.b) <= 180, d.n);
     });
   }],
-  ['у каждой позиции есть карточка с ценой или обзор', () => P.forEach((p, i) => {
+  ['у каждой позиции есть карточка с ценой или обзор', () => P.forEach(p => {
     if (p.guide) assert.match(p.guide, /^https:\/\/(distiller\.com\/spirits|www\.whiskybase\.com\/whiskies\/whisky)\//, p.n);
     if (p.taste) {
       assert.ok(p.taste.length && p.taste.every(key => Object.hasOwn(tastes, key)), p.n);
       assert.equal(new Set(p.taste).size, p.taste.length, p.n);
       assert.equal(new URL(p.tasteUrl || p.url).protocol, 'https:', p.n);
     }
-    if (p.src || photos[i]) assert.ok(p.src && photos[i], p.n);
+    if (p.src || p.photo) {
+      assert.ok(new URL(p.src).protocol === 'https:' && p.photo.startsWith('photos/' + p.id + '.'), p.n);
+      assert.ok(statSync(new URL(p.photo, import.meta.url)).size > 0, p.n);
+    }
     if (p.price != null) {
       assert.ok(p.price > 0 && p.ml > 0 && new URL(p.url).protocol === 'https:', p.n);
       assert.ok(['RUB', 'EUR', 'GBP'].includes(p.currency || 'RUB'), p.n);

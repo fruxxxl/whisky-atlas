@@ -1,13 +1,8 @@
 import { promotions } from './promos.mjs';
 import { marketPrices } from './markets.mjs';
-import catalog from '../catalog.js';
+import { P as rows, chainNames as chains, promoCities, marketCities as cities, releaseByKey } from '../catalog.js';
 import { quote, shops } from './quote.mjs';
 
-const rows = JSON.parse(catalog.match(/const P=(\[[\s\S]+?\]);/)[1]);
-const chains = JSON.parse(catalog.match(/const chainNames=({[\s\S]+?});/)[1]);
-const promoCities = JSON.parse(catalog.match(/const promoCities=({[\s\S]+?});/)[1]);
-const cities = JSON.parse(catalog.match(/const marketCities=({[\s\S]+?});/)[1]);
-const items = JSON.parse(catalog.match(/const marketItems=({[\s\S]+?});/)[1]);
 const liveShops = shops.filter(shop => shop !== 'winecantina.ru');
 const origin = 'https://fruxxxl.github.io';
 const headers = { 'Access-Control-Allow-Origin': origin, 'Cache-Control': 'no-store' };
@@ -24,12 +19,12 @@ export default {
     if (request.method !== 'GET') return new Response(null, { status: 405, headers });
     const url = new URL(request.url);
     const city = url.pathname.match(/^\/promos\/([a-z]+)$/)?.[1];
-    const market = url.pathname.match(/^\/markets\/([a-z]+)\/(\d+)$/);
-    const id = market?.[2] ?? url.pathname.match(/^\/prices\/(0|[1-9]\d{0,4})$/)?.[1];
-    const p = rows[id];
-    if (city ? !Object.hasOwn(promoCities,city) : !p || (market && (!Object.hasOwn(cities, market[1]) || !items[id] || p.ml !== 700))) return new Response(null, { status: 404, headers });
+    const market = url.pathname.match(/^\/markets\/([a-z]+)\/([a-z0-9-]+)$/);
+    const id = market?.[2] ?? url.pathname.match(/^\/prices\/([a-z0-9-]+)$/)?.[1];
+    const p = releaseByKey(id);
+    if (city ? !Object.hasOwn(promoCities,city) : !p || (market && (!Object.hasOwn(cities, market[1]) || !p.market || p.ml !== 700))) return new Response(null, { status: 404, headers });
 
-    const key = new Request(url.origin + url.pathname + '?v=4');
+    const key = new Request(url.origin + url.pathname + '?v=5');
     const cached = await caches.default.match(key);
     if (cached) {
       const data = await cached.json();
@@ -40,7 +35,7 @@ export default {
 
     if (market || city) {
       const prefix = !market || market[1] === 'msk' ? '' : market[1] + '.';
-      const source = city ? 'https://alkogolikam.ru/' + promoCities[city] + '/viski/' : 'https://' + prefix + 'shopoclick.ru/items/alkogol/viski-i-burbony/' + items[id];
+      const source = city ? 'https://alkogolikam.ru/' + promoCities[city] + '/viski/' : 'https://' + prefix + 'shopoclick.ru/items/alkogol/viski-i-burbony/' + p.market;
       try {
         const result = await fetch(source, { redirect: 'manual', signal: AbortSignal.timeout(7000) });
         const html = result.ok && await result.text();

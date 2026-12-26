@@ -12,17 +12,24 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - name: Проверить цены и опубликовать данные отдельно от сайта
         run: |
           git fetch origin price-data
           git show FETCH_HEAD:prices.json > prices.json
+          if git cat-file -e FETCH_HEAD:history.json 2>/dev/null; then
+            git show FETCH_HEAD:history.json > history.json
+          fi
           node check-prices.mjs --update
-          mv prices.json "$RUNNER_TEMP/prices.json"
+          mv prices.json history.json "$RUNNER_TEMP/"
+          git restore history.json
           git switch --detach FETCH_HEAD
-          mv "$RUNNER_TEMP/prices.json" prices.json
+          mv "$RUNNER_TEMP/prices.json" "$RUNNER_TEMP/history.json" .
           git config user.name github-actions[bot]
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add prices.json
+          git add prices.json history.json
           git diff --cached --quiet && exit 0
           git commit -m "Обновлены цены за $(date -u +%F)"
           git push origin HEAD:refs/heads/price-data
