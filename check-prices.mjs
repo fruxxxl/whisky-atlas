@@ -13,6 +13,15 @@ if (process.argv.includes('--test')) {
   assert.equal(quote(html.replace('7 500', '7 600'), 700), undefined);
   for (const bad of ['Москве', 'RUB', 'InStock']) assert.equal(quote(html.replace(bad, 'x'), 700), undefined);
   assert.equal(quote('<title>Ограничение доступа</title>', 700), undefined);
+  const url = 'https://www.cru.ru/whisky/scotch/aberlour-12-years/';
+  const product = `<link rel="canonical" href="${url}"><title>Aberlour 12 years 0.7 л</title>
+    <script type="application/ld+json">{"@type":"Product","offers":{"url":"${url}","priceCurrency":"RUB","price":"6299","availability":"https://schema.org/InStock"}}</script>`;
+  assert.deepEqual(quote(product, 700, url), { price: 6299, status: 'InStock' });
+  assert.equal(quote(product, 750, url), undefined);
+  for (const field of ['RUB', 'InStock', 'canonical', '"url"']) assert.equal(quote(product.replace(field, 'x'), 700, url), undefined);
+  const alkowine = html + '<meta itemprop="url" content="/viski-test/">';
+  assert.equal(quote(alkowine, 700, 'https://alkowine.ru/viski-test/').price, 7500);
+  assert.equal(quote(alkowine, 700, 'https://alkowine.ru/viski-test-other/'), undefined);
 } else {
   const source = await readFile(new URL('catalog.js', import.meta.url), 'utf8');
   const rows = JSON.parse(source.match(/const P=(\[[\s\S]+?\]);/)[1]);
@@ -38,7 +47,7 @@ if (process.argv.includes('--test')) {
         const result = quote(await response.text(), ml, url);
         if (!result) throw Error('Проверить вручную');
         if (price !== result.price) console.log(url, price, '→', result.price);
-        cache[url] = { ...result, ml, date: new Date().toISOString().slice(0, 10) };
+        cache[url] = { ...result, ml, checked: Date.now(), date: new Date().toISOString().slice(0, 10) };
         checked++;
       } catch (error) {
         console.warn(url, error.message);

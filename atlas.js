@@ -275,7 +275,7 @@ function quoteLine(o,currency,shop){
 }
 function offer(p){
  const all=offers(p),best=all[0];
- const live=!p.currency&&all.some(o=>['decanter.ru','vinoteki.ru','vinowine.ru'].includes(domain(o.url)));
+ const live=!p.currency&&all.some(o=>['decanter.ru','vinoteki.ru','vinowine.ru','cru.ru','alkowine.ru','alcoplaza.ru'].includes(domain(o.url)));
  const term=encodeURIComponent(p.n.split(' · ')[0]);
  const quotes=new Map(all.map(o=>[domain(o.url),o]));
  const links=stores.map(([host,name,url])=>{
@@ -662,31 +662,55 @@ function refreshPrices(){
  if(!pendingPrices)pendingPrices=loadPrices().finally(()=>{pendingPrices=null});
  return pendingPrices;
 }
+async function priceData(url,timeout){
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),timeout);
+ try{
+  const response=await fetch(url,{cache:'no-store',signal:controller.signal});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  return await response.json();
+ }finally{
+  clearTimeout(timer);
+ }
+}
 async function checkPanel(panel,force=false){
  const button=panel.querySelector('.refresh button'),status=panel.querySelector('[role=status]');
  if(!button||button.disabled)return;
  button.disabled=true;
+ const index=panel.dataset.index,p=P[index];
+ const url='https://whisky-atlas-prices.whisky-atlas.workers.dev/prices/'+index+(force?'?refresh=1':'');
  status.textContent='Проверяем цены и наличие…';
  try{
-  const index=panel.dataset.index,p=P[index];
-  const url='https://whisky-atlas-prices.whisky-atlas.workers.dev/prices/'+index+(force?'?refresh=1':'');
-  const response=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(11000)});
-  if(!response.ok)throw Error('HTTP '+response.status);
-  const {prices,checked,attempted,cached}=await response.json();
+  let result;
+  try{
+   result=await priceData(url,9000);
+  }catch{
+   status.textContent='Повторяем запрос…';
+   result=await priceData(url,3500);
+  }
+  const {prices,checked,attempted,cached}=result;
   if(!Number.isFinite(checked)||!Number.isInteger(attempted))throw Error('Invalid response');
   const count=applyPrices(prices,[p],checked);
-  const time=new Date(checked).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
-  status.textContent=count?'Проверено магазинов '+count+' из '+attempted+' · '+time+(cached?' · из кеша':''):'Магазины не ответили. Оставили прежние цены.';
+  if(count){
+   const time=new Date(checked).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+   status.textContent='Проверено магазинов '+count+' из '+attempted+' · '+time+(cached?' · из кеша':'');
+  }else throw Error('No matching prices');
  }catch{
-  status.textContent='Проверка недоступна. Оставили прежние цены.';
+  await showSummary(p,status);
  }finally{
   button.disabled=false;
  }
 }
+async function showSummary(p,status){
+ status.textContent='Загружаем резервную сводку…';
+ const data=await refreshPrices().catch(()=>null);
+ const found=offers(p).some(o=>data?.[o.url]?.ml===p.ml && data[o.url].date===o.date && data[o.url].price===o.price && data[o.url].status===o.status);
+ status.textContent=found?'Данные из сводки. Даты проверки у магазинов.':'Не удалось обновить. Показаны последние известные цены.';
+}
 async function loadPrices(){
- const response=await fetch('https://raw.githubusercontent.com/fruxxxl/whisky-atlas/price-data/prices.json',{cache:'no-store',signal:AbortSignal.timeout(10000)});
- if(!response.ok)throw Error('HTTP '+response.status);
- applyPrices(await response.json());
+ const data=await priceData('https://raw.githubusercontent.com/fruxxxl/whisky-atlas/price-data/prices.json',9000);
+ applyPrices(data);
+ return data;
 }
 function applyPrices(data,rows=P,checked=0){
  let updated=0;
@@ -699,9 +723,10 @@ function applyPrices(data,rows=P,checked=0){
    if(!next||next.ml!==p.ml||!Number.isFinite(next.price)||next.price<=0||
     !['InStock','InStoreOnly','BackOrder','OutOfStock'].includes(next.status)||
     !/^\d{4}-\d\d-\d\d$/.test(next.date)||next.date<(o.date||'2026-12-25'))continue;
-   if(next.date===o.date&&checked<(o.checked||0))continue;
+   const timestamp=checked||(Number.isFinite(next.checked)?next.checked:0);
+   if(next.date===o.date&&timestamp<(o.checked||0))continue;
    updated++;
-   o.checked=checked;
+   o.checked=timestamp;
    const was=Number.isFinite(next.was)&&next.was>next.price?next.was:null;
    if(o.price===next.price&&o.status===next.status&&o.date===next.date&&(o.was??null)===was)continue;
    changed=true;

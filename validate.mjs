@@ -2,6 +2,7 @@
 import { readFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import assert from 'node:assert/strict';
+import { shops as priceShops } from './worker/quote.mjs';
 import { buildKml } from './build-kml.mjs';
 
 const read = file => readFile(new URL(file, import.meta.url), 'utf8');
@@ -55,11 +56,11 @@ const checks = [
     for (const row of [...D, ...P]) assert.match(row.pron, /^[а-яёА-ЯЁ́ -]+$/, row.n);
     for (const p of P) {
       for (const id of p.videos || []) assert.match(id, /^[\w-]{11}$/);
-      const shops = new Set();
+      const shops = new Set(p.url ? [new URL(p.url).hostname] : []);
       for (const o of p.offers || []) {
         const url = new URL(o.url);
         assert.ok(!p.currency && p.price && o.price > 0 && url.protocol === 'https:', p.n);
-        assert.ok(!shops.has(url.hostname) && ['vinoteki.ru', 'www.vinowine.ru', 'www.auchan.ru'].includes(url.hostname), p.n);
+        assert.ok(!shops.has(url.hostname) && (priceShops.includes(url.hostname) || url.hostname === 'www.auchan.ru'), p.n);
         if (url.hostname === 'www.auchan.ru') assert.ok(Date.parse(o.until) > Date.parse(o.date), p.n);
         shops.add(url.hostname);
         assert.ok(!o.was || o.was > o.price, p.n);

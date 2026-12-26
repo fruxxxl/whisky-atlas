@@ -1251,6 +1251,12 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-ardbeg-10-years-old-single-malt-islay-in-gift-box-07l/",
         "price": 8628,
         "status": "InStock"
+      },
+      {
+        "url": "https://alkowine.ru/viski-ardbeg-10-yo-07-l/",
+        "price": 10000,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["smoke", "sweet", "fruit", "spice", "vanilla"],
@@ -1291,6 +1297,12 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-lagavulin-16-years-old-single-malt-islay-in-gift-box-07l/",
         "price": 11943,
         "status": "InStock"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/scotch/lagavulin-16-years-with-gift-box-07/",
+        "price": 12152,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["smoke", "sweet", "wood", "sea"],
@@ -1325,6 +1337,12 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-laphroaig-10-years-old-single-malt-islay-in-gift-box-07l/",
         "price": 6792,
         "status": "InStock"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/scotch/laphroaig-10-years-old-in-gift-box/",
+        "price": 5990,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["smoke", "sweet", "sea"],
@@ -1356,6 +1374,18 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-bowmore-12-years-old-single-malt-islay-in-gift-box-07l/",
         "price": 5653,
         "status": "InStock"
+      },
+      {
+        "url": "https://alkowine.ru/viski-bowmore-12-yo-07-l/",
+        "price": 8600,
+        "status": "InStock",
+        "date": "2026-12-26"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/scotch/bowmore-12-years/",
+        "price": 5999,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["smoke", "sweet", "fruit"],
@@ -1390,6 +1420,12 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-talisker-10-years-old-single-malt-skye-in-gift-box-07l/",
         "price": 5772,
         "status": "InStock"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/scotch/talisker-10-years-old-gift-box-07/",
+        "price": 5788,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["smoke", "sweet", "fruit", "spice", "sea"],
@@ -1481,6 +1517,18 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-dalmore-12-years-old-single-malt-highland-in-gift-box-07l/",
         "price": 9767,
         "status": "InStock"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/scotch/dalmore-12-years/",
+        "price": 8200,
+        "status": "InStock",
+        "date": "2026-12-26"
+      },
+      {
+        "url": "https://alkowine.ru/viski-dalmore-12-years-old-07-l/",
+        "price": 13400,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["fruit", "spice"],
@@ -1510,6 +1558,12 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-oban-14-years-old-single-malt-highland-in-gift-box-07l/",
         "price": 10923,
         "status": "InStock"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/scotch/oban-14-years-old-in-tube-07/",
+        "price": 15170,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["smoke", "sweet", "fruit", "sea"],
@@ -1557,6 +1611,12 @@ const P=[
         "price": 5766,
         "status": "InStock",
         "date": "2026-12-26"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/scotch/glenfiddich-12-years-old-0-7/",
+        "price": 4400,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["sweet", "fruit", "wood"],
@@ -1595,6 +1655,14 @@ const P=[
         "author": "Виски и его друзья",
         "title": "Cтоит ли покупать виски Гленливет(Glenlivet) 12, 15,18 лет?"
       }
+    ],
+    "offers": [
+      {
+        "url": "https://www.cru.ru/whisky/scotch/the-glenlivet-12-years-old-07/",
+        "price": 5082,
+        "status": "InStock",
+        "date": "2026-12-26"
+      }
     ]
   },
   {
@@ -1623,6 +1691,12 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-macallan-double-cask-12-years-old-single-malt-speyside-in-gift-box-07l/",
         "price": 11382,
         "status": "InStock"
+      },
+      {
+        "url": "https://alkowine.ru/viski-macallan-double-cask-12-years-old-07-l/",
+        "price": 10000,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["sweet", "fruit", "spice", "vanilla", "wood"],
@@ -1656,6 +1730,20 @@ const P=[
         "id": "t0kVVTVT6PY",
         "author": "Графин",
         "title": "Виски Aberlour 12 Years Old,  обзор и дегустация."
+      }
+    ],
+    "offers": [
+      {
+        "url": "https://www.cru.ru/whisky/scotch/aberlour-12-years/",
+        "price": 6299,
+        "status": "InStock",
+        "date": "2026-12-26"
+      },
+      {
+        "url": "https://alkowine.ru/viski-aberlour-12-years-old-07-l/",
+        "price": 13906,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ]
   },
@@ -1710,6 +1798,12 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-auchentoshan-american-oak-single-malt-lowland-in-gift-box-07l/",
         "price": 3307,
         "status": "InStock"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/scotch/auchentoshan-american-oak/",
+        "price": 3990,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["sweet", "fruit", "spice", "vanilla"],
@@ -1790,6 +1884,12 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-glen-scotia-double-cask-single-malt-campbeltown-in-gift-box-07l/",
         "price": 6758,
         "status": "InStock"
+      },
+      {
+        "url": "https://alkowine.ru/viski-glen-scotia-double-cask-07-l/",
+        "price": 4555,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["sweet"],
@@ -1824,6 +1924,18 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-arran-10-years-old-single-malt-arran-in-tube-07l/",
         "price": 6622,
         "status": "InStock"
+      },
+      {
+        "url": "https://alkowine.ru/viski-arran-10-years-07-l/",
+        "price": 8200,
+        "status": "InStock",
+        "date": "2026-12-26"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/scotch/arran-10-years/",
+        "price": 10104,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["fruit", "vanilla", "wood"],
@@ -1858,6 +1970,18 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-old-pulteney-12-years-old-single-malt-highland-07l/",
         "price": 6673,
         "status": "InStock"
+      },
+      {
+        "url": "https://alkowine.ru/viski-old-pulteney-12-years-old-07-l/",
+        "price": 7200,
+        "status": "InStock",
+        "date": "2026-12-26"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/scotch/old-pulteney-12-years-in-gift-box/",
+        "price": 5730,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["sweet", "fruit", "wood", "sea"],
@@ -1887,6 +2011,12 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-glenfiddich-15-years-old-single-malt-speyside-in-tube-07l/",
         "price": 8118,
         "status": "InStock"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/scotch/glenfiddich-15-years-700ml/",
+        "price": 5999,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["sweet", "fruit", "spice", "vanilla"],
@@ -1922,6 +2052,12 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-ardbeg-uigeadail-single-malt-islay-in-gift-box-07l/",
         "price": 11552,
         "status": "InStock"
+      },
+      {
+        "url": "https://alkowine.ru/viski-ardbeg-uigeadail-07-l/",
+        "price": 16850,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["smoke", "sweet", "fruit"],
@@ -2011,6 +2147,12 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-bushmills-10-years-old-single-malt-in-tube-07l/",
         "price": 5375,
         "status": "InStock"
+      },
+      {
+        "url": "https://alkowine.ru/viski-bushmills-10-yo-07-l/",
+        "price": 3620,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["sweet", "fruit", "vanilla", "wood"],
@@ -2043,6 +2185,18 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-redbreast-12-years-old-in-gift-box-07l/",
         "price": 8288,
         "status": "InStock"
+      },
+      {
+        "url": "https://alkowine.ru/viski-redbreast-12-yo-07-l/",
+        "price": 8309,
+        "status": "OutOfStock",
+        "date": "2026-12-26"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/irish/redbreast-12-years/",
+        "price": 8048,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["sweet", "fruit", "spice", "wood"],
@@ -2077,6 +2231,20 @@ const P=[
         "author": "БухлоВед",
         "title": "Обзор бурбона Wild Turkey 101(Уайлд туркей 101)!Чем хорош этот бурбон и в чем отличие от виски!"
       }
+    ],
+    "offers": [
+      {
+        "url": "https://www.cru.ru/whisky/usa/wild-turkey-101/",
+        "price": 3551,
+        "status": "InStock",
+        "date": "2026-12-26"
+      },
+      {
+        "url": "https://alkowine.ru/viski-wild-turkey-101-07-l/",
+        "price": 6300,
+        "status": "InStock",
+        "date": "2026-12-26"
+      }
     ]
   },
   {
@@ -2100,6 +2268,12 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-makers-mark-kentucky-straight-bourbon-07l/",
         "price": 4157,
         "status": "InStock"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/usa/makers-mark-0-7/",
+        "price": 3653,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["sweet", "fruit", "wood"],
@@ -2163,6 +2337,12 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-suntory-hakushu-12-years-single-malt-in-gift-box-07l/",
         "price": 33596,
         "status": "InStock"
+      },
+      {
+        "url": "https://alkowine.ru/viski-suntory-hakushu-12-yo-07-l/",
+        "price": 23000,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["smoke", "fruit"],
@@ -2231,6 +2411,12 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-cragganmore-12-years-old-single-malt-speyside-in-gift-box-07l/",
         "price": 7047,
         "status": "InStock"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/scotch/cragganmore-12-years-old-gift-box/",
+        "price": 5985,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["smoke", "sweet", "fruit", "vanilla", "wood"],
@@ -2270,6 +2456,12 @@ const P=[
         "price": 2199.96,
         "date": "2026-12-26",
         "until": "2027-01-02T00:00:00+03:00"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/usa/jack-daniels-0-7/",
+        "price": 1991,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["smoke", "sweet", "spice", "vanilla", "wood"],
@@ -2462,6 +2654,12 @@ const P=[
         "was": 4299.99,
         "date": "2026-12-26",
         "until": "2027-01-02T00:00:00+03:00"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/scotch/chivas-regal-12-years-07/",
+        "price": 2467,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["sweet", "fruit", "vanilla"],
@@ -2554,6 +2752,12 @@ const P=[
         "price": 4412,
         "status": "InStock",
         "date": "2026-12-26"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/usa/jim-beam-double-oak/",
+        "price": 3900,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ]
   },
@@ -2641,6 +2845,12 @@ const P=[
         "url": "https://www.vinowine.ru/item/glen-morey-12-let-1.htm",
         "price": 6747,
         "status": "InStoreOnly"
+      },
+      {
+        "url": "https://alkowine.ru/viski-glen-moray-12-years-07-l/",
+        "price": 4583,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["sweet", "fruit"],
@@ -2815,6 +3025,12 @@ const P=[
         "price": 2125,
         "status": "InStock",
         "date": "2026-12-26"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/scotch/ballantines-0-7/",
+        "price": 1943,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "guide": "https://distiller.com/spirits/ballantines-finest",
@@ -2866,6 +3082,20 @@ const P=[
         "id": "ePZ5pocBGq4",
         "author": "Kanpai Planet",
         "title": "Nikka Coffey Grain vs Nikka Coffey Malt REVIEW"
+      }
+    ],
+    "offers": [
+      {
+        "url": "https://alkowine.ru/viski-nikka-coffey-grain-07-l/",
+        "price": 12600,
+        "status": "InStock",
+        "date": "2026-12-26"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/japan/nikka-coffey-grain-07/",
+        "price": 9232,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ]
   },
@@ -2938,6 +3168,12 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-jura-winter-edition-single-malt-jura-in-tube-07l/",
         "price": 5517,
         "status": "InStock"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/scotch/jura-winter-edition-gift-box/",
+        "price": 4747,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["sweet", "fruit", "spice", "vanilla"],
@@ -2970,6 +3206,12 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-jura-journey-single-malt-jura-in-tube-07l/",
         "price": 4752,
         "status": "InStock"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/scotch/jura-journey/",
+        "price": 4121,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["smoke", "sweet", "fruit"],
@@ -3012,6 +3254,12 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-tomintoul-10-years-old-single-malt-speyside-07l/",
         "price": 8943,
         "status": "OutOfStock"
+      },
+      {
+        "url": "https://alkowine.ru/viski-tomintoul-10-years-old-07-l/",
+        "price": 4881,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["sweet", "fruit", "spice", "wood"],
@@ -3048,6 +3296,12 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-edradour-10-years-old-single-malt-highland-in-tube-07l/",
         "price": 8662,
         "status": "InStock"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/scotch/edradour-10-years/",
+        "price": 8700,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["sweet", "fruit", "spice", "vanilla"],
@@ -3192,6 +3446,12 @@ const P=[
         "price": 6588,
         "status": "InStock",
         "date": "2026-12-26"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/scotch/wolfburn-morven/",
+        "price": 7533,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ]
   },
@@ -3215,6 +3475,12 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-wolfburn-langskip-single-malt-highland-in-gift-box-07l/",
         "price": 5610,
         "status": "InStock"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/scotch/wolfburn-langskip/",
+        "price": 5351,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["fruit"],
@@ -3276,6 +3542,18 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-tomatin-12-years-old-single-malt-highland-in-gift-box-07l/",
         "price": 7642,
         "status": "InStock"
+      },
+      {
+        "url": "https://alkowine.ru/viski-tomatin-12-yo-07-l/",
+        "price": 7100,
+        "status": "InStock",
+        "date": "2026-12-26"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/scotch/tomatin-12-years/",
+        "price": 5590,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["fruit"],
@@ -3307,6 +3585,12 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-bladnoch-samsara-single-malt-lowland-in-gift-box-07l/",
         "price": 13303,
         "status": "InStock"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/scotch/bladnoch-samsara/",
+        "price": 14720,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["sweet", "fruit", "vanilla"],
@@ -3373,6 +3657,14 @@ const P=[
         "id": "AG4N7oL21Gw",
         "author": "McIntyre's Malts",
         "title": "Is BENROMACH 10 a SUBSTITUTE for SPRINGBANK?"
+      }
+    ],
+    "offers": [
+      {
+        "url": "https://www.cru.ru/whisky/scotch/benromach-10-years/",
+        "price": 7761,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ]
   },
@@ -3519,6 +3811,20 @@ const P=[
         "author": "The Single Malt Review",
         "title": "Penderyn 'Myth': The Single Malt Review Episode 84"
       }
+    ],
+    "offers": [
+      {
+        "url": "https://alkowine.ru/viski-penderyn-myth-07-l/",
+        "price": 5130,
+        "status": "InStock",
+        "date": "2026-12-26"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/wales/penderyn-myth-gift-box-07/",
+        "price": 4306,
+        "status": "InStock",
+        "date": "2026-12-26"
+      }
     ]
   },
   {
@@ -3547,6 +3853,12 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-tullibardine-500-sherry-finish-single-malt-highland-in-gift-box-07l/",
         "price": 6375,
         "status": "InStock"
+      },
+      {
+        "url": "https://alkowine.ru/viski-tullibardine-500-sherry-finish-07-l/",
+        "price": 3644,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["sweet", "fruit", "spice"],
@@ -3638,6 +3950,14 @@ const P=[
         "author": "Nivla's Nightcap Notes",
         "title": "No. 73 - Aerstone 10 Sea Cask"
       }
+    ],
+    "offers": [
+      {
+        "url": "https://www.cru.ru/whisky/scotch/aerstone-sea-cask-10-years-in-gift-box-07/",
+        "price": 3987,
+        "status": "InStock",
+        "date": "2026-12-26"
+      }
     ]
   },
   {
@@ -3656,7 +3976,21 @@ const P=[
       "id": "ix0hfzfPCRQ",
       "author": "TheBlendedDram",
       "title": "Whisky Verkostung des \"Grant's 25 Jahre\""
-    }
+    },
+    "offers": [
+      {
+        "url": "https://alkowine.ru/viski-grants-25-years-old-07-l/",
+        "price": 32000,
+        "status": "InStock",
+        "date": "2026-12-26"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/scotch/grants-25-years-0-7/",
+        "price": 18302,
+        "status": "InStock",
+        "date": "2026-12-26"
+      }
+    ]
   },
   {
     "n": "Balblair",
@@ -3775,6 +4109,14 @@ const P=[
         "id": "19e5zor3fDk",
         "author": "Erik Wait Whisky Studies",
         "title": "AnCnoc Peatheart Highland Single Malt Scotch Whisky VS Octomore 8.1 Islay Single Malt Scotch Whisky"
+      }
+    ],
+    "offers": [
+      {
+        "url": "https://www.cru.ru/whisky/scotch/ancnoc-peatheart/",
+        "price": 11948,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ]
   },
@@ -3898,6 +4240,18 @@ const P=[
         "was": 1619.99,
         "date": "2026-12-26",
         "until": "2027-01-02T00:00:00+03:00"
+      },
+      {
+        "url": "https://alkowine.ru/viski-johnnie-walker-red-label-07-l/",
+        "price": 3100,
+        "status": "InStock",
+        "date": "2026-12-26"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/scotch/johnnie-walker-red-label-0-7/",
+        "price": 1764,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["smoke", "sweet", "spice", "vanilla"],
@@ -3935,6 +4289,12 @@ const P=[
         "price": 2349.99,
         "date": "2026-12-26",
         "until": "2027-01-02T00:00:00+03:00"
+      },
+      {
+        "url": "https://alkowine.ru/viski-johnnie-walker-black-label-07-l/",
+        "price": 3700,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["smoke", "sweet", "fruit", "spice", "vanilla", "wood"],
@@ -3971,6 +4331,14 @@ const P=[
         "id": "EswZp5cvi3I",
         "author": "McIntyre's Malts",
         "title": "Single Malt NERD tries JOHNNIE WALKER GREEN for the FIRST TIME"
+      }
+    ],
+    "offers": [
+      {
+        "url": "https://alkowine.ru/viski-johnnie-walker-green-label-07-l/",
+        "price": 4385,
+        "status": "OutOfStock",
+        "date": "2026-12-26"
       }
     ]
   },
@@ -4050,6 +4418,12 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-cutty-sark-12-years-old-07l/",
         "price": 4079,
         "status": "InStock"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/scotch/cutty-sark-12-years/",
+        "price": 3033,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["smoke", "sweet", "vanilla"],
@@ -4162,6 +4536,12 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-laphroaig-quarter-cask-single-malt-islay-in-gift-box-07l/",
         "price": 8118,
         "status": "InStock"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/scotch/laphroaig-quarter-cask/",
+        "price": 7000,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["smoke", "sweet", "fruit", "vanilla"],
@@ -4193,6 +4573,18 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-bowmore-15-years-old-single-malt-islay-in-gift-box-07l/",
         "price": 11518,
         "status": "InStock"
+      },
+      {
+        "url": "https://alkowine.ru/viski-bowmore-15-yo-07-l/",
+        "price": 7893,
+        "status": "InStock",
+        "date": "2026-12-26"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/scotch/bowmore-15-yo/",
+        "price": 11163,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["smoke", "sweet", "fruit"],
@@ -4280,6 +4672,14 @@ const P=[
         "author": "Whiskey is a Journey",
         "title": "Sip It or Skip It: Glenmorangie 14 The Quinta Ruban Single Malt Scotch Whisky"
       }
+    ],
+    "offers": [
+      {
+        "url": "https://www.cru.ru/whisky/scotch/glenmorangie-quinta-ruban-14-years-07/",
+        "price": 6495,
+        "status": "InStock",
+        "date": "2026-12-26"
+      }
     ]
   },
   {
@@ -4349,6 +4749,18 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-the-glenlivet-18-years-old-single-malt-speyside-in-gift-box-07l/",
         "price": 15258,
         "status": "InStock"
+      },
+      {
+        "url": "https://alkowine.ru/viski-glenlivet-18-yo-07-l/",
+        "price": 14000,
+        "status": "InStock",
+        "date": "2026-12-26"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/scotch/glenlivet-18-years/",
+        "price": 12600,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["sweet", "fruit", "spice", "wood"],
@@ -4382,6 +4794,14 @@ const P=[
         "id": "B3O7YIMWV7E",
         "author": "Whisky.com",
         "title": "Glenlivet French Oak 15 Years"
+      }
+    ],
+    "offers": [
+      {
+        "url": "https://www.cru.ru/whisky/scotch/glenlivet-15-years/",
+        "price": 9449,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ]
   },
@@ -4461,6 +4881,12 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-macallan-sherry-oak-cask12-years-old-single-malt-speyside-in-gift-box-07l_2/",
         "price": 13762,
         "status": "InStock"
+      },
+      {
+        "url": "https://alkowine.ru/viski-macallan-sherry-oak-12-years-old-07-l/",
+        "price": 13600,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["smoke", "sweet", "fruit", "spice", "vanilla", "wood"],
@@ -4492,6 +4918,12 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-aberlour-14-years-old-double-cask-matured-single-malt-speyside-07l/",
         "price": 10790,
         "status": "OutOfStock"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/scotch/aberlour-14-years-double-cask-matured-07/",
+        "price": 8820,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["sweet", "fruit", "spice", "vanilla", "wood"],
@@ -4518,6 +4950,12 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-aberlour-10-years-old-forest-reserve-single-malt-speyside-07l/",
         "price": 5092,
         "status": "InStock"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/scotch/aberlour-forest-reserve-10-years-old-07/",
+        "price": 4283,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["sweet", "fruit", "spice", "vanilla", "wood"],
@@ -4579,6 +5017,18 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-auchentoshan-12-years-old-single-malt-lowland-in-gift-box-07l/",
         "price": 4752,
         "status": "InStock"
+      },
+      {
+        "url": "https://alkowine.ru/viski-auchentoshan-12-yo-07-l/",
+        "price": 3604,
+        "status": "InStock",
+        "date": "2026-12-26"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/scotch/auchentoshan-12-years/",
+        "price": 4130,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["fruit", "spice"],
@@ -4634,6 +5084,14 @@ const P=[
         "author": "Whisky.com",
         "title": "Arran Sauternes Cask Finish"
       }
+    ],
+    "offers": [
+      {
+        "url": "https://www.cru.ru/whisky/scotch/arran-sauternes-cask/",
+        "price": 9740,
+        "status": "InStock",
+        "date": "2026-12-26"
+      }
     ]
   },
   {
@@ -4673,6 +5131,12 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-paddy-07l/",
         "price": 3290,
         "status": "OutOfStock"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/irish/paddy-0-7/",
+        "price": 2676,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["sweet", "spice", "vanilla"],
@@ -4711,6 +5175,18 @@ const P=[
         "was": 2399.99,
         "date": "2026-12-26",
         "until": "2027-01-02T00:00:00+03:00"
+      },
+      {
+        "url": "https://alkowine.ru/viski-jameson-07-l/",
+        "price": 2700,
+        "status": "InStock",
+        "date": "2026-12-26"
+      },
+      {
+        "url": "https://www.cru.ru/whisky/irish/jameson-0-7/",
+        "price": 1850,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["sweet", "vanilla"],
@@ -4765,6 +5241,12 @@ const P=[
         "url": "https://vinoteki.ru/product/viski-bushmills-black-bush-07l/",
         "price": 3069,
         "status": "InStock"
+      },
+      {
+        "url": "https://alkowine.ru/viski-bushmills-black-bush-07-l/",
+        "price": 2359,
+        "status": "InStock",
+        "date": "2026-12-26"
       }
     ],
     "taste": ["sweet", "fruit"],

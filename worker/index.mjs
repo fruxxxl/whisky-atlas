@@ -2,6 +2,7 @@ import catalog from '../catalog.js';
 import { quote, shops } from './quote.mjs';
 
 const rows = JSON.parse(catalog.match(/const P=(\[[\s\S]+?\]);/)[1]);
+const liveShops = shops.filter(shop => shop !== 'winecantina.ru');
 const origin = 'https://fruxxxl.github.io';
 const headers = { 'Access-Control-Allow-Origin': origin, 'Cache-Control': 'no-store' };
 
@@ -20,7 +21,7 @@ export default {
     const p = rows[id];
     if (!p) return new Response(null, { status: 404, headers });
 
-    const key = new Request(url.origin + url.pathname);
+    const key = new Request(url.origin + url.pathname + '?v=2');
     const cached = await caches.default.match(key);
     if (cached) {
       const data = await cached.json();
@@ -30,8 +31,7 @@ export default {
     }
 
     const urls = p.currency ? [] : [p, ...p.offers || []].map(o => o.url)
-      .filter(link => link && shops.some(shop => link.startsWith('https://' + shop + '/product/') ||
-        (shop === 'www.vinowine.ru' && link.startsWith('https://' + shop + '/item/'))));
+      .filter(link => link && liveShops.some(shop => link.startsWith('https://' + shop + '/')));
     const results = await Promise.allSettled(urls.map(link => readOffer(link, p.ml)));
     const prices = Object.fromEntries(results.flatMap(r => r.status === 'fulfilled' && r.value ? [r.value] : []));
     const data = { checked: Date.now(), attempted: urls.length, prices };
