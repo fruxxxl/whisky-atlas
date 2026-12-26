@@ -68,7 +68,7 @@ map.createPane('land').style.zIndex=150;
 const polygon=(rings,style)=>L.polygon(rings.map(ring=>ring.map(([x,y])=>[y,x])),{interactive:false,...style});
 polygon(continents,{pane:'land',stroke:false,fillColor:'#90a883',fillOpacity:1}).addTo(map);
 const districts=boundaries.map((rings,i)=>polygon(rings,{color:colors[i],weight:2,fillOpacity:.17}));
-const overlay=L.layerGroup(districts).addTo(map);
+const overlay=L.layerGroup(districts,{attribution:'© Highsoft AS и Natural Earth'}).addTo(map);
 $('#zones').onchange=()=>{
  if($('#zones').checked)overlay.addTo(map);else overlay.remove();
  drawLabels();
