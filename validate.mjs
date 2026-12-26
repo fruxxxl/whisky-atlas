@@ -45,6 +45,7 @@ const checks = [
     });
   }],
   ['у каждой позиции есть карточка с ценой или обзор', () => P.forEach(p => {
+    if (p.aliases) assert.ok(Array.isArray(p.aliases) && p.aliases.every(s => typeof s === 'string' && s.trim()), p.id);
     if (p.guide) assert.match(p.guide, /^https:\/\/(distiller\.com\/spirits|www\.whiskybase\.com\/whiskies\/whisky)\//, p.n);
     if (p.taste) {
       assert.ok(p.taste.length && p.taste.every(key => Object.hasOwn(tastes, key)), p.n);

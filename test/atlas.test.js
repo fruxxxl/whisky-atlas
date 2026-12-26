@@ -194,3 +194,43 @@ test('история цен показывает данные выбранног
  await expand();
  assert.match($('.history').textContent,/Пока нет/);
 });
+
+test('поиск открывает Chivas Regal 12 по названию, русскому варианту и обеим раскладкам',()=>{
+ for(const text of ['chivas','чивас','сршмфы','Шивас','xbdfc','ЧИВАС РИГАЛ 12','12 chivas','сршмфы 12','чивас12']){
+  go('#world/satellite/2/city-msk');
+  search(text);
+  assert.equal($('.highlight h4')?.textContent,'Chivas Regal 12',text);
+  assert.equal($('#detail h2').textContent,'Strathisla',text);
+ }
+});
+
+test('поиск учитывает раскладку и возраст у других релизов без подмены марки',()=>{
+ const examples=[
+  ['ефдшылук 10','Talisker 10'],['15 гленфиддик','Glenfiddich 15'],
+  ['джемесон','Jameson'],['black johnnie','Johnnie Walker Black Label'],
+  ['бушмилс 10','Bushmills 10'],['глен деверон 16','Glen Deveron 16'],
+  ['джонни уокер блэк лейбл','Johnnie Walker Black Label']
+ ];
+ for(const [text,name] of examples){
+  search(text);
+  assert.equal($('.highlight h4')?.textContent,name,text);
+ }
+ for(const text of ['чивас 18','джемесон 12','уайт хорс 16']){
+  const hash=w.location.hash;
+  search(text);
+  assert.equal($('#results [role=option]'),null,text);
+  assert.equal(w.location.hash,hash);
+ }
+});
+
+test('поиск с неверной раскладкой работает в фильтрах города и региона',()=>{
+ go('#world/satellite/2/city-msk');
+ for(const [id,text,label] of [['city-filter','trfnthby,ehu','Екатеринбург'],['region','ызунышву','Спейсайд']]){
+  const field=$('#'+id);
+  field.focus();
+  field.value=text;
+  field.dispatchEvent(new w.Event('input'));
+  field.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
+  assert.equal(field.value,label);
+ }
+});

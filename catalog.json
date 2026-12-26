@@ -246,7 +246,7 @@
       "about": "Официальная история начинается в 1816 году. Медленная вторая перегонка помогает получить плотный спирт с выраженным торфяным дымом.",
       "source": "https://en.wikipedia.org/wiki/Lagavulin_distillery",
       "pron": "Лагаву́лин",
-      "alias": "лагавулин уайт хорс",
+      "alias": "лагавулин",
       "type": "Скалистая бухта",
       "story": [
         "На гэльском Lag a’ Mhuilinn означает «ложбина мельницы». Ещё до появления официальной вискикурни здесь работали нелегальные перегонщики.",
@@ -613,7 +613,7 @@
       "about": "Открылась в 1995 году. После запуска второй площадки на юге острова название Lochranza отличает эту вискикурню от Lagg.",
       "source": "https://en.wikipedia.org/wiki/Arran_distillery",
       "pron": "Лохра́нза",
-      "alias": "арран лохранза",
+      "alias": "лохранза",
       "type": "Долина на севере гористого острова",
       "story": [
         "Строительство пришлось приостановить, когда на скале рядом свили гнездо беркуты.",
@@ -675,7 +675,7 @@
       "about": "Современный комплекс открыт в 1975 году рядом со старой вискикурней. Здесь есть и медные кубы для pot still, и колонны для зернового виски.",
       "source": "https://en.wikipedia.org/wiki/New_Midleton_Distillery",
       "pron": "Ми́длтон",
-      "alias": "мидлтон редбрест редбрэст джемесон джеймсон пэдди",
+      "alias": "мидлтон",
       "type": "Ирландский виски",
       "panorama": "https://www.google.com/maps/embed?pb=!4v1!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJQ0VvWWU3SEE!2m2!1d51.91367619135197!2d-8.168126076576856!3f41!4f0!5f0.4"
     },
@@ -773,7 +773,7 @@
       "about": "В 1987 году Джон Тилинг переоборудовал спиртовой завод на полуострове Кули. Здесь делают в том числе редкий для Ирландии торфяной солодовый виски.",
       "source": "https://www.whisky.com/whisky-database/distilleries/details/cooley.html",
       "pron": "Ку́ли",
-      "alias": "кули коннемара коннемарра",
+      "alias": "кули",
       "type": "Торфяной ирландский односолодовый виски",
       "panorama": "https://www.google.com/maps/embed?pb=!4v1!6m8!1m7!1svsHoTx-uVGxbWi1uI6TQQQ!2m2!1d53.9971242!2d-6.2197965!3f245!4f0!5f0.4"
     },
@@ -884,7 +884,7 @@
       "about": "Предприятие основано в 1943 году как Rampur Distillery. Сегодня Radico Khaitan выпускает и индийский single malt, и купажи.",
       "source": "https://en.wikipedia.org/wiki/Radico_Khaitan",
       "pron": "Ра́мпур",
-      "alias": "рампур роял рантамбор",
+      "alias": "рампур",
       "type": "Индийский купаж",
       "panorama": "https://www.google.com/maps/embed?pb=!4v1!6m8!1m7!1sGyucvd1zr8iTtGHYGJvdDA!2m2!1d28.7753437!2d79.0370867!3f249!4f0!5f0.4"
     },
@@ -901,7 +901,7 @@
       "about": "Основана в 1786 году как Milltown. Название Strathisla закрепилось после приобретения предприятия Chivas Brothers в 1950 году.",
       "source": "https://en.wikipedia.org/wiki/Strathisla_distillery",
       "pron": "Страт-а́йла",
-      "alias": "стратайла стратисла чивас ригал",
+      "alias": "стратайла стратисла",
       "type": "Шотландский солодовый виски",
       "panorama": "https://www.google.com/maps/embed?pb=!4v1!6m8!1m7!1scfn14kDJwWRFbb_1aktDqw!2m2!1d57.546968!2d-2.9538377!3f257!4f0!5f0.4"
     },
@@ -959,7 +959,7 @@
       "about": "Основана в 1895 году в здании бывшей мельницы. Название The Singleton также встречается на виски с других шотландских площадок.",
       "source": "https://en.wikipedia.org/wiki/Dufftown_distillery",
       "pron": "Да́фтаун",
-      "alias": "даффтаун синглтон",
+      "alias": "даффтаун",
       "type": "Шотландский солодовый виски",
       "panorama": "https://www.google.com/maps/embed?pb=!4v1!6m8!1m7!1svJyg3Bv3MfocyQsGJ01MXQ!2m2!1d57.4360608!2d-3.127829!3f188!4f0!5f0.4"
     },
@@ -1032,7 +1032,7 @@
       "about": "Строительство началось в 1972 году, первая перегонка прошла в 1974-м. Виски отсюда раньше продавали под маркой The Singleton of Auchroisk.",
       "source": "https://en.wikipedia.org/wiki/Auchroisk_distillery",
       "pron": "А́труск",
-      "alias": "октройск отруск охройск балмор дру",
+      "alias": "октройск отруск",
       "type": "Шотландский солодовый виски"
     },
     {
@@ -1067,7 +1067,7 @@
       "about": "Первые упоминания относятся к 1810 году. В 2004 году предприятие перестроили, сохранив форму прежних перегонных кубов.",
       "source": "https://en.wikipedia.org/wiki/Glenburgie_distillery",
       "pron": "Гленбёрги",
-      "alias": "гленбурги баллантайнс балантайнс",
+      "alias": "гленбурги",
       "type": "Шотландский солодовый виски",
       "panorama": "https://www.google.com/maps/embed?pb=!4v1!6m8!1m7!1sE2k-1QbMFSAFjPR3BUFjuw!2m2!1d57.6223981!2d-3.5186638!3f0!4f0!5f0.4"
     },
@@ -1084,7 +1084,7 @@
       "about": "Открылась в 1969 году как вторая вискикурня Nikka. Помимо солодовых спиртов здесь получают зерновые на колоннах конструкции Энеаса Коффи.",
       "source": "https://en.wikipedia.org/wiki/Miyagikyo_distillery",
       "pron": "Мияги́кё",
-      "alias": "миягикё миягикио никка",
+      "alias": "миягикё миягикио",
       "type": "Японский виски",
       "story": [
         "Рассказывают, что Масатака Такэцуру выбрал это место, попробовав у реки виски, разбавленный местной водой.",
@@ -1201,7 +1201,7 @@
       "about": "Основана в 1798 году под названием Aldour. Позднее вискикурня стала одним из основных поставщиков солодовых спиртов для Bell’s.",
       "source": "https://en.wikipedia.org/wiki/Blair_Athol_distillery",
       "pron": "Блэр Э́тол",
-      "alias": "блэр атол беллс бэллс",
+      "alias": "блэр атол",
       "type": "Шотландское нагорье",
       "panorama": "https://www.google.com/maps/embed?pb=!4v1!6m8!1m7!1sWKckzSV15D9vCEhtPb7xtA!2m2!1d56.6980825!2d-3.7228925!3f37!4f0!5f0.4"
     },
@@ -1219,7 +1219,7 @@
       "about": "В начале 2000-х бывшую мельницу в долине Гудзона превратили в небольшую вискикурню. Здесь появилась линейка Hudson.",
       "source": "https://www.whisky.com/whisky/news/newsdetail/article/and-the-winner-is-hudson-baby-bourbon",
       "pron": "Та́тлтаун Спи́ритс",
-      "alias": "хадсон гудзон татлтаун",
+      "alias": "татлтаун",
       "type": "Американский виски",
       "story": [
         "На территории вискикурни сохранилась зерновая мельница XVIII века. В 1982 году её внесли в Национальный реестр исторических мест США.",
@@ -1332,7 +1332,7 @@
       "about": "Открылась в 1881 году. Здесь делают три линии солодового виски с разной степенью окуривания торфом — Bruichladdich, Port Charlotte и Octomore.",
       "source": "https://en.wikipedia.org/wiki/Bruichladdich_distillery",
       "pron": "Брукла́дди",
-      "alias": "бруклади брухлади порт шарлотт",
+      "alias": "бруклади брухлади",
       "type": "Остров Айла",
       "panorama": "https://www.google.com/maps/embed?pb=!4v1!6m8!1m7!1s9qBjEc-gqPQAjEuGvnA-1g!2m2!1d55.76610751775095!2d-6.361456779646166!3f23!4f0!5f0.4"
     },
@@ -1349,7 +1349,7 @@
       "about": "Работает с 1960 года. У вискикурни пять перегонных кубов, а её солодовый виски выходил под именами Glen Deveron и The Deveron.",
       "source": "https://en.wikipedia.org/wiki/Macduff_distillery",
       "pron": "Макда́ф",
-      "alias": "макдафф глен деверон",
+      "alias": "макдафф",
       "type": "Шотландское нагорье",
       "panorama": "https://www.google.com/maps/embed?pb=!4v1!6m8!1m7!1skqXL0F14t_C-YbwjOWyOqA!2m2!1d57.65772804128056!2d-2.511293788004441!3f240!4f0!5f0.4"
     },
@@ -1436,7 +1436,7 @@
       "about": "С 2017 года здесь перегоняют виски на территории семейного предприятия, известного производством саке. Название Hatozaki отсылает к маяку в Акаси.",
       "source": "https://www.whisky.com/whisky-database/distilleries/details/kaikyo.html",
       "pron": "Ка́йкё",
-      "alias": "кайкё хатозаки хатодзаки",
+      "alias": "кайкё",
       "type": "Японская марка",
       "panorama": "https://www.google.com/maps/embed?pb=!4v1!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJRDR2OXZMNmdF!2m2!1d34.644779!2d135.0121187!3f227!4f0!5f0.4"
     },
@@ -1454,7 +1454,7 @@
       "about": "Солодовую вискикурню построили в 2007 году на территории зернового завода Girvan. На площадке получают спирты с разной интенсивностью торфяного дыма.",
       "source": "https://www.whisky.com/whisky-database/distilleries/details/ailsa-bay.html",
       "pron": "Э́йлса Бэй",
-      "alias": "эйлса бей гирван грантс аэрстоун",
+      "alias": "эйлса бей гирван",
       "type": "Шотландская низменность"
     },
     {
@@ -1525,7 +1525,7 @@
       "about": "Перегонку начали в 1894 году. Солодовый виски продают под именем anCnoc, чтобы его не путали с продукцией Knockando.",
       "source": "https://en.wikipedia.org/wiki/Knockdhu_distillery",
       "pron": "Нокду́",
-      "alias": "нокду анок аннок",
+      "alias": "нокду",
       "type": "Шотландское нагорье",
       "panorama": "https://www.google.com/maps/embed?pb=!4v1!6m8!1m7!1s2ax3ZmOAlLCwlfFlmk0C5A!2m2!1d57.5629954!2d-2.7597072!3f41!4f0!5f0.4"
     },
@@ -1544,7 +1544,7 @@
       "about": "Масатака Такэцуру основал вискикурню в 1934 году. Кубы до сих пор нагревают прямым огнём на угле.",
       "source": "https://en.wikipedia.org/wiki/Yoichi_distillery",
       "pron": "Ёи́ти",
-      "alias": "йоичи йоити никка такецуру",
+      "alias": "йоичи йоити",
       "type": "Японский виски",
       "panorama": "https://www.google.com/maps/embed?pb=!4v1!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJQ01yb2pJWWc!2m2!1d43.18723530103642!2d140.7916269095162!3f96!4f0!5f0.4"
     },
@@ -1563,7 +1563,7 @@
       "about": "В 1824 году Джон и Хелен Камминг получили лицензию. Управление производством позднее перешло к их невестке Элизабет.",
       "source": "https://www.whisky.com/whisky-database/distilleries/details/cardhu.html",
       "pron": "Карду́",
-      "alias": "карду джонни уокер джони уокер",
+      "alias": "карду",
       "type": "Шотландский солодовый виски",
       "story": [
         "По преданию, когда появлялись акцизные инспекторы, Хелен Камминг поднимала красный флаг. Так соседи узнавали, что пора прятать перегонные кубы.",
@@ -1585,7 +1585,7 @@
       "about": "Natterjack выпускают с 2019 года. Для основной версии используют смесь кукурузы и соложёного ячменя с финишем в новом американском дубе.",
       "source": "https://www.natterjack.com/whiskey",
       "pron": "Го́ртинор",
-      "alias": "гортинор наттерджек",
+      "alias": "гортинор",
       "type": "Ирландская марка",
       "panorama": "https://www.google.com/maps/embed?pb=!4v1!6m8!1m7!1sTjXHfi9SYzd9U7E-J730iw!2m2!1d52.2066568!2d-7.4218102!3f289!4f0!5f0.4"
     },
@@ -1602,7 +1602,7 @@
       "about": "Первая перегонка прошла в декабре 1879 года. Вискикурня долго выпускала солодовый виски с указанием года дистилляции вместо возраста.",
       "source": "https://www.whisky.com/whisky-database/distilleries/details/glenrothes.html",
       "pron": "Гленро́тэс",
-      "alias": "гленротес катти сарк",
+      "alias": "гленротес",
       "type": "Шотландский солодовый виски",
       "story": [
         "Первые капли спирта на Glenrothes получили 28 декабря 1879 года. В тот же день во время шторма обрушился железнодорожный мост через Тэй.",
@@ -2516,7 +2516,10 @@
         }
       ],
       "photo": "photos/arran-10.webp",
-      "market": "viski-arran-10-let-0-7-l"
+      "market": "viski-arran-10-let-0-7-l",
+      "aliases": [
+        "арран"
+      ]
     },
     {
       "id": "old-pulteney-12",
@@ -2836,7 +2839,10 @@
         }
       ],
       "photo": "photos/redbreast-12.webp",
-      "market": "viski-redbreast-12-let-0-7-l"
+      "market": "viski-redbreast-12-let-0-7-l",
+      "aliases": [
+        "редбрест"
+      ]
     },
     {
       "id": "wild-turkey-101",
@@ -3057,7 +3063,11 @@
           "title": "Connemara Peated Single Malt | No Nonsense Whisky #208"
         }
       ],
-      "photo": "photos/connemara-peated-single-malt.webp"
+      "photo": "photos/connemara-peated-single-malt.webp",
+      "aliases": [
+        "коннемара",
+        "коннемарра"
+      ]
     },
     {
       "id": "cragganmore-12",
@@ -3238,7 +3248,11 @@
         }
       ],
       "src": "https://alkowine.ru/viski-tullamore-dew-18-years-old-07-l/",
-      "photo": "photos/tullamore-d-e-w-18.jpg"
+      "photo": "photos/tullamore-d-e-w-18.jpg",
+      "aliases": [
+        "талламор",
+        "тулламор"
+      ]
     },
     {
       "id": "tullamore-d-e-w-10-single-malt",
@@ -3262,7 +3276,11 @@
         "title": "Whiskey Review 7 - Tullamore Dew 10 Year Single Malt"
       },
       "photo": "photos/tullamore-d-e-w-10-single-malt.webp",
-      "src": "https://winecantina.ru/catalog/whisky/talmor_dyu_10_letniy_v_podarochnoy_korobke_700_ml/"
+      "src": "https://winecantina.ru/catalog/whisky/talmor_dyu_10_letniy_v_podarochnoy_korobke_700_ml/",
+      "aliases": [
+        "талламор",
+        "тулламор"
+      ]
     },
     {
       "id": "torabhaig",
@@ -3368,7 +3386,10 @@
         }
       ],
       "src": "https://decanter.ru/product/royal-ranthambore-id263796",
-      "photo": "photos/royal-ranthambore.jpg"
+      "photo": "photos/royal-ranthambore.jpg",
+      "aliases": [
+        "роял рантамбор"
+      ]
     },
     {
       "id": "chivas-regal-12",
@@ -3426,7 +3447,11 @@
       ],
       "market": "viski-chivas-12-let-0-7-l",
       "src": "https://decanter.ru/product/chivas-regal-12-yo-id725",
-      "photo": "photos/chivas-regal-12.jpg"
+      "photo": "photos/chivas-regal-12.jpg",
+      "aliases": [
+        "чивас ригал",
+        "чивас регал"
+      ]
     },
     {
       "id": "teeling-whiskey",
@@ -3601,7 +3626,10 @@
       ],
       "market": "viski-singleton-12-let-0-7-l",
       "src": "https://decanter.ru/product/singleton-luscious-nectar-12-years-old-id254495",
-      "photo": "photos/the-singleton-12.jpg"
+      "photo": "photos/the-singleton-12.jpg",
+      "aliases": [
+        "синглтон"
+      ]
     },
     {
       "id": "the-singleton-of-dufftown-17-special-release",
@@ -3791,7 +3819,10 @@
         "wood"
       ],
       "photo": "photos/balmore-dru-8.webp",
-      "src": "https://winecantina.ru/catalog/whisky/viski-balmore-dru-speyside-8-years-old-in-tube-0-7-l/"
+      "src": "https://winecantina.ru/catalog/whisky/viski-balmore-dru-speyside-8-years-old-in-tube-0-7-l/",
+      "aliases": [
+        "балмор дру"
+      ]
     },
     {
       "id": "kavalan-solist-fino-sherry-cask",
@@ -3914,7 +3945,11 @@
       ],
       "market": "viski-ballantines-0-7-l",
       "src": "https://decanter.ru/product/ballantines-finest-id1451",
-      "photo": "photos/ballantine-s.jpg"
+      "photo": "photos/ballantine-s.jpg",
+      "aliases": [
+        "баллантайнс",
+        "балантайнс"
+      ]
     },
     {
       "id": "ballantine-s-shawna-x",
@@ -3940,7 +3975,11 @@
         "title": "87-1 Review - Whisky Diversos 10 – Ballantine’s Finest - Shawna X - Companhia da Bebida"
       },
       "src": "https://decanter.ru/product/ballantines-finest-shawna-x-limited-edition-id194563",
-      "photo": "photos/ballantine-s-shawna-x.jpg"
+      "photo": "photos/ballantine-s-shawna-x.jpg",
+      "aliases": [
+        "баллантайнс",
+        "балантайнс"
+      ]
     },
     {
       "id": "nikka-coffey-grain",
@@ -4053,7 +4092,10 @@
         }
       ],
       "src": "https://decanter.ru/product/caol-ila-aged-12-years-old-id244701",
-      "photo": "photos/caol-ila-12.jpg"
+      "photo": "photos/caol-ila-12.jpg",
+      "aliases": [
+        "каол ила"
+      ]
     },
     {
       "id": "jura-winter-edition",
@@ -4327,7 +4369,11 @@
       ],
       "market": "viski-bells-0-7-l",
       "src": "https://decanter.ru/product/bells-original-blended-scotch-id2699",
-      "photo": "photos/bell-s.jpg"
+      "photo": "photos/bell-s.jpg",
+      "aliases": [
+        "беллс",
+        "бэллс"
+      ]
     },
     {
       "id": "hudson-baby-bourbon",
@@ -4359,6 +4405,9 @@
           "author": "Whisky Lock",
           "title": "Hudson Baby Bourbon - Whisky Review 115"
         }
+      ],
+      "aliases": [
+        "гудзон"
       ]
     },
     {
@@ -4391,7 +4440,10 @@
         }
       ],
       "src": "https://www.amathusdrinks.com/hudson-manhattan-rye",
-      "photo": "photos/hudson-manhattan-rye.jpg"
+      "photo": "photos/hudson-manhattan-rye.jpg",
+      "aliases": [
+        "гудзон"
+      ]
     },
     {
       "id": "wolfburn-morven",
@@ -4750,7 +4802,10 @@
         }
       ],
       "src": "https://decanter.ru/product/bruichladdich-port-charlotte-10-years-old-id244601",
-      "photo": "photos/port-charlotte-10.jpg"
+      "photo": "photos/port-charlotte-10.jpg",
+      "aliases": [
+        "порт шарлотт"
+      ]
     },
     {
       "id": "bruichladdich-the-classic-laddie-scottish-barley",
@@ -4827,7 +4882,10 @@
         }
       ],
       "src": "https://port-alliance.ru/catalog/viski_import/glen_deveron_highland_single_malt_scotch_whisky_aged_16_years_40_1l_viski/",
-      "photo": "photos/glen-deveron-16.webp"
+      "photo": "photos/glen-deveron-16.webp",
+      "aliases": [
+        "глен деверон"
+      ]
     },
     {
       "id": "kemlya",
@@ -5038,7 +5096,10 @@
         }
       ],
       "src": "https://decanter.ru/product/hatozaki-id133964",
-      "photo": "photos/hatozaki.jpg"
+      "photo": "photos/hatozaki.jpg",
+      "aliases": [
+        "хатозаки"
+      ]
     },
     {
       "id": "aerstone-sea-cask-10",
@@ -5080,7 +5141,10 @@
         }
       ],
       "src": "https://decanter.ru/product/aerstone-sea-cask-10-years-id135578",
-      "photo": "photos/aerstone-sea-cask-10.jpg"
+      "photo": "photos/aerstone-sea-cask-10.jpg",
+      "aliases": [
+        "аэрстоун"
+      ]
     },
     {
       "id": "grant-s-25",
@@ -5119,7 +5183,10 @@
         }
       ],
       "src": "https://decanter.ru/product/grants-25-years-old-id4553",
-      "photo": "photos/grant-s-25.jpg"
+      "photo": "photos/grant-s-25.jpg",
+      "aliases": [
+        "грантс"
+      ]
     },
     {
       "id": "balblair",
@@ -5286,7 +5353,11 @@
         }
       ],
       "src": "https://decanter.ru/product/an-cnoc-peatheart-id132876",
-      "photo": "photos/ancnoc-peatheart.jpg"
+      "photo": "photos/ancnoc-peatheart.jpg",
+      "aliases": [
+        "анок",
+        "аннок"
+      ]
     },
     {
       "id": "nikka-from-the-barrel",
@@ -5404,7 +5475,10 @@
         }
       ],
       "src": "https://decanter.ru/product/nikka-taketsuru-pure-malt-id13017",
-      "photo": "photos/nikka-taketsuru.jpg"
+      "photo": "photos/nikka-taketsuru.jpg",
+      "aliases": [
+        "никка такецуру"
+      ]
     },
     {
       "id": "johnnie-walker-red-label",
@@ -5469,7 +5543,11 @@
       ],
       "market": "viski-johnnie-walker-red-label-0-7-l",
       "src": "https://decanter.ru/product/johnnie-walker-red-label-id79309",
-      "photo": "photos/johnnie-walker-red-label.jpg"
+      "photo": "photos/johnnie-walker-red-label.jpg",
+      "aliases": [
+        "джонни уокер ред лейбл",
+        "джонни уокер ред лэйбл"
+      ]
     },
     {
       "id": "johnnie-walker-black-label",
@@ -5525,7 +5603,11 @@
       ],
       "market": "viski-johnnie-walker-black-label-0-7-l",
       "src": "https://decanter.ru/product/johnnie-walker-black-label-id109002",
-      "photo": "photos/johnnie-walker-black-label.jpg"
+      "photo": "photos/johnnie-walker-black-label.jpg",
+      "aliases": [
+        "джонни уокер блэк лейбл",
+        "джонни уокер блэк лэйбл"
+      ]
     },
     {
       "id": "johnnie-walker-green-label",
@@ -5566,7 +5648,11 @@
         }
       ],
       "src": "https://decanter.ru/product/johnnie-walker-green-label-id1403",
-      "photo": "photos/johnnie-walker-green-label.jpg"
+      "photo": "photos/johnnie-walker-green-label.jpg",
+      "aliases": [
+        "джонни уокер грин лейбл",
+        "джонни уокер грин лэйбл"
+      ]
     },
     {
       "id": "natterjack-irish-whiskey",
@@ -5609,7 +5695,10 @@
       ],
       "market": "viski-natterjack-irish-whiskey-0-7-l",
       "src": "https://decanter.ru/product/natterjack-id263529",
-      "photo": "photos/natterjack-irish-whiskey.jpg"
+      "photo": "photos/natterjack-irish-whiskey.jpg",
+      "aliases": [
+        "наттерджек"
+      ]
     },
     {
       "id": "natterjack-the-mistake",
@@ -5639,6 +5728,9 @@
           "author": "Caldo Whisky Bar",
           "title": "Natterjack Irish Whiskey The Mistake - 🥃 „Грешката“, която стана легенда?"
         }
+      ],
+      "aliases": [
+        "наттерджек"
       ]
     },
     {
@@ -5684,7 +5776,10 @@
         }
       ],
       "src": "https://decanter.ru/product/cutty-sark-12-years-old-id248497",
-      "photo": "photos/cutty-sark-12.jpg"
+      "photo": "photos/cutty-sark-12.jpg",
+      "aliases": [
+        "катти сарк"
+      ]
     },
     {
       "id": "narach",
@@ -5791,7 +5886,10 @@
         }
       ],
       "src": "https://decanter.ru/product/white-horse-id264857",
-      "photo": "photos/white-horse.jpg"
+      "photo": "photos/white-horse.jpg",
+      "aliases": [
+        "вайт хорс"
+      ]
     },
     {
       "id": "laphroaig-quarter-cask",
@@ -6517,7 +6615,10 @@
         }
       ],
       "src": "https://decanter.ru/product/arran-sauternes-cask-finish-id3364",
-      "photo": "photos/arran-sauternes-cask.jpg"
+      "photo": "photos/arran-sauternes-cask.jpg",
+      "aliases": [
+        "арран"
+      ]
     },
     {
       "id": "old-pulteney",
@@ -6591,7 +6692,10 @@
       ],
       "market": "viski-paddy-0-7-l",
       "src": "https://decanter.ru/product/paddy-id83790",
-      "photo": "photos/paddy.jpg"
+      "photo": "photos/paddy.jpg",
+      "aliases": [
+        "пэдди"
+      ]
     },
     {
       "id": "jameson",
@@ -6649,7 +6753,13 @@
       ],
       "market": "viski-jameson-0-7-l",
       "src": "https://decanter.ru/product/jameson-id1501",
-      "photo": "photos/jameson.jpg"
+      "photo": "photos/jameson.jpg",
+      "aliases": [
+        "джемесон",
+        "джеймсон",
+        "джеймесон",
+        "джемисон"
+      ]
     },
     {
       "id": "wild-turkey",

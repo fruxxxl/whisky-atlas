@@ -1,6 +1,24 @@
 import {R,areaOf,places,areaSlug,english,releases,nameOf} from './catalog.js';
 import {$,escapeText,norm} from './ui.js';
 
+const en="`qwertyuiop[]asdfghjkl;'zxcvbnm,.";
+const ru="ёйцукенгшщзхъфывапролджэячсмитьбю";
+const layout=new Map([...(en+ru)].map((key,i)=>[key,(ru+en)[i]]));
+
+function findMatches(options,input){
+ const term=norm(input);
+ const words=(input.match(/\d+|[^\s\d]+/g)||[]).map(norm).filter(Boolean);
+ const scores=new Map();
+ for(const choice of options){
+  const keys=choice.keys;
+  if(keys.includes(term))scores.set(choice,0);
+  else if(keys.some(k=>k.startsWith(term)))scores.set(choice,1);
+  else if(keys.some(k=>k.includes(term)))scores.set(choice,2);
+  else if(words.length>1&&words.every(w=>keys.some(k=>k.includes(w))))scores.set(choice,3);
+ }
+ return scores;
+}
+
 export function combobox(query,results,options,choose,grouped=false,current=null){
  let matches=[],cursor=-1,rows=[];
 
@@ -20,13 +38,17 @@ export function combobox(query,results,options,choose,grouped=false,current=null
   row.scrollIntoView({block:'nearest'});
  }
  function suggest(all=false){
-  const term=all?'':norm(query.value);
-  const score=c=>Math.min(...c.keys.map(key=>key===term?0:key.startsWith(term)?1:key.includes(term)?2:3));
-  matches=options.filter(c=>score(c)<3);
+  const input=all?'':query.value.toLowerCase();
+  let scores=findMatches(options,input);
+  if(!scores.size){
+   const corrected=[...input].map(c=>layout.get(c)??c).join('');
+   if(norm(corrected))scores=findMatches(options,corrected);
+  }
+  matches=[...scores.keys()];
   if(grouped){
    const groups=new Set(matches.map(c=>c.a));
-   matches=options.filter(c=>matches.includes(c)||(c.r==null&&groups.has(c.a)));
-  }else matches.sort((a,b)=>score(a)-score(b));
+   matches=options.filter(c=>scores.has(c)||(c.r==null&&groups.has(c.a)));
+  }else matches.sort((a,b)=>scores.get(a)-scores.get(b));
   cursor=-1;
   query.removeAttribute('aria-activedescendant');
   results.replaceChildren();
@@ -52,7 +74,7 @@ export function combobox(query,results,options,choose,grouped=false,current=null
   results.scrollTop=0;
   results.hidden=false;
   query.setAttribute('aria-expanded',true);
-  if(term&&matches.length)highlight(matches.findIndex(c=>score(c)<3));
+  if(norm(input)&&matches.length)highlight(matches.findIndex(c=>scores.has(c)));
  }
  function commit(c){
   closeSearch();
@@ -95,9 +117,10 @@ export function bindSearch(sorted,choose,chooseRegion,getRegion){
  sorted.forEach(d=>d.items.forEach(i=>{
   const p=releases.get(i);
   if(p.n===d.n)return;
-  const age=p.n.match(/\b[0-9]{1,2}\b/);
-  const keys=age?d.alias.split(' ').map(a=>a+age[0]):[];
-  addChoice(p.n,d.n+' · '+R[d.r],[p.pron,...keys],{d,p});
+  const keys=[p.pron,...(p.aliases||[])];
+  const brand=d.n.replace(/^(The|Old) /,'');
+  if(p.n.includes(brand))keys.push(...d.alias.split(' '));
+  addChoice(p.n,d.n+' · '+R[d.r],keys,{d,p});
  }));
  R.forEach((r,i)=>addChoice(r,places[areaOf[i]],english[i].split(' '),{r:i}));
  places.forEach((a,i)=>addChoice(a,'Все регионы',[areaSlug[i]],{a:i}));
