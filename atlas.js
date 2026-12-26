@@ -267,7 +267,7 @@ const stores=[
 const domain=url=>new URL(url).hostname.replace(/^www\./,'');
 const availability={OutOfStock:'нет в наличии',BackOrder:'под заказ',InStoreOnly:'только в магазине'};
 function quoteLine(o,currency,shop){
- const status=availability[o.status];
+ const status=o.status==='InStock'?'в наличии':availability[o.status];
  const date=(o.date||'2026-12-25').split('-').reverse().join('.');
  return '<div class="quote">'+external(o.url,shop)+' <b>'+money(o.price,currency)+'</b>'+
   (o.was?' <del>'+money(o.was)+'</del> −'+Math.round(100*(1-o.price/o.was))+'%':'')+
@@ -275,6 +275,7 @@ function quoteLine(o,currency,shop){
 }
 function offer(p){
  const all=offers(p),best=all[0];
+ const live=!p.currency&&all.some(o=>['decanter.ru','vinoteki.ru','vinowine.ru'].includes(domain(o.url)));
  const term=encodeURIComponent(p.n.split(' · ')[0]);
  const quotes=new Map(all.map(o=>[domain(o.url),o]));
  const links=stores.map(([host,name,url])=>{
@@ -291,7 +292,7 @@ function offer(p){
  const info=best?[p.variant,(p.ml/1000).toLocaleString('ru-RU')+' л',availability[best.status]].filter(Boolean).join(' · '):'';
  return '<summary><span>'+(all.length?'Цены · '+all.length+' '+plural(all.length,'магазин','магазина','магазинов'):'Поиск цен')+
   '</span>'+amount+(info?'<small>'+info+'</small>':'')+'</summary>'+
-  '<div class="refresh"><button type="button">Обновить цены</button><span role="status">Даты проверки указаны у магазинов.</span></div>'+
+  '<div class="refresh">'+(live?'<button type="button">Обновить цены</button><span role="status"></span>':'Проверить цены можно по ссылкам магазинов.')+'</div>'+
   '<div class="stores">'+links.join('')+'</div>'+rank+
   '<span class="meta">Цены в РФ по Москве. Поиск открывает каталог для проверки цен и акций в вашем городе.</span>';
 }
@@ -345,7 +346,7 @@ function detail(selected){
  $('#share').onclick=share;
  for(const panel of out.querySelectorAll('.prices')){
   panel.ontoggle=()=>{if(panel.open)checkPanel(panel)};
-  panel.onclick=e=>{if(e.target.closest('.refresh button'))checkPanel(panel)};
+  panel.onclick=e=>{if(e.target.closest('.refresh button'))checkPanel(panel,true)};
  }
  if(peak)$('.peakLink').onclick=()=>showPeak(peak);
  if(d.h!=null)$('#height').innerHTML=external(d.hsrc,'≈ '+d.h+' м над морем');
@@ -661,17 +662,23 @@ function refreshPrices(){
  if(!pendingPrices)pendingPrices=loadPrices().finally(()=>{pendingPrices=null});
  return pendingPrices;
 }
-async function checkPanel(panel){
- const button=panel.querySelector('button'),status=panel.querySelector('[role=status]');
- if(button.disabled)return;
+async function checkPanel(panel,force=false){
+ const button=panel.querySelector('.refresh button'),status=panel.querySelector('[role=status]');
+ if(!button||button.disabled)return;
  button.disabled=true;
- status.textContent='Загружаем сводку цен и наличия…';
+ status.textContent='Проверяем цены и наличие…';
  try{
-  const updated=await refreshPrices();
-  const p=P[panel.dataset.index];
-  status.textContent=updated.has(p)?'Сводка загружена. Даты указаны у магазинов.':'В сводке нет этой бутылки. Можно поискать в магазинах.';
+  const index=panel.dataset.index,p=P[index];
+  const url='https://whisky-atlas-prices.whisky-atlas.workers.dev/prices/'+index+(force?'?refresh=1':'');
+  const response=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(11000)});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const {prices,checked,attempted,cached}=await response.json();
+  if(!Number.isFinite(checked)||!Number.isInteger(attempted))throw Error('Invalid response');
+  const count=applyPrices(prices,[p],checked);
+  const time=new Date(checked).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+  status.textContent=count?'Проверено магазинов '+count+' из '+attempted+' · '+time+(cached?' · из кеша':''):'Магазины не ответили. Оставили прежние цены.';
  }catch{
-  status.textContent='Сводка недоступна. Попробуйте ещё раз.';
+  status.textContent='Проверка недоступна. Оставили прежние цены.';
  }finally{
   button.disabled=false;
  }
@@ -679,17 +686,22 @@ async function checkPanel(panel){
 async function loadPrices(){
  const response=await fetch('https://raw.githubusercontent.com/fruxxxl/whisky-atlas/price-data/prices.json',{cache:'no-store',signal:AbortSignal.timeout(10000)});
  if(!response.ok)throw Error('HTTP '+response.status);
- const data=await response.json(),updated=new Set();
+ applyPrices(await response.json());
+}
+function applyPrices(data,rows=P,checked=0){
+ let updated=0;
  const before=active&&bands.length?items(active):[];
  let changed=false;
- for(const p of P){
+ for(const p of rows){
   if(p.currency)continue;
   for(const o of offers(p)){
    const next=data?.[o.url];
    if(!next||next.ml!==p.ml||!Number.isFinite(next.price)||next.price<=0||
     !['InStock','InStoreOnly','BackOrder','OutOfStock'].includes(next.status)||
     !/^\d{4}-\d\d-\d\d$/.test(next.date)||next.date<(o.date||'2026-12-25'))continue;
-   updated.add(p);
+   if(next.date===o.date&&checked<(o.checked||0))continue;
+   updated++;
+   o.checked=checked;
    const was=Number.isFinite(next.was)&&next.was>next.price?next.was:null;
    if(o.price===next.price&&o.status===next.status&&o.date===next.date&&(o.was??null)===was)continue;
    changed=true;
