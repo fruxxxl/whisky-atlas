@@ -2,9 +2,19 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { setTimeout as pause } from 'node:timers/promises';
 import assert from 'node:assert/strict';
+import { marketPrices } from './worker/markets.mjs';
 import { quote, shops } from './worker/quote.mjs';
 
 if (process.argv.includes('--test')) {
+  const urlMarket = 'https://tumen.shopoclick.ru/items/alkogol/viski-i-burbony/viski-glenlivet-12-let-0-7-l';
+  const page = `<link rel="canonical" href="${urlMarket}"><tbody id="productList">
+    <tr class="instock is_purchasable"><td><span class="woocommerce-Price-amount amount">5 400&nbsp;<span class="woocommerce-Price-currencySymbol">₽</span></span></td>
+    <td><a href="/magazin/lenta/viski-i-burbony">Лента</a></td>
+    <td><a class="vartable_item_link">Виски The Glenlivet 12 лет 700 мл</a></td></tr></tbody>`;
+  const parse = html => marketPrices(html, urlMarket, { lenta: 'Лента' });
+  assert.deepEqual(parse(page), { lenta: 5400 });
+  assert.equal(parse(page.replace('tumen.', '')), undefined);
+  for (const token of ['700 мл', '12 лет', 'instock', '₽', 'lenta']) assert.deepEqual(parse(page.replace(token, 'x')), {});
   const html = '<title>Виски 0.7 л – цена 7 500 руб в Москве</title><meta itemprop="price" content="7500"><meta itemprop="priceCurrency" content="RUB"><link itemprop="availability" href="https://schema.org/InStock"><span class="text-old-price-20">8,000 ₽</span>';
   assert.deepEqual(quote(html, 700), { price: 7500, status: 'InStock', was: 8000 });
   assert.equal(quote(html, 750), undefined);
@@ -32,6 +42,22 @@ if (process.argv.includes('--test')) {
     if (p.currency || !p.price) continue;
     for (const o of [p, ...p.offers || []]) offers.set(o.url, { ml: p.ml, price: o.price });
   }
+  async function updateMarkets() {
+    const items = JSON.parse(source.match(/const marketItems=({[\s\S]+?});/)[1]);
+    cache.markets ??= {};
+    for (const city of ['tumen', 'msk']) {
+      for (const id of Object.keys(items)) {
+        const key = city + '/' + id;
+        try {
+          const result = await fetch('https://whisky-atlas-prices.whisky-atlas.workers.dev/markets/' + key, { signal: AbortSignal.timeout(9000) });
+          if (result.status === 429) return;
+          if (result.ok) cache.markets[key] = await result.json();
+        } catch { /* Оставляем последнюю успешную проверку. */ }
+        await pause(1500);
+      }
+    }
+  }
+  const markets = update && updateMarkets();
   let total = 0;
   await Promise.all(shops.map(async shop => {
     let checked = 0;
@@ -58,6 +84,7 @@ if (process.argv.includes('--test')) {
     console.log(shop, 'проверено', checked);
     total += checked;
   }));
+  await markets;
   if (!total) throw Error('Магазины недоступны или изменили разметку');
   if (update) await writeFile('prices.json', JSON.stringify(cache, null, 2) + '\n');
 }

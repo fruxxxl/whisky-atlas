@@ -1,7 +1,11 @@
+import { marketPrices } from './markets.mjs';
 import catalog from '../catalog.js';
 import { quote, shops } from './quote.mjs';
 
 const rows = JSON.parse(catalog.match(/const P=(\[[\s\S]+?\]);/)[1]);
+const chains = JSON.parse(catalog.match(/const chainNames=({[\s\S]+?});/)[1]);
+const cities = JSON.parse(catalog.match(/const marketCities=({[\s\S]+?});/)[1]);
+const items = JSON.parse(catalog.match(/const marketItems=({[\s\S]+?});/)[1]);
 const liveShops = shops.filter(shop => shop !== 'winecantina.ru');
 const origin = 'https://fruxxxl.github.io';
 const headers = { 'Access-Control-Allow-Origin': origin, 'Cache-Control': 'no-store' };
@@ -17,9 +21,10 @@ export default {
   async fetch(request, env, ctx) {
     if (request.method !== 'GET') return new Response(null, { status: 405, headers });
     const url = new URL(request.url);
-    const id = url.pathname.match(/^\/prices\/(0|[1-9]\d{0,4})$/)?.[1];
+    const market = url.pathname.match(/^\/markets\/([a-z]+)\/(\d+)$/);
+    const id = market?.[2] ?? url.pathname.match(/^\/prices\/(0|[1-9]\d{0,4})$/)?.[1];
     const p = rows[id];
-    if (!p) return new Response(null, { status: 404, headers });
+    if (!p || (market && (!Object.hasOwn(cities, market[1]) || !items[id] || p.ml !== 700))) return new Response(null, { status: 404, headers });
 
     const key = new Request(url.origin + url.pathname + '?v=2');
     const cached = await caches.default.match(key);
@@ -28,6 +33,21 @@ export default {
       if (url.searchParams.get('refresh') !== '1' || Date.now() - data.checked < 60000) {
         return Response.json({ ...data, cached: true }, { headers });
       }
+    }
+
+    if (market) {
+      const prefix = market[1] === 'msk' ? '' : market[1] + '.';
+      const source = 'https://' + prefix + 'shopoclick.ru/items/alkogol/viski-i-burbony/' + items[id];
+      try {
+        const result = await fetch(source, { redirect: 'manual', signal: AbortSignal.timeout(7000) });
+        const prices = result.ok && marketPrices(await result.text(), source, chains);
+        if (prices) {
+          const data = { checked: Date.now(), prices };
+          ctx.waitUntil(caches.default.put(key, Response.json(data, { headers: { 'Cache-Control': 'public, max-age=3600' } })));
+          return Response.json(data, { headers });
+        }
+      } catch { /* Нет ответа от каталога */ }
+      return new Response(null, { status: 502, headers });
     }
 
     const urls = p.currency ? [] : [p, ...p.offers || []].map(o => o.url)

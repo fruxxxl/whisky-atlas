@@ -273,6 +273,51 @@ function quoteLine(o,currency,shop){
   (o.was?' <del>'+money(o.was)+'</del> −'+Math.round(100*(1-o.price/o.was))+'%':'')+
   '<small>'+[date,status].filter(Boolean).join(' · ')+'</small></div>';
 }
+function placeExtras(d){
+ const i=D.indexOf(d),fact=stories[i],view=panoramas[i];
+ return (fact?'<details class="fact"><summary>Из истории '+escapeText(d.n)+'</summary><p>'+escapeText(fact[0])+' '+external(fact[1],'Источник')+'</p></details>':'')+
+  (view?'<details class="pano"><summary>Панорама Street View</summary><iframe title="Панорама '+escapeText(d.n)+'" loading="lazy" data-src="'+escapeText(view)+'" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></details>':'');
+}
+let city='tumen';
+try{
+ const saved=localStorage.getItem('atlasCity');
+ if(Object.hasOwn(marketCities,saved))city=saved;
+}catch{}
+function marketBlock(index){
+ if(!marketItems[index])return '';
+ return '<section class="markets"><label>Сети в вашем городе<select aria-label="Город для проверки цен">'+
+  Object.entries(marketCities).map(([key,label])=>'<option value="'+key+'"'+(key===city?' selected':'')+'>'+label+'</option>').join('')+
+  '</select></label><div class="localOffers" aria-live="polite"></div></section>';
+}
+async function checkMarkets(panel,force){
+ const box=panel.querySelector('.localOffers');
+ if(!box)return;
+ const index=panel.dataset.index,region=city;
+ const source='https://'+(region==='msk'?'':region+'.')+'shopoclick.ru/items/alkogol/viski-i-burbony/'+marketItems[index];
+ const key=region+'/'+index;
+ const request=Symbol();
+ box.request=request;
+ const seen=index==='10'&&region==='tumen'&&Date.now()<Date.parse('2027-01-02T00:00:00+05:00')?
+  '<p>26 декабря в Тюмени видели по акции за <b>4 999 ₽</b> в «Ленте» и '+external('https://www.perekrestok.ru/product/viski-the-glenlivet-12-letniy-shotlandskiy-odnosol--3252936','«Перекрёстке»')+'. Цена может отличаться в вашем магазине.</p>':'';
+ if(box.dataset.key!==key)box.innerHTML=seen;
+ box.dataset.key=key;
+ const progress=document.createElement('small');
+ progress.textContent='Ищем цены в сетях…';
+ box.append(progress);
+ let data;
+ try{
+  data=await priceData('https://whisky-atlas-prices.whisky-atlas.workers.dev/markets/'+key+(force?'?refresh=1':''),8500);
+ }catch{
+  data=(await refreshPrices().catch(()=>null))?.markets?.[key];
+ }
+ if(box.request!==request)return;
+ const valid=data&&Number.isFinite(data.checked)&&Date.now()-data.checked<86400000;
+ const prices=valid?Object.entries(data.prices).filter(([id,n])=>Object.hasOwn(chainNames,id)&&Number.isFinite(n)&&n>0).sort((a,b)=>a[1]-b[1]):[];
+ const rows=prices.map(([id,n])=>'<div>'+chainNames[id]+' <b>'+money(n)+'</b></div>').join('');
+ const time=valid?new Date(data.checked).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+ box.innerHTML=seen+(rows||'<small>'+(valid?'Нет предложений для этой бутылки.':'Не удалось получить цены сетей.')+'</small>')+
+  '<small>'+external(source,'ShopoClick ↗')+(time?' · '+time:'')+' · 0,7 л · наличие уточняйте</small>';
+}
 function offer(p){
  const all=offers(p),best=all[0];
  const live=!p.currency&&all.some(o=>['decanter.ru','vinoteki.ru','vinowine.ru','cru.ru','alkowine.ru','alcoplaza.ru'].includes(domain(o.url)));
@@ -293,8 +338,9 @@ function offer(p){
  return '<summary><span>'+(all.length?'Цены · '+all.length+' '+plural(all.length,'магазин','магазина','магазинов'):'Поиск цен')+
   '</span>'+amount+(info?'<small>'+info+'</small>':'')+'</summary>'+
   '<div class="refresh">'+(live?'<button type="button">Обновить цены</button><span role="status"></span>':'Проверить цены можно по ссылкам магазинов.')+'</div>'+
+  marketBlock(P.indexOf(p))+
   '<div class="stores">'+links.join('')+'</div>'+rank+
-  '<span class="meta">Цены в РФ по Москве. Поиск открывает каталог для проверки цен и акций в вашем городе.</span>';
+  '<span class="meta">Цены в таблице по Москве. Поиск открывает каталог для проверки цен и акций в вашем городе.</span>';
 }
 function product(p,selected){
  const index=P.indexOf(p);
@@ -338,13 +384,28 @@ function detail(selected){
   '<div class="actions"><button id="building">Приблизить</button><button id="share">Поделиться</button>'+streetView(d)+'</div>'+
   (peak?'<button class="peakLink" aria-pressed="false">▲ '+peak[0]+' · '+peak[3]+' м · в '+Math.round(dist(peak)/1000)+' км</button>':'')+
   '<div class="muted" id="zoomInfo"></div></section>'+
-  '<section class="story"><h3>О производителе</h3><p>'+d.about+' '+external(d.source,'Источник')+'</p></section>'+
+  '<section class="story"><h3>О производителе</h3><p>'+d.about+' '+external(d.source,'Источник')+'</p>'+placeExtras(d)+'</section>'+
   '<h3 id="drinks" tabindex="-1">Напитки · '+list.length+'</h3>'+
   list.map(p=>product(p,selected)).join('');
  $('#building').onclick=()=>{focusPlace(d,Math.min(map.getMaxZoom(),Math.max(17,map.getZoom()+2)));$('#mapPane').scrollIntoView({block:'nearest'})};
  zoomInfo();
  $('#share').onclick=share;
+ const pano=out.querySelector('.pano');
+ if(pano)pano.ontoggle=()=>{
+  const frame=pano.querySelector('iframe');
+  if(pano.open&&!frame.hasAttribute('src'))frame.src=frame.dataset.src;
+ };
  for(const panel of out.querySelectorAll('.prices')){
+  panel.onchange=e=>{
+   if(!e.target.closest('.markets select'))return;
+   city=e.target.value;
+   try{localStorage.setItem('atlasCity',city)}catch{}
+   for(const select of out.querySelectorAll('.markets select')){
+    select.value=city;
+    const owner=select.closest('.prices');
+    if(owner.open)checkMarkets(owner,false);
+   }
+  };
   panel.ontoggle=()=>{if(panel.open)checkPanel(panel)};
   panel.onclick=e=>{if(e.target.closest('.refresh button'))checkPanel(panel,true)};
  }
@@ -675,7 +736,9 @@ async function priceData(url,timeout){
 }
 async function checkPanel(panel,force=false){
  const button=panel.querySelector('.refresh button'),status=panel.querySelector('[role=status]');
- if(!button||button.disabled)return;
+ if(button?.disabled)return;
+ const markets=checkMarkets(panel,force);
+ if(!button)return;
  button.disabled=true;
  const index=panel.dataset.index,p=P[index];
  const url='https://whisky-atlas-prices.whisky-atlas.workers.dev/prices/'+index+(force?'?refresh=1':'');
@@ -698,6 +761,7 @@ async function checkPanel(panel,force=false){
  }catch{
   await showSummary(p,status);
  }finally{
+  await markets;
   button.disabled=false;
  }
 }
@@ -746,6 +810,7 @@ function applyPrices(data,rows=P,checked=0){
   const fresh=document.createElement('template');
   fresh.innerHTML=offer(P[panel.dataset.index]);
   fresh.content.querySelector('.refresh').replaceWith(panel.querySelector('.refresh'));
+  fresh.content.querySelector('.markets')?.replaceWith(panel.querySelector('.markets'));
   panel.replaceChildren(fresh.content);
  }
  return updated;

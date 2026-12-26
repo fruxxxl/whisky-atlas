@@ -5264,3 +5264,208 @@ const english=['islay айлей','highland хайленд','speyside спейс
 const places=['Шотландия','Остров Ирландия','США','Япония','Уэльс','Тайвань','Китай','Израиль','Россия','Индия','Беларусь','Армения'];
 const areaOf=[0,0,0,0,0,1,1,2,3,3,1,2,1,6,9,1,5,3,7,2,8,4,3,3,1,10,11];
 const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),areaSlug=['scotland','ireland','usa','japan','wales','taiwan','china','israel','russia','india','belarus','armenia'];
+
+const marketCities={
+  "msk": "Москва",
+  "spb": "Санкт-Петербург",
+  "kazan": "Казань",
+  "nn": "Нижний Новгород",
+  "ros": "Ростов-на-Дону",
+  "vrn": "Воронеж",
+  "krasnodar": "Краснодар",
+  "ufa": "Уфа",
+  "ekb": "Екатеринбург",
+  "perm": "Пермь",
+  "chel": "Челябинск",
+  "volgograd": "Волгоград",
+  "samara": "Самара",
+  "omsk": "Омск",
+  "nsk": "Новосибирск",
+  "krasnoyarsk": "Красноярск",
+  "saratov": "Саратов",
+  "tumen": "Тюмень",
+  "tlt": "Тольятти"
+};
+const marketItems={
+  "1": "viski-lagavulin-16-let-0-7-l",
+  "2": "viski-laphroaig-10-let-0-7-l",
+  "3": "viski-bowmore-12-let-0-7-l",
+  "4": "viski-talisker-10-let-0-7-l",
+  "5": "viski-highland-park-12-let-0-7-l",
+  "9": "viski-glenfiddich-12-let-0-7-l",
+  "10": "viski-glenlivet-12-let-0-7-l",
+  "11": "viski-macallan-double-cask-12-let-0-7-l",
+  "12": "viski-aberlour-12-let-0-7-l",
+  "17": "viski-glen-scotia-double-cask-0-7-l",
+  "20": "viski-glenfiddich-15-let-0-7-l",
+  "24": "viski-bushmills-10-let-0-7-l",
+  "27": "viski-makers-mark-0-7-l",
+  "32": "viski-jack-daniels-0-7-l",
+  "39": "viski-chivas-12-let-0-7-l",
+  "53": "viski-ballantines-0-7-l",
+  "64": "viski-bells-0-7-l",
+  "91": "viski-johnnie-walker-red-label-0-7-l",
+  "92": "viski-johnnie-walker-black-label-0-7-l",
+  "112": "viski-macallan-sherry-oak-12-let-0-7-l",
+  "116": "viski-auchentoshan-12-let-0-7-l",
+  "121": "viski-jameson-0-7-l"
+};
+
+const stories={
+  "0": [
+    "В 2011 году образцы спирта Ardbeg вместе с дубовой щепой отправили на МКС. На Земле оставили контрольную партию, чтобы сравнить, как дерево отдаёт аромат в невесомости.",
+    "https://en.wikipedia.org/wiki/Ardbeg_distillery"
+  ],
+  "1": [
+    "На гэльском Lag a’ Mhuilinn означает «ложбина мельницы». Ещё до появления официальной вискикурни здесь работали нелегальные перегонщики.",
+    "https://en.wikipedia.org/wiki/Lagavulin_distillery"
+  ],
+  "2": [
+    "В 1994 году принц Чарльз приехал на Айлу и лично вручил Laphroaig ордер поставщика королевского двора.",
+    "https://en.wikipedia.org/wiki/Laphroaig_distillery"
+  ],
+  "3": [
+    "Во время Второй мировой войны перегонку остановили. Вискикурня стала базой Королевских ВВС, а с залива Лох-Индаал взлетали гидросамолёты на поиски подлодок.",
+    "https://en.wikipedia.org/wiki/Bowmore_distillery"
+  ],
+  "4": [
+    "После пожара 1960 года мастера воссоздали все пять перегонных кубов по образцу прежних. Даже изгибы труб постарались повторить, чтобы сохранить вкус Talisker.",
+    "https://en.wikipedia.org/wiki/Talisker_distillery"
+  ],
+  "5": [
+    "По местной легенде, основатель Highland Park Магнус Юнсон днём служил в церкви, а по ночам тайком гнал виски.",
+    "https://en.wikipedia.org/wiki/Highland_Park_distillery"
+  ],
+  "6": [
+    "Команда, которая десятилетиями занималась перегонкой, была известна как «Шестнадцать человек из Тейна». Тейн — соседний городок.",
+    "https://en.wikipedia.org/wiki/Glenmorangie_distillery"
+  ],
+  "7": [
+    "В Первую мировую здесь собирали морские мины. В 1920 году взрыв повредил вискикурню, и спор владельцев с британским флотом о компенсации затянулся на годы.",
+    "https://en.wikipedia.org/wiki/Dalmore_distillery"
+  ],
+  "9": [
+    "В 1963 году Glenfiddich начали продвигать за границей под собственным именем. Тогда за пределами Шотландии покупатели в основном знали купажи.",
+    "https://en.wikipedia.org/wiki/Glenfiddich_distillery"
+  ],
+  "10": [
+    "После получения лицензии Джорджу Смиту стали угрожать соседи, которые продолжали гнать виски тайком. Для защиты Смит обзавёлся парой пистолетов.",
+    "https://en.wikipedia.org/wiki/The_Glenlivet_distillery"
+  ],
+  "11": [
+    "В ноябре 2023 года за одну бутылку The Macallan 1926 на аукционе заплатили 2,1 миллиона фунтов.",
+    "https://en.wikipedia.org/wiki/The_Macallan_distillery"
+  ],
+  "12": [
+    "На деньги, которые завещал основатель Aberlour Джеймс Флеминг, построили пешеходный мост через Спей. Местные прозвали его Penny Bridge.",
+    "https://en.wikipedia.org/wiki/Aberlour_distillery"
+  ],
+  "13": [
+    "Дэвид Стюарт из Balvenie одним из первых стал переливать уже выдержанный виски в бочку другого типа, чтобы добавить новые оттенки вкуса. Так появился DoubleWood.",
+    "https://en.wikipedia.org/wiki/Balvenie_distillery"
+  ],
+  "14": [
+    "Во время Второй мировой бомбы попали в склады Auchentoshan. Одна из воронок превратилась в пруд, из которого берут воду для охлаждения.",
+    "https://en.wikipedia.org/wiki/Auchentoshan_distillery"
+  ],
+  "15": [
+    "Между двумя периодами производства виски тут успела поработать лесопилка. Перегонку возобновили в 1881 году.",
+    "https://en.wikipedia.org/wiki/Glenkinchie_distillery"
+  ],
+  "18": [
+    "Строительство пришлось приостановить, когда на скале рядом свили гнездо беркуты.",
+    "https://en.wikipedia.org/wiki/Arran_distillery"
+  ],
+  "20": [
+    "У Bushmills был собственный пароход. В 1890 году SS Bushmills повёз виски через Атлантику в Филадельфию и Нью-Йорк.",
+    "https://en.wikipedia.org/wiki/Old_Bushmills_Distillery"
+  ],
+  "22": [
+    "В мае 2000 года на семиэтажном складе сгорело больше 17 тысяч бочек. Горящий виски стекал к реке Кентукки.",
+    "https://en.wikipedia.org/wiki/Wild_Turkey_(bourbon)"
+  ],
+  "23": [
+    "В 2013 году из-за нехватки запасов Maker’s Mark объявила о снижении крепости с 45 до 42%. Поклонники так возмутились, что уже через неделю решение отменили.",
+    "https://en.wikipedia.org/wiki/Maker%27s_Mark"
+  ],
+  "25": [
+    "В 1981 году рядом построили вторую вискикурню, Hakushu East. Первую с тех пор называют Hakushu West.",
+    "https://en.wikipedia.org/wiki/Hakushu_distillery"
+  ],
+  "28": [
+    "Знакомая квадратная бутылка появилась ещё в 1897 году. По замыслу Джека Дэниела, прямые грани должны были намекать на честность производителя.",
+    "https://en.wikipedia.org/wiki/Jack_Daniel%27s"
+  ],
+  "29": [
+    "За буквами D.E.W. скрывается имя Дэниела Эдмонда Уильямса. Он начал работать здесь подростком и со временем возглавил производство.",
+    "https://en.wikipedia.org/wiki/Tullamore_Distillery"
+  ],
+  "34": [
+    "При продаже Cooley братья Тилинг сохранили 16 тысяч бочек. Благодаря этому запасу виски Teeling появился на прилавках ещё до открытия новой вискикурни в Дублине.",
+    "https://en.wikipedia.org/wiki/Teeling_Distillery"
+  ],
+  "39": [
+    "Между Benriach и соседней Longmorn проложили частную железную дорогу. Маленький паровоз Puggy возил ячмень, уголь, торф и бочки.",
+    "https://en.wikipedia.org/wiki/BenRiach_distillery"
+  ],
+  "43": [
+    "Рассказывают, что Масатака Такэцуру выбрал это место, попробовав у реки виски, разбавленный местной водой.",
+    "https://www.nikka.com/en/story/founder"
+  ],
+  "45": [
+    "На Джуре около 250 жителей и примерно пять тысяч благородных оленей. Получается по двадцать оленей на человека.",
+    "https://en.wikipedia.org/wiki/Jura_distillery"
+  ],
+  "46": [
+    "В 2009 году здесь разлили 14-летний Tomintoul в бутылку объёмом 105,3 литра и попали в Книгу рекордов Гиннесса.",
+    "https://en.wikipedia.org/wiki/Tomintoul_distillery"
+  ],
+  "50": [
+    "На территории вискикурни сохранилась зерновая мельница XVIII века. В 1982 году её внесли в Национальный реестр исторических мест США.",
+    "https://www.hudsonwhiskey.com/en-US/distillery"
+  ],
+  "55": [
+    "В 1998 году после реконструкции вискикурню торжественно открыл принц Чарльз.",
+    "https://en.wikipedia.org/wiki/Benromach_distillery"
+  ],
+  "60": [
+    "В 1488 году король Яков IV купил здесь пиво. Спустя четыре с половиной века на месте пивоварни открыли вискикурню.",
+    "https://www.tullibardine.com/our-story"
+  ],
+  "65": [
+    "Название Dalwhinnie по-гэльски означает «место встречи». Здесь сходились старые тропы, по которым перегоняли скот.",
+    "https://en.wikipedia.org/wiki/Dalwhinnie_distillery"
+  ],
+  "69": [
+    "По преданию, когда появлялись акцизные инспекторы, Хелен Камминг поднимала красный флаг. Так соседи узнавали, что пора прятать перегонные кубы.",
+    "https://en.wikipedia.org/wiki/Cardhu_distillery"
+  ],
+  "71": [
+    "Первые капли спирта на Glenrothes получили 28 декабря 1879 года. В тот же день во время шторма обрушился железнодорожный мост через Тэй.",
+    "https://en.wikipedia.org/wiki/The_Glenrothes_distillery"
+  ]
+};
+
+const panoramas={
+  "1": "https://www.google.com/maps/embed?pb=!4v1798284196787!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQ01ncXkxb1FF!2m2!1d55.63551498626902!2d-6.126205037008945!3f0!4f0!5f0.4000000000000002",
+  "3": "https://www.google.com/maps/embed?pb=!4v1798284268351!6m8!1m7!1s1xkqJ_jiIdusjRn7D15u-Q!2m2!1d55.75651575827387!2d-6.289777009782828!3f320!4f0!5f0.4000000000000002",
+  "4": "https://www.google.com/maps/embed?pb=!4v1798284275011!6m8!1m7!1sxNsRvnB9Ikuh48llxxgNEw!2m2!1d57.301189291011!2d-6.352094652334427!3f229!4f0!5f0.4000000000000002",
+  "7": "https://www.google.com/maps/embed?pb=!4v1798284150118!6m8!1m7!1sL9PKNYhSS_H1wDeAu0XwSw!2m2!1d57.68806665322044!2d-4.243219445874287!3f68!4f0!5f0.4000000000000002",
+  "8": "https://www.google.com/maps/embed?pb=!4v1798284231228!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJREVqWm1waFFF!2m2!1d56.4149212716114!2d-5.472247180518758!3f0!4f0!5f0.4000000000000002",
+  "9": "https://www.google.com/maps/embed?pb=!4v1798284240378!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJQ1UzWmp6Umc.!2m2!1d57.45357048208723!2d-3.128606348557319!3f0!4f0!5f0.4000000000000002"
+};
+
+const chainNames={
+  "lenta": "Лента",
+  "perekrestok": "Перекрёсток",
+  "ashan": "Ашан",
+  "magnit": "Магнит",
+  "pyaterochka": "Пятёрочка",
+  "spar": "SPAR",
+  "metro": "METRO",
+  "globus": "Глобус",
+  "diksi": "Дикси",
+  "bristol": "Бристоль",
+  "alkoteka": "Алкотека",
+  "winlab": "ВинЛаб"
+};

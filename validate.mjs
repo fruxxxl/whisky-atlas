@@ -6,11 +6,23 @@ import { shops as priceShops } from './worker/quote.mjs';
 import { buildKml } from './build-kml.mjs';
 
 const read = file => readFile(new URL(file, import.meta.url), 'utf8');
-const { R, colors, D, aliases, types, P, areaOf, places, areaSlug, english, tastes, slug } = new Function(await read('catalog.js') + ';return{R,colors,D,aliases,types,P,areaOf,places,areaSlug,english,tastes,slug}')();
+const { stories, panoramas, marketItems, R, colors, D, aliases, types, P, areaOf, places, areaSlug, english, tastes, slug } = new Function(await read('catalog.js') + ';return{stories,panoramas,marketItems,R,colors,D,aliases,types,P,areaOf,places,areaSlug,english,tastes,slug}')();
 const { photos, boundaries } = new Function(await read('assets.js') + ';return{photos,boundaries}')();
 const kml = await read('whisky-atlas.kml');
 
 const checks = [
+  ['городские предложения, истории и панорамы', () => {
+    for (const [i, slug] of Object.entries(marketItems)) {
+      assert.equal(P[i].ml, 700);
+      assert.match(slug, /^viski-[a-z0-9-]+-0-7-l$/);
+    }
+    for (const [i, [text, source]] of Object.entries(stories)) {
+      assert.ok(D[i] && text && new URL(source).protocol === 'https:');
+    }
+    for (const [i, url] of Object.entries(panoramas)) {
+      assert.ok(D[i] && url.startsWith('https://www.google.com/maps/embed?pb='));
+    }
+  }],
   ['индексы items ведут в P', () => D.forEach(d => d.items.forEach(i =>
     assert.ok(Number.isInteger(i) && i >= 0 && i < P.length, d.n + ': индекс ' + i)))],
   ['каждый релиз используется хотя бы раз', () =>
