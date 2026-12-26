@@ -33,8 +33,7 @@ const nameOf=d=>places[areaOf[d.r]]+' · '+R[d.r];
 const offers=p=>p.price?[p,...p.offers||[]].filter(o=>!o.until||Date.now()<Date.parse(o.until)).sort((a,b)=>
  Number(a.status==='OutOfStock')-Number(b.status==='OutOfStock')||a.price-b.price):[];
 function rubles(p){
- const best=offers(p)[0];
- return best&&!p.currency&&best.status!=='OutOfStock'?best.price:null;
+ return cityOffers(p).find(o=>o.status!=='OutOfStock')?.price??null;
 }
 const taste=$('#taste');
 const checks=Object.entries(tastes).map(([key,name])=>{
@@ -266,13 +265,6 @@ const stores=[
 ];
 const domain=url=>new URL(url).hostname.replace(/^www\./,'');
 const availability={OutOfStock:'нет в наличии',BackOrder:'под заказ',InStoreOnly:'только в магазине'};
-function quoteLine(o,currency,shop){
- const status=o.status==='InStock'?'в наличии':availability[o.status];
- const date=(o.date||'2026-12-25').split('-').reverse().join('.');
- return '<div class="quote"><div>'+external(o.url,shop)+'<small>'+[date,status].filter(Boolean).join(' · ')+'</small></div>'+
-  '<div><b>'+money(o.price,currency)+'</b>'+
-  (o.was?'<small><del>'+money(o.was)+'</del> −'+Math.round(100*(1-o.price/o.was))+'%</small>':'')+'</div></div>';
-}
 function placeExtras(d){
  const i=D.indexOf(d),fact=stories[i],view=panoramas[i];
  return (fact?'<details class="fact"><summary>Из истории '+escapeText(d.n)+'</summary><p>'+escapeText(fact[0])+' '+external(fact[1],'Источник')+'</p></details>':'')+
@@ -283,68 +275,98 @@ try{
  const saved=localStorage.getItem('atlasCity');
  if(Object.hasOwn(marketCities,saved))city=saved;
 }catch{}
-function marketBlock(index){
- if(!marketItems[index])return '';
- return '<section class="markets"><label>Сети в вашем городе<select aria-label="Город для проверки цен">'+
-  Object.entries(marketCities).map(([key,label])=>'<option value="'+key+'"'+(key===city?' selected':'')+'>'+label+'</option>').join('')+
-  '</select></label><div class="localOffers" aria-live="polite"></div></section>';
+const sources=new Map(),pending=new Map();
+const cityOptions=Object.entries(marketCities).map(([key,label])=>({key,label,keys:[norm(label)]}));
+const worker='https://whisky-atlas-prices.whisky-atlas.workers.dev/';
+function cityPicker(id){
+ return '<div class="cityPicker"><label for="city-'+id+'">Город</label><input id="city-'+id+'" role="combobox" autocomplete="off" aria-expanded="false" aria-autocomplete="list" aria-controls="cities-'+id+'" value="'+marketCities[city]+'">'+
+  '<div id="cities-'+id+'" role="listbox" aria-label="Города" hidden></div></div>';
 }
-async function checkMarkets(panel,force){
- const box=panel.querySelector('.localOffers');
- if(!box)return;
- const index=panel.dataset.index,region=city;
- const source='https://'+(region==='msk'?'':region+'.')+'shopoclick.ru/items/alkogol/viski-i-burbony/'+marketItems[index];
- const key=region+'/'+index;
- const request=Symbol();
- box.request=request;
- const seen=index==='10'&&region==='tumen'&&Date.now()<Date.parse('2027-01-02T00:00:00+05:00')?
-  '<p>26 декабря в Тюмени видели по акции за <b>4 999 ₽</b> в «Ленте» и '+external('https://www.perekrestok.ru/product/viski-the-glenlivet-12-letniy-shotlandskiy-odnosol--3252936','«Перекрёстке»')+'. Цена может отличаться в вашем магазине.</p>':'';
- if(box.dataset.key!==key)box.innerHTML=seen;
- box.dataset.key=key;
- const progress=document.createElement('small');
- progress.textContent='Ищем цены в сетях…';
- box.append(progress);
- let data;
- try{
-  data=await priceData('https://whisky-atlas-prices.whisky-atlas.workers.dev/markets/'+key+(force?'?refresh=1':''),8500);
- }catch{
-  data=(await refreshPrices().catch(()=>null))?.markets?.[key];
+function bindCity(picker){
+ const input=picker.querySelector('input');
+ combobox(input,picker.querySelector('[role=listbox]'),cityOptions,choice=>{
+  if(city===choice.key)return;
+  city=choice.key;
+  try{localStorage.setItem('atlasCity',city)}catch{}
+  for(const field of document.querySelectorAll('.cityPicker input'))field.value=marketCities[city];
+  for(const panel of document.querySelectorAll('.prices')){
+   panel.querySelector('.storeSearch').outerHTML=storeSearch(P[panel.dataset.index]);
+   panel.querySelector('[role=status]').textContent='';
+  }
+  updatePrices();
+  const opened=document.querySelectorAll('.prices[open]');
+  if(!opened.length)requestSource('promos/'+city,false).catch(()=>{});
+  for(const panel of opened)checkPanel(panel);
+ },false,()=>marketCities[city]);
+}
+function shopUrl(index){
+ return 'https://'+(city==='msk'?'':city+'.')+'shopoclick.ru/items/alkogol/viski-i-burbony/'+marketItems[index];
+}
+function remember(key,data){
+ if(!data?.prices||typeof data.prices!=='object'||Array.isArray(data.prices)!==key.startsWith('promos/'))return false;
+ if(!Number.isFinite(data.checked)||Date.now()-data.checked>86400000||
+  data.checked<=(sources.get(key)?.checked||0))return false;
+ sources.set(key,data);
+ return true;
+}
+function freshSource(key){
+ const entry=sources.get(key);
+ return entry&&Date.now()-entry.checked<86400000?entry:null;
+}
+function cityOffers(p){
+ const i=P.indexOf(p),byStore=new Map();
+ function add(name,o){
+  if(!Number.isFinite(o.price)||o.price<=0)return;
+  const prior=byStore.get(name);
+  if(!prior||prior.price>o.price)byStore.set(name,{...o,name});
  }
- if(box.request!==request)return;
- const valid=data&&Number.isFinite(data.checked)&&Date.now()-data.checked<86400000;
- const prices=valid?Object.entries(data.prices).filter(([id,n])=>Object.hasOwn(chainNames,id)&&Number.isFinite(n)&&n>0).sort((a,b)=>a[1]-b[1]):[];
- const rows=prices.map(([id,n])=>'<div>'+chainNames[id]+' <b>'+money(n)+'</b></div>').join('');
- const time=valid?new Date(data.checked).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
- box.innerHTML=seen+(rows||'<small>'+(valid?'Нет предложений для этой бутылки.':'Не удалось получить цены сетей.')+'</small>')+
-  '<small>'+external(source,'ShopoClick ↗')+(time?' · '+time:'')+' · 0,7 л · наличие уточняйте</small>';
+ const local=freshSource('promos/'+city);
+ for(const item of local?.prices||[]){
+  if(item.id!==i||!Object.hasOwn(chainNames,item.chain)||typeof item.path!=='string'||!item.path.startsWith('/'+promoCities[city]+'/p/'))continue;
+  add(chainNames[item.chain],{price:item.price,url:'https://alkogolikam.ru'+item.path,checked:local.checked,source:'Алкоголикам.ру',address:item.address});
+ }
+ const market=freshSource('markets/'+city+'/'+i);
+ if(marketItems[i]&&market)for(const [id,price] of Object.entries(market.prices)){
+  if(Object.hasOwn(chainNames,id))add(chainNames[id],{price,url:shopUrl(i),checked:market.checked,source:'ShopoClick'});
+ }
+ if(city==='msk'&&!p.currency)for(const o of offers(p)){
+  const host=domain(o.url);
+  const name=stores.find(s=>s[0]===host)?.[1]||host;
+  byStore.set(name,{...o,name});
+ }
+ return [...byStore.values()].sort((a,b)=>Number(a.status==='OutOfStock')-Number(b.status==='OutOfStock')||a.price-b.price);
 }
 function storeSearch(p){
- const term=encodeURIComponent(p.n.split(' · ')[0]);
- const links=stores.map(([host,name,url])=>external(url+term+(host==='lenta.com'?'/':''),
-  host==='myspar.ru'?'SPAR через Яндекс':name));
- return '<div class="storeSearch">'+links.join('')+'</div>';
+ const index=P.indexOf(p),name=p.n.split(' · ')[0],term=encodeURIComponent(name);
+ const search=extra=>'https://yandex.ru/search/?text='+encodeURIComponent([extra,name,p.ml?p.ml+' мл':'',marketCities[city],'цена'].join(' '));
+ const links=[external(search('виски'),'Яндекс'),external(search('site:edadeal.ru'),'Едадил через Яндекс'),external(search('site:alcomarket.org'),'Alcomarket через Яндекс')];
+ if(marketItems[index])links.push(external(shopUrl(index),'ShopoClick'));
+ links.push(external('https://alkogolikam.ru/'+promoCities[city]+'/viski/','Акции в городе'));
+ const shops=stores.map(([host,label,url])=>external(host==='myspar.ru'?search('site:myspar.ru'):url+term+(host==='lenta.com'?'/':''),
+  host==='myspar.ru'?'SPAR через Яндекс':label));
+ if(p.currency&&p.url)shops.push(external(p.url,domain(p.url)+' · '+money(p.price,p.currency)));
+ return '<div class="storeSearch"><small>Поиск · '+marketCities[city]+'</small>'+links.join('')+'<small>На сайте сети проверьте выбранный город</small>'+shops.join('')+'</div>';
+}
+function priceContent(p){
+ const all=cityOffers(p),best=all.find(o=>o.status!=='OutOfStock');
+ const info=[p.variant,p.ml&&(p.ml/1000).toLocaleString('ru-RU')+' л',availability[best?.status]].filter(Boolean).join(' · ');
+ const summary='<span>Цены · '+marketCities[city]+'</span>'+(best?'<strong>≈ '+money(best.price)+'</strong>':'')+
+  (info?'<small>'+escapeText(info)+'</small>':'');
+ const rows=all.map(o=>{
+  const date=o.checked?new Date(o.checked).toLocaleDateString('ru-RU'):(o.date||'2026-12-25').split('-').reverse().join('.');
+  const label=[o.source,date,o.status==='InStock'?'в наличии':availability[o.status]].filter(Boolean).join(' · ');
+  return '<div class="quote"><div>'+external(o.url,o.name)+'<small>'+label+'</small>'+
+   (o.address?'<small>'+escapeText(o.address)+'</small>':'')+'</div><div><b>'+money(o.price)+'</b>'+
+   (o.was?'<small><del>'+money(o.was)+'</del> −'+Math.round(100*(1-o.price/o.was))+'%</small>':'')+'</div></div>';
+ }).join('');
+ return {summary,rows};
 }
 function offer(p){
- const all=offers(p),best=all[0];
- const live=!p.currency&&all.some(o=>['decanter.ru','vinoteki.ru','vinowine.ru','cru.ru','alkowine.ru','alcoplaza.ru'].includes(domain(o.url)));
- const quotes=new Map(all.map(o=>[domain(o.url),o]));
- const links=[];
- for(const [host,name] of stores){
-  if(quotes.has(host))links.push(quoteLine(quotes.get(host),p.currency,name));
-  quotes.delete(host);
- }
- for(const [host,o] of quotes)links.push(quoteLine(o,p.currency,host));
- const value=rubles(p),priced=P.map(rubles).filter(Boolean),below=priced.filter(v=>v<value).length;
- const rank=value?'<div class="rank">'+(below?'Дороже '+Math.round(below/priced.length*100)+'% рублёвых позиций':'Минимальная цена в рублях')+'</div>':'';
- const amount=best?'<strong>≈ '+money(best.price,p.currency)+'</strong>':'';
- const info=best?[p.variant,(p.ml/1000).toLocaleString('ru-RU')+' л',availability[best.status]].filter(Boolean).join(' · '):'';
- return '<summary><span>'+(all.length?'Цены · '+all.length+' '+plural(all.length,'магазин','магазина','магазинов'):'Поиск цен')+
-  '</span>'+amount+(info?'<small>'+info+'</small>':'')+'</summary>'+
-  (live?'<div class="refresh"><button type="button">Обновить цены</button><span role="status"></span></div>':'')+
-  marketBlock(P.indexOf(p))+
-  (links.length?'<section class="stores"><h5>'+(p.currency?'Зарубежные магазины':'Магазины Москвы')+'</h5>'+
-   links.join('')+rank+'</section>'+
-   '<details class="manual"><summary>Искать на сайтах магазинов</summary>'+storeSearch(p)+'</details>':storeSearch(p));
+ const {summary,rows}=priceContent(p);
+ return '<summary>'+summary+'</summary>'+cityPicker(P.indexOf(p))+
+  '<div class="refresh"><button type="button">Обновить цены</button><span role="status"></span></div>'+
+  '<div class="stores">'+rows+'</div>'+
+  '<details class="manual"><summary>Искать на сайтах магазинов</summary>'+storeSearch(p)+'</details>';
 }
 function product(p,selected){
  const index=P.indexOf(p);
@@ -400,16 +422,7 @@ function detail(selected){
   if(pano.open&&!frame.hasAttribute('src'))frame.src=frame.dataset.src;
  };
  for(const panel of out.querySelectorAll('.prices')){
-  panel.onchange=e=>{
-   if(!e.target.closest('.markets select'))return;
-   city=e.target.value;
-   try{localStorage.setItem('atlasCity',city)}catch{}
-   for(const select of out.querySelectorAll('.markets select')){
-    select.value=city;
-    const owner=select.closest('.prices');
-    if(owner.open)checkMarkets(owner,false);
-   }
-  };
+  bindCity(panel.querySelector('.cityPicker'));
   panel.ontoggle=()=>{if(panel.open)checkPanel(panel)};
   panel.onclick=e=>{if(e.target.closest('.refresh button'))checkPanel(panel,true)};
  }
@@ -557,7 +570,7 @@ places.forEach((place,a)=>{
   if(areaOf[r]===a)geographyChoices.push({label,r,a,keys:[norm(label),...english[r].split(' ').map(norm),...keys]});
  });
 });
-function combobox(query,results,options,choose,grouped=false){
+function combobox(query,results,options,choose,grouped=false,current=null){
  let matches=[],cursor=-1,rows=[];
 
  function closeSearch(){
@@ -598,7 +611,7 @@ function combobox(query,results,options,choose,grouped=false){
    row.id=results.id+'-'+i;
    row.setAttribute('role','option');
    row.setAttribute('aria-selected',false);
-   if(grouped)row.textContent=c.label;
+   if(grouped||current)row.textContent=c.label;
    else row.innerHTML='<b>'+escapeText(c.label)+'</b><small>'+escapeText(c.sub)+'</small>';
    row.onclick=()=>commit(c);
    group.append(row);
@@ -615,21 +628,22 @@ function combobox(query,results,options,choose,grouped=false){
   query.blur();
   choose(c);
  }
- query.onfocus=()=>{query.select();suggest(grouped)};
- query.onclick=()=>{if(results.hidden)suggest(grouped)};
+ query.onfocus=()=>{query.select();suggest(grouped||!!current)};
+ query.onclick=()=>{if(results.hidden)suggest(grouped||!!current)};
  query.oninput=()=>suggest();
  results.onmousedown=e=>e.preventDefault();
  query.onblur=()=>{
   closeSearch();
+  if(current)query.value=current();
   if(grouped)query.value=R[regionId]||places[area]||'';
  };
  query.onkeydown=e=>{
   if(e.isComposing)return;
   if(e.key==='Escape'){
-   e.preventDefault();query.value='';closeSearch();if(grouped)query.blur();
+   e.preventDefault();query.value='';closeSearch();if(grouped||current)query.blur();
   }else if(e.key==='ArrowDown'||e.key==='ArrowUp'){
    e.preventDefault();
-   if(results.hidden)suggest(grouped);
+   if(results.hidden)suggest(grouped||!!current);
    const n=matches.length;
    if(n)highlight(e.key==='ArrowDown'?(cursor+1)%n:cursor<=0?n-1:cursor-1);
   }else if(e.key==='Enter'&&!results.hidden&&matches.length){
@@ -637,6 +651,8 @@ function combobox(query,results,options,choose,grouped=false){
   }
  };
 }
+$('#priceCity').innerHTML=cityPicker('filter');
+bindCity($('#priceCity'));
 combobox(region,$('#regions'),geographyChoices,c=>{
  geography(c.a,c.r);
  changeFilters(true);
@@ -738,51 +754,53 @@ async function priceData(url,timeout){
   clearTimeout(timer);
  }
 }
+async function requestSource(key,force){
+ if(!force&&key.startsWith('promos/')&&Date.now()-freshSource(key)?.checked<60000)return true;
+ if(!pending.has(key)){
+  const url=worker+key+(force?'?refresh=1':'');
+  const promise=priceData(url,9500).then(data=>{
+   if(key.startsWith('prices/')){
+    const p=P[key.split('/')[1]];
+    return applyPrices(data.prices,[p],data.checked)>0;
+   }
+   if(remember(key,data)&&key.split('/')[1]===city)updatePrices();
+   return true;
+  }).finally(()=>pending.delete(key));
+  pending.set(key,promise);
+ }
+ return pending.get(key);
+}
 async function checkPanel(panel,force=false){
  const button=panel.querySelector('.refresh button'),status=panel.querySelector('[role=status]');
- if(button?.disabled)return;
- const markets=checkMarkets(panel,force);
- if(!button)return;
+ const id=panel.dataset.index,p=P[id],region=city;
+ const request=Symbol();
+ panel.request=request;
  button.disabled=true;
- const index=panel.dataset.index,p=P[index];
- const url='https://whisky-atlas-prices.whisky-atlas.workers.dev/prices/'+index+(force?'?refresh=1':'');
- status.textContent='Проверяем цены и наличие…';
- try{
-  let result;
-  try{
-   result=await priceData(url,9000);
-  }catch{
-   status.textContent='Повторяем запрос…';
-   result=await priceData(url,3500);
-  }
-  const {prices,checked,attempted,cached}=result;
-  if(!Number.isFinite(checked)||!Number.isInteger(attempted))throw Error('Invalid response');
-  const count=applyPrices(prices,[p],checked);
-  if(count){
-   const time=new Date(checked).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
-   status.textContent='Проверено магазинов '+count+' из '+attempted+' · '+time+(cached?' · из кеша':'');
-  }else throw Error('No matching prices');
- }catch{
-  await showSummary(p,status);
- }finally{
-  await markets;
-  button.disabled=false;
- }
-}
-async function showSummary(p,status){
- status.textContent='Загружаем резервную сводку…';
- const data=await refreshPrices().catch(()=>null);
- const found=offers(p).some(o=>data?.[o.url]?.ml===p.ml && data[o.url].date===o.date && data[o.url].price===o.price && data[o.url].status===o.status);
- status.textContent=found?'Данные из сводки. Даты проверки у магазинов.':'Не удалось обновить. Показаны последние известные цены.';
+ status.textContent='Сравниваем цены…';
+ const keys=['promos/'+region];
+ if(marketItems[id])keys.push('markets/'+region+'/'+id);
+ if(region==='msk'&&!p.currency&&offers(p).some(o=>['decanter.ru','vinoteki.ru','vinowine.ru','cru.ru','alkowine.ru','alcoplaza.ru'].includes(domain(o.url))))keys.push('prices/'+id);
+ const results=await Promise.allSettled(keys.map(k=>requestSource(k,force)));
+ if(region!==city||panel.request!==request)return;
+ const failed=results.some(r=>r.status==='rejected'||!r.value);
+ if(failed)await refreshPrices().catch(()=>{});
+ if(region!==city||panel.request!==request)return;
+ const count=cityOffers(p).filter(o=>o.status!=='OutOfStock').length;
+ status.textContent=count?(failed?'Часть данных не обновилась':'По возрастанию цены · '+count+' '+plural(count,'магазин','магазина','магазинов')):
+  (failed?'Не все источники ответили. Цен пока нет.':'Для этого города предложений не найдено');
+ if(!count)panel.querySelector('.manual').open=true;
+ button.disabled=false;
 }
 async function loadPrices(){
  const data=await priceData('https://raw.githubusercontent.com/fruxxxl/whisky-atlas/price-data/prices.json',9000);
+ for(const [key,value] of Object.entries(data.markets||{}))remember('markets/'+key,value);
+ for(const [region,value] of Object.entries(data.promos||{}))remember('promos/'+region,value);
  applyPrices(data);
+ updatePrices();
  return data;
 }
 function applyPrices(data,rows=P,checked=0){
  let updated=0;
- const before=active&&bands.length?items(active):[];
  let changed=false;
  for(const p of rows){
   if(p.currency)continue;
@@ -801,22 +819,29 @@ function applyPrices(data,rows=P,checked=0){
    Object.assign(o,{price:next.price,status:next.status,date:next.date,was});
   }
  }
- if(!changed)return updated;
+ if(changed&&checked&&city==='msk')updatePrices();
+ return updated;
+}
+function updatePrices(){
  if(bands.length){
-  const after=active?items(active):[];
-  if(before.length!==after.length||before.some((p,i)=>p!==after[i])){
-   changeFilters(false);return updated;
+  if(active){
+   const shown=[...document.querySelectorAll('.prices')].map(el=>P[el.dataset.index]);
+   if(shown.some(p=>!inBudget(p)))setBudget([]);
   }
   filter(false);
+  if(active&&items(active).length!==document.querySelectorAll('.prices').length){
+   const opened=[...document.querySelectorAll('.prices[open]')].map(panel=>panel.dataset.index);
+   select(active,false,drink);
+   for(const id of opened)document.querySelector('.prices[data-index="'+id+'"]').open=true;
+   return;
+  }
+  writeHash(false);
  }
  renderList();
  for(const panel of document.querySelectorAll('.prices')){
-  const fresh=document.createElement('template');
-  fresh.innerHTML=offer(P[panel.dataset.index]);
-  panel.querySelector('summary').replaceChildren(...fresh.content.querySelector('summary').childNodes);
-  const storesBlock=panel.querySelector('.stores');
-  if(storesBlock)storesBlock.replaceWith(fresh.content.querySelector('.stores'));
+  const {summary,rows}=priceContent(P[panel.dataset.index]);
+  panel.querySelector('summary').innerHTML=summary;
+  panel.querySelector('.stores').innerHTML=rows;
  }
- return updated;
 }
 refreshPrices().catch(()=>{});

@@ -1,7 +1,10 @@
 export function marketPrices(html, url, chains) {
   if (!html.includes('<link rel="canonical" href="' + url + '"')) return;
   const table = html.match(/<tbody id="productList">([\s\S]*?)<\/tbody>/)?.[1];
-  if (!table) return;
+  if (!table) {
+    if (html.includes('itemprop="offerCount" content="0"') || html.includes('Сейчас нет в продаже')) return {};
+    return;
+  }
   const prices = {};
   const age = url.match(/-(\d+)-let-/)?.[1];
   for (const [, row] of table.matchAll(/<tr class="instock is_purchasable">([\s\S]*?)<\/tr>/g)) {

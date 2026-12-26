@@ -6,12 +6,14 @@ import { shops as priceShops } from './worker/quote.mjs';
 import { buildKml } from './build-kml.mjs';
 
 const read = file => readFile(new URL(file, import.meta.url), 'utf8');
-const { stories, panoramas, marketItems, R, colors, D, aliases, types, P, areaOf, places, areaSlug, english, tastes, slug } = new Function(await read('catalog.js') + ';return{stories,panoramas,marketItems,R,colors,D,aliases,types,P,areaOf,places,areaSlug,english,tastes,slug}')();
+const { stories, panoramas, marketCities, promoCities, marketItems, R, colors, D, aliases, types, P, areaOf, places, areaSlug, english, tastes, slug } = new Function(await read('catalog.js') + ';return{stories,panoramas,marketCities,promoCities,marketItems,R,colors,D,aliases,types,P,areaOf,places,areaSlug,english,tastes,slug}')();
 const { photos, boundaries } = new Function(await read('assets.js') + ';return{photos,boundaries}')();
 const kml = await read('whisky-atlas.kml');
 
 const checks = [
   ['городские предложения, истории и панорамы', () => {
+    assert.deepEqual(Object.keys(promoCities).sort(), Object.keys(marketCities).sort());
+    for (const slug of Object.values(promoCities)) assert.match(slug, /^[a-z-]+$/);
     for (const [i, slug] of Object.entries(marketItems)) {
       assert.equal(P[i].ml, 700);
       assert.match(slug, /^viski-[a-z0-9-]+-0-7-l$/);

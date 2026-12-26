@@ -5469,3 +5469,25 @@ const chainNames={
   "alkoteka": "Алкотека",
   "winlab": "ВинЛаб"
 };
+
+const promoCities={
+  "msk": "moskva",
+  "spb": "sankt-peterburg",
+  "kazan": "kazan",
+  "nn": "nizhnij-novgorod",
+  "ros": "rostov-na-donu",
+  "vrn": "voronezh",
+  "krasnodar": "krasnodar",
+  "ufa": "ufa",
+  "ekb": "ekaterinburg",
+  "perm": "perm",
+  "chel": "chelyabinsk",
+  "volgograd": "volgograd",
+  "samara": "samara",
+  "omsk": "omsk",
+  "nsk": "novosibirsk",
+  "krasnoyarsk": "krasnoyarsk",
+  "saratov": "saratov",
+  "tumen": "tyumen",
+  "tlt": "tolyatti"
+};
