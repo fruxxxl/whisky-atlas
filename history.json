@@ -1,0 +1,1305 @@
+{
+  "msk/ardbeg-10": {
+    "2026-12-25": 7500,
+    "2026-12-26": 7500
+  },
+  "msk/lagavulin-16": {
+    "2026-12-25": 10900,
+    "2026-12-26": 10000
+  },
+  "msk/laphroaig-10": {
+    "2026-12-25": 6660,
+    "2026-12-26": 4499
+  },
+  "msk/bowmore-12": {
+    "2026-12-25": 5653,
+    "2026-12-26": 5653
+  },
+  "msk/talisker-10": {
+    "2026-12-25": 5772,
+    "2026-12-26": 4600
+  },
+  "msk/highland-park-12": {
+    "2026-12-25": 10430,
+    "2026-12-26": 2931.17
+  },
+  "msk/glenmorangie-original-12": {
+    "2026-12-25": 4837,
+    "2026-12-26": 4837
+  },
+  "msk/dalmore-12": {
+    "2026-12-25": 8900,
+    "2026-12-26": 8200
+  },
+  "msk/oban-14": {
+    "2026-12-25": 10560,
+    "2026-12-26": 10560
+  },
+  "msk/glenfiddich-12": {
+    "2026-12-25": 5510,
+    "2026-12-26": 2439.05
+  },
+  "msk/macallan-double-cask-12": {
+    "2026-12-25": 9990,
+    "2026-12-26": 7200
+  },
+  "msk/aberlour-12": {
+    "2026-12-25": 5980,
+    "2026-12-26": 5499
+  },
+  "msk/balvenie-doublewood-12": {
+    "2026-12-25": 8824,
+    "2026-12-26": 4804.13
+  },
+  "msk/auchentoshan-american-oak": {
+    "2026-12-25": 3307,
+    "2026-12-26": 3307
+  },
+  "msk/glenkinchie-12": {
+    "2026-12-25": 8590,
+    "2026-12-26": 8590
+  },
+  "msk/glen-scotia-double-cask": {
+    "2026-12-25": 6110,
+    "2026-12-26": 4555
+  },
+  "msk/arran-10": {
+    "2026-12-25": 6622,
+    "2026-12-26": 6622
+  },
+  "msk/old-pulteney-12": {
+    "2026-12-25": 5730,
+    "2026-12-26": 5730
+  },
+  "msk/glenfiddich-15": {
+    "2026-12-25": 8118,
+    "2026-12-26": 5999
+  },
+  "msk/ardbeg-uigeadail": {
+    "2026-12-25": 11240,
+    "2026-12-26": 11240
+  },
+  "msk/talisker-skye": {
+    "2026-12-25": 5300,
+    "2026-12-26": 5300
+  },
+  "msk/glenmorangie-lasanta-12": {
+    "2026-12-25": 6850,
+    "2026-12-26": 2999.99
+  },
+  "msk/bushmills-10": {
+    "2026-12-25": 5375,
+    "2026-12-26": 3500
+  },
+  "msk/redbreast-12": {
+    "2026-12-25": 8288,
+    "2026-12-26": 8048
+  },
+  "msk/wild-turkey-101": {
+    "2026-12-25": 6800,
+    "2026-12-26": 3551
+  },
+  "msk/maker-s-mark": {
+    "2026-12-25": 3580,
+    "2026-12-26": 3580
+  },
+  "msk/yamazaki-12": {
+    "2026-12-25": 26172,
+    "2026-12-26": 26172
+  },
+  "msk/suntory-hakushu-12": {
+    "2026-12-25": 30000,
+    "2026-12-26": 23000
+  },
+  "msk/connemara-peated-single-malt": {
+    "2026-12-25": 4582,
+    "2026-12-26": 4582
+  },
+  "msk/cragganmore-12": {
+    "2026-12-25": 7047,
+    "2026-12-26": 5985
+  },
+  "msk/jack-daniel-s": {
+    "2026-12-25": 2500,
+    "2026-12-26": 1700
+  },
+  "msk/jack-daniel-s-single-barrel": {
+    "2026-12-25": 7330,
+    "2026-12-26": 7330
+  },
+  "msk/torabhaig": {
+    "2026-12-25": 10710,
+    "2026-12-26": 4999
+  },
+  "msk/royal-ranthambore": {
+    "2026-12-25": 4640,
+    "2026-12-26": 4640
+  },
+  "msk/chivas-regal-12": {
+    "2026-12-25": 3640,
+    "2026-12-26": 2467
+  },
+  "msk/teeling-whiskey": {
+    "2026-12-25": 4300,
+    "2026-12-26": 4300
+  },
+  "msk/jim-beam": {
+    "2026-12-25": 2040,
+    "2026-12-26": 2040
+  },
+  "msk/jim-beam-double-oak": {
+    "2026-12-25": 4310,
+    "2026-12-26": 3900
+  },
+  "msk/jim-beam-black-triple-aged": {
+    "2026-12-25": 4260,
+    "2026-12-26": 4260
+  },
+  "msk/the-singleton-12": {
+    "2026-12-25": 4470,
+    "2026-12-26": 3000
+  },
+  "msk/the-singleton-of-dufftown-17-special-release": {
+    "2026-12-25": 18940,
+    "2026-12-26": 18940
+  },
+  "msk/glen-moray-12": {
+    "2026-12-25": 3750,
+    "2026-12-26": 3750
+  },
+  "msk/glenfarclas-16": {
+    "2026-12-25": 14000,
+    "2026-12-26": 14000
+  },
+  "msk/benriach-the-original-ten": {
+    "2026-12-25": 6590,
+    "2026-12-26": 6590
+  },
+  "msk/kavalan-solist-fino-sherry-cask": {
+    "2026-12-25": 63120,
+    "2026-12-26": 63120
+  },
+  "msk/ballantine-s": {
+    "2026-12-25": 1900,
+    "2026-12-26": 1380
+  },
+  "msk/caol-ila-12": {
+    "2026-12-25": 7557,
+    "2026-12-26": 7557
+  },
+  "msk/jura-winter-edition": {
+    "2026-12-25": 5517,
+    "2026-12-26": 4747
+  },
+  "msk/jura-journey": {
+    "2026-12-25": 3970,
+    "2026-12-26": 3970
+  },
+  "msk/tomintoul-10": {
+    "2026-12-25": 7820,
+    "2026-12-26": 4881
+  },
+  "msk/edradour-10": {
+    "2026-12-25": 8662,
+    "2026-12-26": 8662
+  },
+  "msk/m-h": {
+    "2026-12-25": 5140,
+    "2026-12-26": 5140
+  },
+  "msk/bell-s": {
+    "2026-12-25": 1850,
+    "2026-12-26": 1300
+  },
+  "msk/wolfburn-morven": {
+    "2026-12-25": 6140,
+    "2026-12-26": 6140
+  },
+  "msk/wolfburn-langskip": {
+    "2026-12-25": 5610,
+    "2026-12-26": 5351
+  },
+  "msk/tomatin-14-port-cask": {
+    "2026-12-25": 15550,
+    "2026-12-26": 15550
+  },
+  "msk/tomatin-12": {
+    "2026-12-25": 7642,
+    "2026-12-26": 5590
+  },
+  "msk/bladnoch-samsara": {
+    "2026-12-25": 13303,
+    "2026-12-26": 13303
+  },
+  "msk/craigellachie": {
+    "2026-12-25": 7250,
+    "2026-12-26": 7250
+  },
+  "msk/benromach-10": {
+    "2026-12-25": 9680,
+    "2026-12-26": 7761
+  },
+  "msk/port-charlotte-10": {
+    "2026-12-25": 9200,
+    "2026-12-26": 9200
+  },
+  "msk/bruichladdich-the-classic-laddie-scottish-barley": {
+    "2026-12-25": 8340,
+    "2026-12-26": 8340
+  },
+  "msk/kemlya": {
+    "2026-12-25": 14950,
+    "2026-12-26": 14950
+  },
+  "msk/penderyn-myth": {
+    "2026-12-25": 6780,
+    "2026-12-26": 4306
+  },
+  "msk/tullibardine-500-sherry-finish": {
+    "2026-12-25": 5450,
+    "2026-12-26": 3644
+  },
+  "msk/inchgower-14": {
+    "2026-12-25": 12400,
+    "2026-12-26": 12400
+  },
+  "msk/hatozaki": {
+    "2026-12-25": 4020,
+    "2026-12-26": 3973
+  },
+  "msk/aerstone-sea-cask-10": {
+    "2026-12-25": 5490,
+    "2026-12-26": 3987
+  },
+  "msk/balblair": {
+    "2026-12-25": 7310,
+    "2026-12-26": 7310
+  },
+  "msk/dalwhinnie-15": {
+    "2026-12-25": 6707,
+    "2026-12-26": 3057.53
+  },
+  "msk/bunnahabhain-sti-ireadair": {
+    "2026-12-25": 5908,
+    "2026-12-26": 5908
+  },
+  "msk/ancnoc-peatheart": {
+    "2026-12-25": 11040,
+    "2026-12-26": 11040
+  },
+  "msk/nikka-from-the-barrel": {
+    "2026-12-25": 5940,
+    "2026-12-26": 5653
+  },
+  "msk/super-nikka-rare-old": {
+    "2026-12-25": 6540,
+    "2026-12-26": 6540
+  },
+  "msk/nikka-taketsuru": {
+    "2026-12-25": 15207,
+    "2026-12-26": 15207
+  },
+  "msk/johnnie-walker-red-label": {
+    "2026-12-25": 1913,
+    "2026-12-26": 1299
+  },
+  "msk/johnnie-walker-black-label": {
+    "2026-12-25": 3470,
+    "2026-12-26": 2200
+  },
+  "msk/johnnie-walker-green-label": {
+    "2026-12-25": 7920,
+    "2026-12-26": 7920
+  },
+  "msk/natterjack-irish-whiskey": {
+    "2026-12-25": 4170,
+    "2026-12-26": 4170
+  },
+  "msk/cutty-sark-12": {
+    "2026-12-25": 3700,
+    "2026-12-26": 3033
+  },
+  "msk/ardbeg-corryvreckan": {
+    "2026-12-25": 15910,
+    "2026-12-26": 15910
+  },
+  "msk/white-horse": {
+    "2026-12-25": 2290,
+    "2026-12-26": 2290
+  },
+  "msk/laphroaig-quarter-cask": {
+    "2026-12-25": 7950,
+    "2026-12-26": 7000
+  },
+  "msk/bowmore-15": {
+    "2026-12-25": 11518,
+    "2026-12-26": 7893
+  },
+  "msk/glenmorangie-quinta-ruban-14": {
+    "2026-12-25": 6920,
+    "2026-12-26": 6495
+  },
+  "msk/glenfiddich-21-reserva-rum-cask-finish": {
+    "2026-12-25": 35000,
+    "2026-12-26": 35000
+  },
+  "msk/the-glenlivet-18": {
+    "2026-12-25": 15240,
+    "2026-12-26": 12600
+  },
+  "msk/the-glenlivet-15": {
+    "2026-12-25": 11190,
+    "2026-12-26": 9449
+  },
+  "msk/the-macallan-sherry-oak-12": {
+    "2026-12-25": 12030,
+    "2026-12-26": 12030
+  },
+  "msk/aberlour-14-double-cask-matured": {
+    "2026-12-25": 11000,
+    "2026-12-26": 8820
+  },
+  "msk/aberlour-10-forest-reserve": {
+    "2026-12-25": 5092,
+    "2026-12-26": 4283
+  },
+  "msk/aberlour-a-bunadh": {
+    "2026-12-25": 18950,
+    "2026-12-26": 18950
+  },
+  "msk/auchentoshan-12": {
+    "2026-12-25": 4752,
+    "2026-12-26": 3604
+  },
+  "msk/arran-sauternes-cask": {
+    "2026-12-25": 10500,
+    "2026-12-26": 9740
+  },
+  "msk/old-pulteney": {
+    "2026-12-25": 5730,
+    "2026-12-26": 5730
+  },
+  "msk/paddy": {
+    "2026-12-25": 2750,
+    "2026-12-26": 2676
+  },
+  "msk/jameson": {
+    "2026-12-25": 2370,
+    "2026-12-26": 1600
+  },
+  "msk/wild-turkey": {
+    "2026-12-25": 6810,
+    "2026-12-26": 6810
+  },
+  "msk/bushmills-black-bush": {
+    "2026-12-25": 2950,
+    "2026-12-26": 2359
+  },
+  "msk/glenlivet-12": {
+    "2026-12-25": 6200,
+    "2026-12-26": 4990
+  },
+  "msk/tullamore-d-e-w-18": {
+    "2026-12-26": 13600
+  },
+  "msk/nikka-coffey-grain": {
+    "2026-12-26": 8245
+  },
+  "msk/grant-s-25": {
+    "2026-12-26": 18302
+  },
+  "msk/glenfiddich-19": {
+    "2026-12-26": 14889
+  },
+  "msk/the-glenlivet-n-durra": {
+    "2026-12-26": 9163
+  },
+  "tumen/lagavulin-16": {
+    "2026-12-26": 10000
+  },
+  "tumen/bowmore-12": {
+    "2026-12-26": 4500
+  },
+  "tumen/talisker-10": {
+    "2026-12-26": 4999
+  },
+  "tumen/highland-park-12": {
+    "2026-12-26": 4899
+  },
+  "tumen/glenfiddich-12": {
+    "2026-12-26": 4500
+  },
+  "tumen/glenlivet-12": {
+    "2026-12-26": 4042.1
+  },
+  "tumen/macallan-double-cask-12": {
+    "2026-12-26": 8999
+  },
+  "tumen/aberlour-12": {
+    "2026-12-26": 7389
+  },
+  "tumen/glen-scotia-double-cask": {
+    "2026-12-26": 8499
+  },
+  "tumen/bushmills-10": {
+    "2026-12-26": 3500
+  },
+  "tumen/maker-s-mark": {
+    "2026-12-26": 3450
+  },
+  "tumen/jack-daniel-s": {
+    "2026-12-26": 1700
+  },
+  "tumen/chivas-regal-12": {
+    "2026-12-26": 2690
+  },
+  "tumen/ballantine-s": {
+    "2026-12-26": 1380
+  },
+  "tumen/bell-s": {
+    "2026-12-26": 1300
+  },
+  "tumen/johnnie-walker-red-label": {
+    "2026-12-26": 1300
+  },
+  "tumen/johnnie-walker-black-label": {
+    "2026-12-26": 2200
+  },
+  "tumen/jameson": {
+    "2026-12-26": 1600
+  },
+  "spb/lagavulin-16": {
+    "2026-12-26": 10000
+  },
+  "nn/lagavulin-16": {
+    "2026-12-26": 10000
+  },
+  "ros/lagavulin-16": {
+    "2026-12-26": 10000
+  },
+  "krasnodar/lagavulin-16": {
+    "2026-12-26": 10000
+  },
+  "perm/lagavulin-16": {
+    "2026-12-26": 10000
+  },
+  "chel/lagavulin-16": {
+    "2026-12-26": 10000
+  },
+  "volgograd/lagavulin-16": {
+    "2026-12-26": 10000
+  },
+  "samara/lagavulin-16": {
+    "2026-12-26": 10000
+  },
+  "omsk/lagavulin-16": {
+    "2026-12-26": 10000
+  },
+  "spb/laphroaig-10": {
+    "2026-12-26": 4499
+  },
+  "nn/laphroaig-10": {
+    "2026-12-26": 4499
+  },
+  "vrn/laphroaig-10": {
+    "2026-12-26": 4449
+  },
+  "spb/bowmore-12": {
+    "2026-12-26": 8499
+  },
+  "nn/bowmore-12": {
+    "2026-12-26": 4500
+  },
+  "ros/bowmore-12": {
+    "2026-12-26": 4500
+  },
+  "vrn/bowmore-12": {
+    "2026-12-26": 7900
+  },
+  "krasnodar/bowmore-12": {
+    "2026-12-26": 8499
+  },
+  "ufa/bowmore-12": {
+    "2026-12-26": 12000
+  },
+  "ekb/bowmore-12": {
+    "2026-12-26": 4500
+  },
+  "perm/bowmore-12": {
+    "2026-12-26": 4500
+  },
+  "chel/bowmore-12": {
+    "2026-12-26": 8499
+  },
+  "volgograd/bowmore-12": {
+    "2026-12-26": 8499
+  },
+  "samara/bowmore-12": {
+    "2026-12-26": 4500
+  },
+  "omsk/bowmore-12": {
+    "2026-12-26": 4500
+  },
+  "nsk/bowmore-12": {
+    "2026-12-26": 4500
+  },
+  "krasnoyarsk/bowmore-12": {
+    "2026-12-26": 8499
+  },
+  "saratov/bowmore-12": {
+    "2026-12-26": 4500
+  },
+  "spb/talisker-10": {
+    "2026-12-26": 4600
+  },
+  "kazan/talisker-10": {
+    "2026-12-26": 5599
+  },
+  "nn/talisker-10": {
+    "2026-12-26": 4600
+  },
+  "ros/talisker-10": {
+    "2026-12-26": 4999
+  },
+  "vrn/talisker-10": {
+    "2026-12-26": 4999
+  },
+  "krasnodar/talisker-10": {
+    "2026-12-26": 4999
+  },
+  "ufa/talisker-10": {
+    "2026-12-26": 5299
+  },
+  "ekb/talisker-10": {
+    "2026-12-26": 4999
+  },
+  "perm/talisker-10": {
+    "2026-12-26": 4999
+  },
+  "volgograd/talisker-10": {
+    "2026-12-26": 4999
+  },
+  "omsk/talisker-10": {
+    "2026-12-26": 4999
+  },
+  "nsk/talisker-10": {
+    "2026-12-26": 4999
+  },
+  "saratov/talisker-10": {
+    "2026-12-26": 4999
+  },
+  "vrn/highland-park-12": {
+    "2026-12-26": 4899
+  },
+  "krasnodar/highland-park-12": {
+    "2026-12-26": 4899
+  },
+  "samara/highland-park-12": {
+    "2026-12-26": 4899
+  },
+  "nsk/highland-park-12": {
+    "2026-12-26": 4899
+  },
+  "spb/glenfiddich-12": {
+    "2026-12-26": 4500
+  },
+  "kazan/glenfiddich-12": {
+    "2026-12-26": 2715.83
+  },
+  "nn/glenfiddich-12": {
+    "2026-12-26": 4500
+  },
+  "ros/glenfiddich-12": {
+    "2026-12-26": 4400
+  },
+  "vrn/glenfiddich-12": {
+    "2026-12-26": 4400
+  },
+  "krasnodar/glenfiddich-12": {
+    "2026-12-26": 4500
+  },
+  "ekb/glenfiddich-12": {
+    "2026-12-26": 4500
+  },
+  "perm/glenfiddich-12": {
+    "2026-12-26": 4500
+  },
+  "chel/glenfiddich-12": {
+    "2026-12-26": 4400
+  },
+  "volgograd/glenfiddich-12": {
+    "2026-12-26": 4500
+  },
+  "samara/glenfiddich-12": {
+    "2026-12-26": 4400
+  },
+  "omsk/glenfiddich-12": {
+    "2026-12-26": 4500
+  },
+  "nsk/glenfiddich-12": {
+    "2026-12-26": 4500
+  },
+  "krasnoyarsk/glenfiddich-12": {
+    "2026-12-26": 4500
+  },
+  "saratov/glenfiddich-12": {
+    "2026-12-26": 4200
+  },
+  "spb/auchentoshan-american-oak": {
+    "2026-12-26": 1399.99
+  },
+  "spb/jack-daniel-s-single-barrel": {
+    "2026-12-26": 3619.99
+  },
+  "spb/dalmore-12": {
+    "2026-12-26": 4058.57
+  },
+  "spb/dalwhinnie-15": {
+    "2026-12-26": 4299.99
+  },
+  "kazan/auchentoshan-12": {
+    "2026-12-26": 2905.26
+  },
+  "kazan/glenfiddich-15": {
+    "2026-12-26": 6252.63
+  },
+  "kazan/dalwhinnie-15": {
+    "2026-12-26": 4421.05
+  },
+  "nn/dalwhinnie-15": {
+    "2026-12-26": 6315.79
+  },
+  "nn/highland-park-12": {
+    "2026-12-26": 5052.63
+  },
+  "ros/auchentoshan-american-oak": {
+    "2026-12-26": 1399.99
+  },
+  "ros/glenfiddich-15": {
+    "2026-12-26": 3927.37
+  },
+  "ros/dalwhinnie-15": {
+    "2026-12-26": 6315.79
+  },
+  "ros/the-glenlivet-15": {
+    "2026-12-26": 5683.67
+  },
+  "vrn/dalwhinnie-15": {
+    "2026-12-26": 4999.99
+  },
+  "vrn/balvenie-doublewood-12": {
+    "2026-12-26": 5129.99
+  },
+  "krasnodar/dalwhinnie-15": {
+    "2026-12-26": 4999.99
+  },
+  "krasnodar/glenlivet-12": {
+    "2026-12-26": 3410.52
+  },
+  "krasnodar/glenfiddich-15": {
+    "2026-12-26": 4712.69
+  },
+  "ekb/glenfiddich-15": {
+    "2026-12-26": 3366.32
+  },
+  "ekb/dalwhinnie-15": {
+    "2026-12-26": 6315.79
+  },
+  "ekb/auchentoshan-12": {
+    "2026-12-26": 2722.49
+  },
+  "ekb/glenlivet-12": {
+    "2026-12-26": 4042.1
+  },
+  "perm/dalwhinnie-15": {
+    "2026-12-26": 6315.79
+  },
+  "chel/dalwhinnie-15": {
+    "2026-12-26": 6315.79
+  },
+  "chel/glenlivet-12": {
+    "2026-12-26": 4042.1
+  },
+  "volgograd/dalwhinnie-15": {
+    "2026-12-26": 6315.79
+  },
+  "omsk/dalwhinnie-15": {
+    "2026-12-26": 6315.79
+  },
+  "nsk/auchentoshan-american-oak": {
+    "2026-12-26": 1399.99
+  },
+  "nsk/dalwhinnie-15": {
+    "2026-12-26": 6315.79
+  },
+  "krasnoyarsk/dalwhinnie-15": {
+    "2026-12-26": 6315.79
+  },
+  "saratov/auchentoshan-american-oak": {
+    "2026-12-26": 1299.99
+  },
+  "saratov/dalwhinnie-15": {
+    "2026-12-26": 6315.79
+  },
+  "saratov/auchentoshan-12": {
+    "2026-12-26": 2722.49
+  },
+  "tumen/auchentoshan-american-oak": {
+    "2026-12-26": 1379.99
+  },
+  "tumen/dalwhinnie-15": {
+    "2026-12-26": 6315.79
+  },
+  "tumen/glenfiddich-15": {
+    "2026-12-26": 4999.99
+  },
+  "tlt/dalwhinnie-15": {
+    "2026-12-26": 6315.79
+  },
+  "nn/glenmorangie-original-12": {
+    "2026-12-26": 5900
+  },
+  "omsk/glenmorangie-original-12": {
+    "2026-12-26": 5300
+  },
+  "nn/glenlivet-12": {
+    "2026-12-26": 5300
+  },
+  "ros/glenlivet-12": {
+    "2026-12-26": 4990
+  },
+  "vrn/glenlivet-12": {
+    "2026-12-26": 4999
+  },
+  "perm/glenlivet-12": {
+    "2026-12-26": 5400
+  },
+  "volgograd/glenlivet-12": {
+    "2026-12-26": 5400
+  },
+  "samara/glenlivet-12": {
+    "2026-12-26": 5400
+  },
+  "saratov/glenlivet-12": {
+    "2026-12-26": 5400
+  },
+  "spb/macallan-double-cask-12": {
+    "2026-12-26": 7200
+  },
+  "kazan/macallan-double-cask-12": {
+    "2026-12-26": 11000
+  },
+  "nn/macallan-double-cask-12": {
+    "2026-12-26": 7900
+  },
+  "ros/macallan-double-cask-12": {
+    "2026-12-26": 7830
+  },
+  "vrn/macallan-double-cask-12": {
+    "2026-12-26": 7799
+  },
+  "krasnodar/macallan-double-cask-12": {
+    "2026-12-26": 7999
+  },
+  "ufa/macallan-double-cask-12": {
+    "2026-12-26": 9999
+  },
+  "ekb/macallan-double-cask-12": {
+    "2026-12-26": 8999
+  },
+  "perm/macallan-double-cask-12": {
+    "2026-12-26": 7900
+  },
+  "chel/macallan-double-cask-12": {
+    "2026-12-26": 8999
+  },
+  "volgograd/macallan-double-cask-12": {
+    "2026-12-26": 7900
+  },
+  "samara/macallan-double-cask-12": {
+    "2026-12-26": 7830
+  },
+  "omsk/macallan-double-cask-12": {
+    "2026-12-26": 7830
+  },
+  "nsk/macallan-double-cask-12": {
+    "2026-12-26": 7830
+  },
+  "krasnoyarsk/macallan-double-cask-12": {
+    "2026-12-26": 7900
+  },
+  "saratov/macallan-double-cask-12": {
+    "2026-12-26": 7900
+  },
+  "spb/aberlour-12": {
+    "2026-12-26": 5499
+  },
+  "nn/aberlour-12": {
+    "2026-12-26": 7999
+  },
+  "ros/aberlour-12": {
+    "2026-12-26": 4700
+  },
+  "vrn/aberlour-12": {
+    "2026-12-26": 5499
+  },
+  "krasnodar/aberlour-12": {
+    "2026-12-26": 4700
+  },
+  "ufa/aberlour-12": {
+    "2026-12-26": 6700
+  },
+  "ekb/aberlour-12": {
+    "2026-12-26": 7389
+  },
+  "perm/aberlour-12": {
+    "2026-12-26": 7999
+  },
+  "chel/aberlour-12": {
+    "2026-12-26": 7999
+  },
+  "volgograd/aberlour-12": {
+    "2026-12-26": 4700
+  },
+  "samara/aberlour-12": {
+    "2026-12-26": 7389
+  },
+  "omsk/aberlour-12": {
+    "2026-12-26": 7999
+  },
+  "nsk/aberlour-12": {
+    "2026-12-26": 7999
+  },
+  "krasnoyarsk/aberlour-12": {
+    "2026-12-26": 7999
+  },
+  "saratov/aberlour-12": {
+    "2026-12-26": 5499
+  },
+  "nn/balvenie-doublewood-12": {
+    "2026-12-26": 7850
+  },
+  "ros/balvenie-doublewood-12": {
+    "2026-12-26": 7850
+  },
+  "krasnodar/balvenie-doublewood-12": {
+    "2026-12-26": 7850
+  },
+  "ekb/balvenie-doublewood-12": {
+    "2026-12-26": 7850
+  },
+  "chel/balvenie-doublewood-12": {
+    "2026-12-26": 7850
+  },
+  "volgograd/balvenie-doublewood-12": {
+    "2026-12-26": 7850
+  },
+  "omsk/balvenie-doublewood-12": {
+    "2026-12-26": 7850
+  },
+  "nsk/balvenie-doublewood-12": {
+    "2026-12-26": 7850
+  },
+  "saratov/balvenie-doublewood-12": {
+    "2026-12-26": 7850
+  },
+  "tumen/balvenie-doublewood-12": {
+    "2026-12-26": 7850
+  },
+  "spb/glen-scotia-double-cask": {
+    "2026-12-26": 8499
+  },
+  "kazan/glen-scotia-double-cask": {
+    "2026-12-26": 8999
+  },
+  "nn/glen-scotia-double-cask": {
+    "2026-12-26": 8499
+  },
+  "ros/glen-scotia-double-cask": {
+    "2026-12-26": 8499
+  },
+  "vrn/glen-scotia-double-cask": {
+    "2026-12-26": 8499
+  },
+  "krasnodar/glen-scotia-double-cask": {
+    "2026-12-26": 8499
+  },
+  "ufa/glen-scotia-double-cask": {
+    "2026-12-26": 8999
+  },
+  "perm/glen-scotia-double-cask": {
+    "2026-12-26": 8499
+  },
+  "chel/glen-scotia-double-cask": {
+    "2026-12-26": 8499
+  },
+  "volgograd/glen-scotia-double-cask": {
+    "2026-12-26": 8499
+  },
+  "samara/glen-scotia-double-cask": {
+    "2026-12-26": 8499
+  },
+  "omsk/glen-scotia-double-cask": {
+    "2026-12-26": 8499
+  },
+  "nsk/glen-scotia-double-cask": {
+    "2026-12-26": 8499
+  },
+  "krasnoyarsk/glen-scotia-double-cask": {
+    "2026-12-26": 8499
+  },
+  "saratov/glen-scotia-double-cask": {
+    "2026-12-26": 8499
+  },
+  "vrn/arran-10": {
+    "2026-12-26": 8650
+  },
+  "nn/glenfiddich-15": {
+    "2026-12-26": 7400
+  },
+  "vrn/glenfiddich-15": {
+    "2026-12-26": 7400
+  },
+  "saratov/glenfiddich-15": {
+    "2026-12-26": 7400
+  },
+  "spb/bushmills-10": {
+    "2026-12-26": 3500
+  },
+  "kazan/bushmills-10": {
+    "2026-12-26": 5000
+  },
+  "nn/bushmills-10": {
+    "2026-12-26": 3500
+  },
+  "ros/bushmills-10": {
+    "2026-12-26": 3500
+  },
+  "vrn/bushmills-10": {
+    "2026-12-26": 3500
+  },
+  "krasnodar/bushmills-10": {
+    "2026-12-26": 3500
+  },
+  "ufa/bushmills-10": {
+    "2026-12-26": 6999
+  },
+  "ekb/bushmills-10": {
+    "2026-12-26": 3500
+  },
+  "perm/bushmills-10": {
+    "2026-12-26": 3500
+  },
+  "chel/bushmills-10": {
+    "2026-12-26": 3500
+  },
+  "volgograd/bushmills-10": {
+    "2026-12-26": 3500
+  },
+  "samara/bushmills-10": {
+    "2026-12-26": 3500
+  },
+  "omsk/bushmills-10": {
+    "2026-12-26": 3500
+  },
+  "nsk/bushmills-10": {
+    "2026-12-26": 3500
+  },
+  "krasnoyarsk/bushmills-10": {
+    "2026-12-26": 3500
+  },
+  "saratov/bushmills-10": {
+    "2026-12-26": 3500
+  },
+  "spb/maker-s-mark": {
+    "2026-12-26": 3649
+  },
+  "kazan/maker-s-mark": {
+    "2026-12-26": 3999
+  },
+  "nn/maker-s-mark": {
+    "2026-12-26": 3450
+  },
+  "ros/maker-s-mark": {
+    "2026-12-26": 3450
+  },
+  "vrn/maker-s-mark": {
+    "2026-12-26": 3390
+  },
+  "krasnodar/maker-s-mark": {
+    "2026-12-26": 3450
+  },
+  "ufa/maker-s-mark": {
+    "2026-12-26": 4299
+  },
+  "kazan/dalmore-12": {
+    "2026-12-26": 6318.95
+  },
+  "ekb/maker-s-mark": {
+    "2026-12-26": 3649
+  },
+  "perm/maker-s-mark": {
+    "2026-12-26": 3700
+  },
+  "chel/maker-s-mark": {
+    "2026-12-26": 3479
+  },
+  "volgograd/maker-s-mark": {
+    "2026-12-26": 3600
+  },
+  "samara/maker-s-mark": {
+    "2026-12-26": 3450
+  },
+  "omsk/maker-s-mark": {
+    "2026-12-26": 3450
+  },
+  "nsk/maker-s-mark": {
+    "2026-12-26": 3649
+  },
+  "krasnoyarsk/maker-s-mark": {
+    "2026-12-26": 3600
+  },
+  "saratov/maker-s-mark": {
+    "2026-12-26": 3600
+  },
+  "spb/jack-daniel-s": {
+    "2026-12-26": 1700
+  },
+  "kazan/jack-daniel-s": {
+    "2026-12-26": 1900
+  },
+  "nn/jack-daniel-s": {
+    "2026-12-26": 1700
+  },
+  "ros/jack-daniel-s": {
+    "2026-12-26": 1700
+  },
+  "vrn/jack-daniel-s": {
+    "2026-12-26": 1700
+  },
+  "krasnodar/jack-daniel-s": {
+    "2026-12-26": 1700
+  },
+  "ufa/jack-daniel-s": {
+    "2026-12-26": 1900
+  },
+  "ekb/jack-daniel-s": {
+    "2026-12-26": 1700
+  },
+  "perm/jack-daniel-s": {
+    "2026-12-26": 1700
+  },
+  "chel/jack-daniel-s": {
+    "2026-12-26": 1700
+  },
+  "volgograd/jack-daniel-s": {
+    "2026-12-26": 1700
+  },
+  "samara/jack-daniel-s": {
+    "2026-12-26": 1700
+  },
+  "omsk/jack-daniel-s": {
+    "2026-12-26": 1700
+  },
+  "nsk/jack-daniel-s": {
+    "2026-12-26": 1700
+  },
+  "krasnoyarsk/jack-daniel-s": {
+    "2026-12-26": 1700
+  },
+  "saratov/jack-daniel-s": {
+    "2026-12-26": 1700
+  },
+  "spb/torabhaig": {
+    "2026-12-26": 5599
+  },
+  "kazan/torabhaig": {
+    "2026-12-26": 5999
+  },
+  "nn/torabhaig": {
+    "2026-12-26": 4999
+  },
+  "ros/torabhaig": {
+    "2026-12-26": 4999
+  },
+  "vrn/torabhaig": {
+    "2026-12-26": 4999
+  },
+  "krasnodar/torabhaig": {
+    "2026-12-26": 4999
+  },
+  "ufa/torabhaig": {
+    "2026-12-26": 5499
+  },
+  "ekb/torabhaig": {
+    "2026-12-26": 5599
+  },
+  "chel/torabhaig": {
+    "2026-12-26": 5599
+  },
+  "volgograd/torabhaig": {
+    "2026-12-26": 5599
+  },
+  "samara/torabhaig": {
+    "2026-12-26": 5599
+  },
+  "saratov/torabhaig": {
+    "2026-12-26": 4999
+  },
+  "tumen/torabhaig": {
+    "2026-12-26": 5599
+  },
+  "spb/chivas-regal-12": {
+    "2026-12-26": 2290
+  },
+  "kazan/chivas-regal-12": {
+    "2026-12-26": 3500
+  },
+  "nn/chivas-regal-12": {
+    "2026-12-26": 2590
+  },
+  "ros/chivas-regal-12": {
+    "2026-12-26": 2700
+  },
+  "vrn/chivas-regal-12": {
+    "2026-12-26": 2490
+  },
+  "krasnodar/chivas-regal-12": {
+    "2026-12-26": 2700
+  },
+  "ufa/chivas-regal-12": {
+    "2026-12-26": 3600
+  },
+  "ekb/chivas-regal-12": {
+    "2026-12-26": 2590
+  },
+  "perm/chivas-regal-12": {
+    "2026-12-26": 2700
+  },
+  "chel/chivas-regal-12": {
+    "2026-12-26": 2700
+  },
+  "volgograd/chivas-regal-12": {
+    "2026-12-26": 2700
+  },
+  "samara/chivas-regal-12": {
+    "2026-12-26": 2700
+  },
+  "omsk/chivas-regal-12": {
+    "2026-12-26": 2690
+  },
+  "nsk/chivas-regal-12": {
+    "2026-12-26": 2300
+  },
+  "krasnoyarsk/chivas-regal-12": {
+    "2026-12-26": 2490
+  },
+  "saratov/chivas-regal-12": {
+    "2026-12-26": 2700
+  },
+  "spb/the-singleton-12": {
+    "2026-12-26": 3000
+  },
+  "kazan/the-singleton-12": {
+    "2026-12-26": 3499
+  },
+  "nn/the-singleton-12": {
+    "2026-12-26": 3399
+  },
+  "ros/the-singleton-12": {
+    "2026-12-26": 3499
+  },
+  "vrn/the-singleton-12": {
+    "2026-12-26": 3399
+  },
+  "krasnodar/the-singleton-12": {
+    "2026-12-26": 3399
+  },
+  "ufa/the-singleton-12": {
+    "2026-12-26": 3899
+  },
+  "ekb/the-singleton-12": {
+    "2026-12-26": 3399
+  },
+  "perm/the-singleton-12": {
+    "2026-12-26": 3399
+  },
+  "chel/the-singleton-12": {
+    "2026-12-26": 3399
+  },
+  "volgograd/the-singleton-12": {
+    "2026-12-26": 3399
+  },
+  "samara/the-singleton-12": {
+    "2026-12-26": 3499
+  },
+  "omsk/the-singleton-12": {
+    "2026-12-26": 3499
+  },
+  "nsk/the-singleton-12": {
+    "2026-12-26": 3399
+  },
+  "krasnoyarsk/the-singleton-12": {
+    "2026-12-26": 3499
+  },
+  "saratov/the-singleton-12": {
+    "2026-12-26": 3399
+  },
+  "tumen/the-singleton-12": {
+    "2026-12-26": 3399
+  },
+  "spb/ballantine-s": {
+    "2026-12-26": 1370
+  },
+  "kazan/ballantine-s": {
+    "2026-12-26": 1900
+  },
+  "nn/ballantine-s": {
+    "2026-12-26": 1450
+  },
+  "ros/ballantine-s": {
+    "2026-12-26": 1599
+  },
+  "vrn/ballantine-s": {
+    "2026-12-26": 1380
+  },
+  "krasnodar/ballantine-s": {
+    "2026-12-26": 1380
+  },
+  "ufa/ballantine-s": {
+    "2026-12-26": 1600
+  },
+  "ekb/ballantine-s": {
+    "2026-12-26": 1400
+  },
+  "perm/ballantine-s": {
+    "2026-12-26": 1380
+  },
+  "chel/ballantine-s": {
+    "2026-12-26": 1380
+  },
+  "volgograd/ballantine-s": {
+    "2026-12-26": 1380
+  },
+  "samara/ballantine-s": {
+    "2026-12-26": 1380
+  },
+  "omsk/ballantine-s": {
+    "2026-12-26": 1380
+  },
+  "nsk/ballantine-s": {
+    "2026-12-26": 1380
+  },
+  "krasnoyarsk/ballantine-s": {
+    "2026-12-26": 1380
+  },
+  "saratov/ballantine-s": {
+    "2026-12-26": 1400
+  },
+  "kazan/tomintoul-10": {
+    "2026-12-26": 6399
+  },
+  "krasnodar/tomintoul-10": {
+    "2026-12-26": 6299
+  }
+}
